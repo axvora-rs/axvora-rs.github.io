@@ -1,0 +1,96 @@
+---
+title: Build an HTTP service
+description: From an empty crate to a running Axvora application.
+icon: "Code"
+order: 1
+tags: ["HTTP", "Rust", "Tutorial"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Dependencies
+
+```toml title="Cargo.toml"
+[dependencies]
+async-trait = "0.1"
+axvora = "0.0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
+For a local checkout of the framework, point `axvora` at the facade path during
+development. Published manifests should use semver.
+
+## Define a service
+
+```rust title="src/main.rs"
+use async_trait::async_trait;
+use axvora::{
+    AxvoraBuilder, HttpService, Service, ServiceDescriptor, ServiceId,
+    axum::{Router, routing::get},
+};
+
+struct HelloService;
+
+#[async_trait]
+impl Service for HelloService {
+    fn descriptor(&self) -> ServiceDescriptor {
+        let id = ServiceId::new("hello")
+            .unwrap_or_else(|error| panic!("static id is valid: {error}"));
+        ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"))
+    }
+}
+
+impl HttpService for HelloService {
+    fn router(&self) -> Router {
+        Router::new().route("/hello", get(|| async { "hello from AXVORA" }))
+    }
+}
+```
+
+## Compose the application
+
+```rust
+#[tokio::main]
+async fn main() -> Result<(), axvora::HostError> {
+    AxvoraBuilder::new()
+        .application_name("minimal")
+        .register_http(HelloService)
+        .build()?
+        .run()
+        .await
+}
+```
+
+`AXVORA_LISTEN_ADDR` overrides the default listener (`127.0.0.1:3000`).
+
+## Add a dependency
+
+If `orders` needs `users` to be started first:
+
+```rust
+let users = ServiceId::new("users").unwrap_or_else(|error| panic!("valid: {error}"));
+descriptor.dependencies.push(ServiceDependency::required(users));
+```
+
+The host rejects missing required services, cycles and duplicate route contracts before
+startup.
+
+## Test without starting a server
+
+```rust
+let app = AxvoraBuilder::new()
+    .application_name("minimal-test")
+    .register_http(HelloService)
+    .build()
+    .unwrap_or_else(|error| panic!("must build: {error}"));
+
+let router = app.into_router();
+```
+
+For a full round trip, `start()` the application, bind an ephemeral `TcpListener`, serve the
+router and send a real HTTP request as the integration tests do.
+
+## Next
+
+- [Modular monolith](/docs/guides/modular-monolith)
+- [Application host](/docs/concepts/application-host)

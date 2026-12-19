@@ -1,0 +1,99 @@
+---
+title: Service communication
+description: Typed request and response contracts with replaceable transports.
+icon: "MessagesSquare"
+order: 6
+tags: ["Service communication", "HTTP", "In-process"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+`axvora-communication` keeps request and response types in the application and delegates
+delivery through a replaceable `ServiceTransport`. The core contract has no HTTP
+dependency. The optional `service-http` facade feature adds the HTTP transport.
+
+## Define a typed call
+
+```rust
+use axvora::communication::ServiceCall;
+use serde::{Deserialize, Serialize};
+
+#[derive(Deserialize, Serialize)]
+struct ReadOrder {
+    id: String,
+}
+
+#[derive(Deserialize, Serialize)]
+struct OrderResult {
+    status: String,
+}
+
+impl ServiceCall for ReadOrder {
+    type Response = OrderResult;
+    const SERVICE_ID: &'static str = "orders";
+    const PATH: &'static str = "v1/orders/read";
+}
+```
+
+Operation paths are static relative ASCII segments. Calls use JSON and never retry
+automatically, because a client cannot know whether a timed-out write committed.
+
+## In-process transport
+
+```rust
+let transport = InProcessServiceTransportBuilder::default()
+    .operation::<ReadOrder, _, _>(move |request| async move {
+        order_service.read(request.id).await
+    })?
+    .build()?;
+let client = ServiceClient::new(transport);
+```
+
+At the composition root, register the handler directly:
+
+```rust
+let application = AxvoraBuilder::new()
+    .in_process_operation::<ReadOrder, _, _>(move |request| async move {
+        order_service.read(request.id).await
+    })?
+    .configuration(config)?
+    .register_http(OrdersService)
+    .build()?;
+```
+
+The host injects the client only into services that declare
+`communication.service_client`. Local handlers take precedence. If no local provider exists
+for a target service, the call falls through to the configured client. A missing local
+operation or any other local error is returned without trying another transport.
+
+Defaults are 1 MiB request and response limits and 64 active handlers. Over-limit responses
+are rejected and calls beyond the concurrency limit fail with `Overloaded` instead of
+queueing.
+
+## HTTP transport
+
+Enable `service-http` and configure endpoints in `axvora.toml`:
+
+```toml
+[remote_services.orders]
+url = "${ORDERS_SERVICE_URL}"
+token = "${ORDERS_SERVICE_TOKEN}"
+timeout_seconds = 3
+max_request_bytes = 262144
+max_response_bytes = 1048576
+max_in_flight = 32
+```
+
+- Plain HTTP is rejected outside loopback; redirects are disabled.
+- The token must come from an environment variable or secret provider.
+- Deadlines, byte budgets and concurrency are enforced per service.
+- Non-success statuses are surfaced without response bodies.
+- Transport errors omit URLs and payloads.
+- No automatic retries.
+
+For a private service CA, add its DER certificate with
+`HttpServiceTransportBuilder::trusted_root_certificate_der`. Certificate-chain and
+server-name checks stay enabled.
+
+Not implemented yet: typed server route generation, dynamic discovery and health, service
+token issuance and rotation, mTLS, gRPC and contract version negotiation.

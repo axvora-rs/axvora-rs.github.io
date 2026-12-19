@@ -1,0 +1,65 @@
+---
+title: Crate and repository map
+description: Where each part of Axvora lives.
+icon: "Boxes"
+order: 5
+tags: ["Architecture", "Crates", "Repositories"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+import { RepositoryMapDiagram } from "@/components/features/docs/diagrams/architecture"
+
+## Framework core
+
+| Crate | Repository | Owns |
+| :--- | :--- | :--- |
+| `axvora` | `axvora` | Public facade; re-exports every capability behind a feature. |
+| `axvora-cli` | `axvora` | Developer commands and filesystem interaction. |
+| `axvora-core` | `foundation` | Infrastructure-independent service descriptors and lifecycle contracts. |
+| `axvora-host` | `runtime` | Composition, dependency validation, configuration, HTTP assembly, lifecycle, health. |
+
+## Capability crates
+
+| Area | Crates |
+| :--- | :--- |
+| HTTP, query and data | `axvora-api`, `axvora-query`, `axvora-db` |
+| Identity | `axvora-auth`, `axvora-authz`, `axvora-tenancy` |
+| Runtime | `axvora-communication`, `axvora-resilience`, `axvora-observability` |
+| Messaging | `axvora-messaging`, `axvora-jobs` |
+| Storage | `axvora-storage`, `axvora-documents`, `axvora-transfer` |
+| Enterprise | `axvora-audit`, `axvora-notifications`, `axvora-integration`, `axvora-workflow`, `axvora-calendar`, `axvora-flags`, `axvora-i18n` |
+| AI | `axvora-ai` |
+| Crypto | `axvora-crypto` |
+
+## Repository responsibilities
+
+- `axvora` - facade, CLI, framework docs and ADRs
+- `foundation` - core contracts and shared primitives
+- `runtime` - host, communication, resilience, observability
+- `data` - database contracts, SQLx providers, query support
+- `identity` - authentication, authorization, tenancy
+- `messaging` - messaging and jobs
+- `storage` - storage and integration adapters
+- `enterprise` - audit, documents, transfer, workflow, calendar, flags, notifications, i18n
+- `ai` - AI contracts, providers, tools, MCP, agents, memory, retrieval, prompts
+- `crypto` - cryptographic policy and providers
+- `harness` - agentic engineering harness
+- `studio` - desktop studio (no GUI yet)
+- `integration` - runnable examples and cross-repository verification
+
+Each repository is its own Cargo workspace and git repository. Distributable manifests use semver dependencies; local development resolves siblings through patch tables.
+
+<RepositoryMapDiagram />
+
+## Dependency direction
+
+- `axvora-core` has no infrastructure dependency.
+- `axvora-host` may depend on core contracts and deliberately selected optional adapters.
+- `axvora` is a thin facade; capability crates own their contracts and providers.
+- Framework crates never depend on examples or application code.
+
+## Next
+
+- [Capability catalog](/docs/reference/capability-catalog)
+- [Architecture rules](/docs/contributing/architecture-rules)

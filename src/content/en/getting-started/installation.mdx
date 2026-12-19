@@ -1,0 +1,78 @@
+---
+title: Installation
+description: How to install Axvora and run your first application.
+icon: "FolderDown"
+order: 2
+tags: ["Rust", "Cargo", "MSRV"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Requirements
+
+- Rust **1.94 or newer** (MSRV; edition 2024)
+- Cargo
+- Docker or compatible infrastructure only for examples and integration tests that need
+  external services
+
+The repository's `rust-toolchain.toml` pins `stable`, which must satisfy the MSRV.
+
+## Add Axvora to your project
+
+```toml title="Cargo.toml"
+[dependencies]
+axvora = "0.0.1"
+```
+
+Axvora is pre-1.0, so APIs may change between minor releases. crates.io is the version
+record; there is no GitHub release or tag yet.
+
+## Enable capabilities
+
+The default feature set is empty beyond the host and core. Every capability is opt-in:
+
+```toml title="Cargo.toml"
+axvora = { version = "0.0.1", features = ["sqlite", "security", "jobs"] }
+```
+
+See the [feature flags reference](/docs/reference/feature-flags) for the available groups.
+
+## Run the minimal application
+
+Runnable examples live in the
+[integration repository](https://github.com/axvora-rs/integration), not in the framework
+workspace:
+
+```bash
+git clone https://github.com/axvora-rs/integration
+cd integration
+cargo run -p example-minimal
+```
+
+The default development listener is `127.0.0.1:3000`. Override it with
+`AXVORA_LISTEN_ADDR`.
+
+```bash
+curl http://localhost:3000/hello
+curl http://localhost:3000/health/live
+```
+
+## Create a project with the CLI
+
+```bash
+cargo run -p axvora-cli -- new my-app
+```
+
+`axvora new <name>` creates a runnable standalone project with a manifest, configuration,
+README and an HTTP service source. The generated manifest depends on the local Axvora
+checkout until the public facade is published.
+
+## Check an application
+
+```bash
+cargo run -p axvora-cli -- doctor
+cargo run -p axvora-cli -- doctor --json
+```
+
+`doctor` validates `Cargo.toml`, the selected `axvora.toml` and service manifests. It does
+not connect to databases or start external services.

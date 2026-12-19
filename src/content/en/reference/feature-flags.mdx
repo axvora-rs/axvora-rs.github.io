@@ -1,0 +1,77 @@
+---
+title: Feature flags
+description: Facade Cargo features and what they enable.
+icon: "ToggleRight"
+order: 3
+tags: ["Cargo", "Features", "Reference"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+The `axvora` facade default feature set is empty beyond the host and core. Provider and backend features stack on top of their contract feature.
+
+## Database
+
+`database`, `sqlite`, `postgres`, `mysql`, `sqlite-migrations`, `postgres-migrations`, `mysql-migrations`
+
+## API and query
+
+`api`, `query`
+
+## Identity and security
+
+`auth`, `auth-jwt`, `auth-ldap`, `auth-oidc-http`, `authz`, `tenancy`, `security`, `csrf`, `session`
+
+`security` is the combined guard: API, auth, authz, tenancy and the host security module.
+
+## AI
+
+`ai`
+
+Providers and transports: `ai-provider-openai`, `ai-provider-ollama`, `ai-provider-unsloth`
+
+MCP: `ai-mcp`, `ai-mcp-stdio`, `ai-mcp-streamable-http`
+
+Tools and agents: `ai-tools`, `ai-tools-mcp`, `ai-agents`, `ai-multi-agent`, `ai-a2a`, `ai-a2a-client`, `ai-a2a-server`
+
+Memory and retrieval: `ai-memory`, `ai-memory-sqlite`, `ai-memory-postgres`, `ai-embeddings`, `ai-vector`, `ai-retrieval`
+
+Prompts, output and workflows: `ai-prompts`, `ai-structured-output`, `ai-workflows`, `ai-evaluation`, `ai-telemetry`
+
+## Messaging and jobs
+
+`messaging`, `messaging-sqlite`, `messaging-postgres`, `messaging-mysql`, `messaging-redis`
+
+`jobs`, `jobs-sqlite`, `jobs-postgres`, `jobs-mysql`
+
+## Storage, documents and transfer
+
+`storage`, `storage-s3`, `storage-azure`, `documents`, `transfer`, `transfer-xlsx`
+
+## Enterprise capabilities
+
+`audit`, `audit-sqlite`, `audit-postgres`, `audit-mysql`
+
+`notifications`, `notifications-smtp`
+
+`integration`, `workflow`, `calendar`, `flags`, `i18n`
+
+## Communication and runtime
+
+`service-communication`, `service-http`
+
+`resilience`, `observability`, `observability-otlp`, `observability-logging`
+
+## Crypto
+
+`crypto`, `crypto-rustls-aws-lc`, `crypto-openbao-transit`, `crypto-envelope-age`, `crypto-ml-dsa`, `crypto-key-reference-sqlite`, `crypto-key-reference-postgres`
+
+## Composition
+
+`full` enables every top-level capability, including resilience, observability, service HTTP, CSRF and sessions. Provider-specific database and AI backends remain opt-in.
+
+```toml
+axvora = { version = "0.0.1", features = ["full"] }
+```
+
+Do not use `--all-features` blindly for every crate; some feature combinations are intentionally invalid. See [Quality gates](/docs/contributing/quality-gates).

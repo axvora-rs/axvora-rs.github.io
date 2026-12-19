@@ -1,0 +1,78 @@
+---
+title: Security and tenancy
+description: Authentication, authorization and tenant boundaries.
+icon: "ShieldCheck"
+order: 7
+tags: ["Security", "Auth", "Tenancy"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+The `security` feature combines the API, auth, authz and tenancy capabilities and enables
+the host's HTTP security guard.
+
+```toml
+axvora = { version = "0.0.1", features = ["security"] }
+```
+
+## Authentication
+
+`axvora-auth` provides:
+
+- `Principal` and bearer-token parsing
+- SHA-256 hashed API keys with constant-time comparison
+- optional HS256/RS256 JWT via `auth-jwt`
+- OIDC discovery metadata and JWKS verification with cached, rate-limited refresh
+- optional OIDC HTTP fetch via `auth-oidc-http`
+- OAuth2 authorization-code flow with PKCE S256
+- Keycloak helpers for realms, logout and claim mapping
+- optional LDAP account lookup and user rebind via `auth-ldap`
+
+The HTTP security guard performs bearer authentication and explicit tenant resolution. A
+principal/tenant mismatch is rejected.
+
+## Authorization
+
+`axvora-authz` is transport-independent and deny-by-default:
+
+- RBAC/ABAC through `Authorizer` and `PolicyChain`
+- `Permission` values in the form `resource:action`
+- tenant guards that reject missing or mismatched tenant context
+
+`AbacPolicy::default()` keeps tenant isolation enabled. Applications can inject the policy
+and call `ensure_same_tenant` at data boundaries.
+
+## Tenancy
+
+`axvora-tenancy` provides a validated `TenantId`, a tenant store, a header resolver,
+`TenantContext` and `ensure_tenant`.
+
+A missing tenant is represented as absence, never as an empty string or a default tenant.
+Tenant-less and tenant-scoped owners are distinct scopes for uniqueness, reads, deletes and
+purges. Tenant-scoped adapters exist for jobs, storage, messaging, audit and AI memory.
+
+Schema-per-tenant and database-per-tenant routing, tenant-aware caches and enforcement
+across every persistence boundary are not implemented yet.
+
+## Sessions and CSRF
+
+Optional host features:
+
+```toml
+axvora = { version = "0.0.1", features = ["session", "csrf"] }
+```
+
+- **Session:** server-side state keyed by a SHA-256 hash of an opaque 256-bit token,
+  `HttpOnly` cookies, idle and absolute expiry, bounded storage with LRU eviction, rotation
+  and `require_session` middleware.
+- **CSRF:** double-submit-cookie middleware with CSPRNG tokens, constant-time comparison,
+  safe-method exemptions and explicit path exemptions.
+
+Full browser SSO login and callback flows against a real identity provider remain
+integration work.
+
+## Principles
+
+- Fail closed on authentication, authorization and tenant checks.
+- Derive tenant IDs from authorized context, never from user input alone.
+- Keep prompts, credentials and memory out of logs.

@@ -1,0 +1,68 @@
+---
+title: Authentication and security
+description: Enable the security guard, JWT/OIDC and sessions.
+icon: "KeyRound"
+order: 5
+tags: ["Auth", "JWT", "OIDC", "Security"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Enable the capability
+
+```toml
+axvora = { version = "0.0.1", features = ["security"] }
+```
+
+`security` combines `api`, `auth`, `authz`, `tenancy` and the host HTTP guard. Optional
+add-ons:
+
+```toml
+axvora = { version = "0.0.1", features = ["auth-jwt", "auth-oidc-http", "session", "csrf"] }
+```
+
+| Feature | Adds |
+| :--- | :--- |
+| `auth-jwt` | HS256/RS256 JWT verification |
+| `auth-oidc-http` | OIDC discovery and JWKS fetch over HTTP |
+| `auth-ldap` | LDAP account lookup and user rebind |
+| `session` | Server-side cookie sessions |
+| `csrf` | Double-submit-cookie CSRF protection |
+
+## How the guard works
+
+The host's security guard:
+
+1. Authenticates the bearer token through a `TokenVerifier`.
+2. Resolves the tenant explicitly.
+3. Rejects a principal/tenant mismatch.
+4. Authorizes the request with a deny-by-default `RequestAuthorizer`.
+5. Exposes a `RequestContext` extractor to handlers.
+
+Responses use RFC 9457 problem details.
+
+## OIDC notes
+
+- `OidcHttpClient` requires an exact configured expected issuer before discovery.
+- The issuer origin is trusted by default; other endpoint origins need explicit exact-origin
+  opt-in.
+- HTTPS is enforced, redirects are disabled and response bodies are bounded.
+- Loopback HTTP is allowed only when explicitly opted in.
+
+OIDC discovery and JWKS verification are tested against signed tokens. Full browser
+redirect/callback flows against a real identity provider remain unverified.
+
+## Sessions
+
+Cookie sessions store server-side state keyed by a SHA-256 hash of an opaque 256-bit token.
+Cookies are `HttpOnly`, with configurable `SameSite` and `Secure`, idle and absolute expiry
+and LRU eviction when storage is full. `SessionManager::rotate` invalidates old tokens.
+`require_session` protects handlers.
+
+## Rules
+
+- Fail closed on every authentication, authorization and tenant check.
+- Never log tokens, prompts or credentials.
+- Derive tenant identity from authorized context.
+
+See [Security and tenancy](/docs/concepts/security-and-tenancy) for the full model.

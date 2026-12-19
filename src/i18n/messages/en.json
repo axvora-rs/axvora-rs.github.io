@@ -1,0 +1,40 @@
+{
+    "docs": {
+        "page-dropdown": {
+            "copy-page": "Copy page",
+            "copy-page-description": "Copy page as Markdown",
+            "copy-page-success-description": "Page successfully copied as Markdown.",
+            "view-as-markdown": "View as markdown",
+            "view-as-markdown-description": "View this page as plain text."
+        },
+        "tooltips": {
+            "theme-toggle": "Toggle light/dark",
+            "expand-code": "Expand code"
+        },
+        "sidebar": {
+            "documentation": "Documentation"
+        }
+    },
+    "footer": {
+        "pages": "Pages",
+        "social": "Social",
+        "opens-in-new-tab": "opens in new tab",
+        "docs": "Docs",
+        "getting-started": "Getting started",
+        "contribute": "Contribute"
+    },
+    "common": {
+        "docs": "Docs",
+        "copied": "Copied",
+        "new": "New",
+        "theme": {
+            "system": "System",
+            "light": "Light",
+            "dark": "Dark"
+        }
+    },
+    "metadata": {
+        "title": "Axvora — The composable application framework for Rust",
+        "description": "Axvora is a modular, async-first application framework built on Rust, Axum and Tokio. Start small, compose capabilities, and deploy on your terms."
+    }
+}

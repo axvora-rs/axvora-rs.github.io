@@ -1,0 +1,57 @@
+---
+title: Capabilities and features
+description: How optional infrastructure composes through the facade.
+icon: "Layers"
+order: 4
+tags: ["Cargo features", "Providers", "Capabilities"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+import { CapabilityLayersDiagram } from "@/components/features/docs/diagrams/architecture"
+
+Capabilities are optional, composable infrastructure contracts. Each capability is its own
+crate, re-exported by the `axvora` facade behind a matching Cargo feature.
+
+```toml
+axvora = { version = "0.0.1", features = ["api", "auth", "authz", "tenancy"] }
+```
+
+## Capability groups
+
+- **Data:** database contracts, SQLx providers, migrations and query filtering.
+- **Identity:** authentication, authorization, tenancy and the HTTP security guard.
+- **Runtime:** service communication, resilience, observability and configuration.
+- **Messaging:** outbox/inbox, brokers and durable job queues.
+- **Storage:** object storage, documents and import/export.
+- **Enterprise:** audit, notifications, integrations, workflow, calendar, flags and i18n.
+- **AI:** providers, tools, MCP, agents, memory, retrieval, prompts and workflows.
+- **Security:** cryptographic policy, post-quantum primitives and envelope encryption.
+
+<CapabilityLayersDiagram />
+
+## Composition rules
+
+- Capabilities never depend on each other's internals; the facade composes them as peers.
+- A capability crate compiles and tests on its own.
+- Removing a capability means disabling its facade feature; no other capability changes.
+- Flags select behaviour, never access. Authentication and authorization decide whether a
+  caller may act.
+- In-memory implementations are for tests and single-process hosts. They are not durable
+  providers.
+
+## Feature granularity
+
+Top-level features enable the contract. Provider and backend features stack on top:
+
+```toml
+# contracts only
+features = ["jobs"]
+
+# contracts plus the SQLite queue
+features = ["jobs-sqlite"]
+```
+
+The same pattern applies to databases, messaging, storage, audit and AI providers. See the
+[feature flags reference](/docs/reference/feature-flags) and the
+[capability catalog](/docs/reference/capability-catalog).

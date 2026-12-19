@@ -1,0 +1,59 @@
+---
+title: Introduction
+description: What Axvora is and the principles behind it.
+icon: "BookOpen"
+order: 1
+tags: ["Rust", "Axum", "Tokio", "Framework"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+import { ArchitectureDiagram } from "@/components/features/docs/diagrams/architecture"
+
+Axvora is a modular, async-first application framework for Rust, built on
+[Axum](https://github.com/tokio-rs/axum) and [Tokio](https://tokio.rs). It brings service
+composition, infrastructure integration and enterprise application capabilities into one
+extensible foundation.
+
+Start with a small HTTP application. Add capabilities as your requirements grow. Build a
+modular monolith, then move selected services into independent processes when your
+deployment needs change.
+
+## Why Axvora
+
+| Principle | What it means for your application |
+| :--- | :--- |
+| **Business logic first** | Reuse infrastructure instead of rebuilding it for every service. |
+| **Compose, don't inherit** | Assemble independent services and optional capabilities using explicit Rust interfaces. |
+| **Deploy on your terms** | Design for embedded, standalone and hybrid deployment without rewriting domain logic. |
+| **Bring your own infrastructure** | Choose database engines, identity providers, storage backends, brokers and AI models. |
+| **Pay for what you use** | Opt in to capabilities through Cargo features and provider configuration. |
+| **Security by design** | Make authorization, tenant boundaries, secure transport and cryptographic policy explicit. |
+
+## The pieces
+
+- **Application host** composes services, validates dependencies, loads configuration,
+  assembles HTTP routes and owns the lifecycle.
+- **Services** are your business units. Each declares an identity, version and optional
+  dependencies.
+- **Capabilities** are focused infrastructure contracts: data, identity, messaging, storage,
+  AI, security, observability and more. Each is a separate crate behind a Cargo feature.
+- **Providers** are replaceable implementations of a capability, such as SQLite or
+  PostgreSQL for data.
+
+<ArchitectureDiagram />
+
+## Project status
+
+Axvora is under active development. The application host and several capability
+foundations are implemented; distributed deployment, production integrations and security
+verification are ongoing. The public API may change between minor releases.
+
+Read [Status and maturity](/docs/reference/status-and-maturity) before adopting a
+capability in production.
+
+## Next steps
+
+- [Installation](/docs/getting-started/installation)
+- [Quickstart](/docs/getting-started/quickstart)
+- [Project layout](/docs/getting-started/project-layout)

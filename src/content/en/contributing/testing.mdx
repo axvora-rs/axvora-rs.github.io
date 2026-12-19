@@ -1,0 +1,45 @@
+---
+title: Testing
+description: Choosing tests by observable behavior and failure risk.
+icon: "TestTube"
+order: 4
+tags: ["Testing", "Nextest", "Integration"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+Every new behavior needs a test or a recorded reason why automation cannot observe it yet.
+
+## Test levels
+
+| Level | Use for |
+| :--- | :--- |
+| **Unit** | Parsers, newtypes, validators, ordering, error redaction, pure transformations |
+| **Integration** | CLI/filesystem behavior, host composition and lifecycle, provider behavior, application boundaries |
+| **Real-service integration** | Protocol, TLS, transaction, locking or server behavior. Mark unavailable infrastructure as blocked; never substitute a compile check |
+| **Property tests** | Invariants across broad input spaces: identifiers, config parsing, filters, serialization |
+| **Fuzzing** | Parsers and untrusted, stateful input surfaces |
+| **Mutation and coverage** | Periodic diagnostics on critical paths, not global vanity thresholds |
+| **Benchmarks** | A named workload and baseline. No performance claim without results |
+
+## Rules
+
+- Assert public behavior, including error paths.
+- Use no production credentials.
+- Tests are independent of execution order.
+- Keep expensive real-service suites separate from fast local checks.
+- Bound every external resource in tests too.
+
+## Commands
+
+```sh
+just test          # workspace suite with nextest
+just integration   # ignored integration tests; requires documented services
+just coverage      # explicit deeper check
+just mutation      # explicit deeper check
+just benchmark     # explicit deeper check
+```
+
+## Local integration evidence
+
+The repository's integration tests include a minimal HTTP round trip without infrastructure, plus file-backed SQLite provider, transaction and migration tests. These establish local integration behavior. They do not establish support for remote database or broker providers.

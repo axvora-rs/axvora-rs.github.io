@@ -1,0 +1,33 @@
+---
+title: Glossary
+description: Terms used across the Axvora documentation.
+icon: "BookA"
+order: 7
+tags: ["Glossary"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+**Application host** - The composition root. Builds, validates, starts, serves and shuts down an application.
+
+**Capability** - A focused infrastructure contract (data, identity, messaging, storage, AI, security, observability). Each is a crate behind a facade feature.
+
+**Composition root** - The single place where services, providers and configuration are assembled. In an Axvora application this is `AxvoraBuilder`.
+
+**Facade** - The `axvora` crate. Re-exports the host, core contracts and every optional capability behind a feature.
+
+**Feature** - A Cargo feature that enables code and dependencies. Provider features stack on contract features.
+
+**Profile** - A named section of `axvora.toml` deep-merged over the base configuration. Selected by `[application].environment` or explicitly.
+
+**Provider** - A replaceable implementation of a capability, such as SQLite for data or an OpenAI-compatible API for AI.
+
+**Service** - A business unit implementing the `Service` trait. It has an identity, version, dependencies and optional HTTP routes.
+
+**Service descriptor** - Metadata for a service: ID, version, dependencies and capability requirements.
+
+**Tenant** - An isolation scope. A missing tenant is represented as absence, never an empty string or default tenant.
+
+**Topology** - How services are deployed: embedded (one process), standalone (one process per service) or hybrid.
+
+**Module-based monolith** - Several services composed in one process with explicit dependencies.

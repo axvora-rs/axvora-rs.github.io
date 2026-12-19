@@ -1,0 +1,69 @@
+---
+title: Contribution guide
+description: How to contribute to the Axvora ecosystem.
+icon: "GitPullRequest"
+order: 1
+tags: ["Contributing", "Pull requests"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+Axvora is a composable application framework for Rust. Contributions are welcome as focused changes that keep the framework correct, secure and easy to compose.
+
+## Before you start
+
+1. Read the repository-local `AGENTS.md` for the area you are changing.
+2. Skim `docs/index.md` and `docs/implementation-status.md`. A capability name in a design document is not evidence that it exists.
+3. Search existing issues and pull requests.
+4. For anything larger than a bug fix, open an issue first so scope and design can be agreed.
+
+## Development setup
+
+The toolchain is pinned by `rust-toolchain.toml`; `rustup` installs it automatically. The task runner is [just](https://github.com/casey/just) and the test runner is [cargo-nextest](https://nexte.st/).
+
+```sh
+just            # list tasks
+just check      # cargo check --workspace --all-targets
+just lint       # format check + clippy -D warnings
+just test       # cargo nextest run --workspace
+just quality    # full blocking gate set, mirrors CI
+```
+
+Docker is only needed for integration work that requires external services.
+
+Run the minimal example from the [integration repository](https://github.com/axvora-rs/integration):
+
+```sh
+cargo run -p example-minimal
+```
+
+## What a good change includes
+
+- **Behavior and tests.** New behavior needs tests that prove the public guarantee. Bugs get a regression test.
+- **Documentation.** Update the relevant page and `implementation-status.md` when actual support changes.
+- **An ADR for architecture decisions.** Significant contracts, boundaries or breaking changes belong in `docs/adr/`.
+- **Feature isolation.** Optional capabilities stay optional. Verify with the relevant `just features` combinations.
+- **No weakened gates.** Do not silence lints, add blanket `allow`s or lower quality settings.
+
+## Commit and pull request style
+
+- Short imperative subject, optionally `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
+- One concern per pull request.
+- Describe what changed, why, how it was verified, and what remains unverified.
+- Link the issue or ADR.
+- No generated build output, credentials or customer data.
+- No AI or agent attribution in commits.
+
+## Review
+
+Changes are reviewed for architecture, security, test quality, performance and specification compliance. A pull request is ready when `just quality` passes and no blocking review finding remains. Findings cite concrete evidence.
+
+## Reporting bugs
+
+Include the commit or version, a minimal reproduction, expected versus actual behavior and redacted logs. Never paste secrets, tokens or personal data.
+
+Security issues do not belong in a public issue. Follow `SECURITY.md`.
+
+## License
+
+Axvora is Apache-2.0. By submitting a contribution you agree it is your own work and licensed under the same terms.

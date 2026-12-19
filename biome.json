@@ -1,0 +1,93 @@
+{
+    "root": true,
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git"
+    },
+    "files": {
+        "ignoreUnknown": true,
+        "includes": [
+            "**",
+            "!node_modules",
+            "!.next",
+            "!dist",
+            "!build",
+            "!graphify-out",
+            "!.agents",
+            "!.claude",
+            "!.codex",
+            "!.projectatlas",
+            "!.projectatlas.wrong-root-backup-20260819-233842",
+            "!public",
+            "!skills-lock.json",
+            "!tsconfig.tsbuildinfo",
+            "!next-env.d.ts",
+            "!AGENTS.md",
+            "!README.md",
+            "!note.md",
+            "!s.md",
+            "!src/app/icon*.svg",
+            "!src/components/arc"
+        ]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "suspicious": {
+                "noUnknownAtRules": "off",
+                "noArrayIndexKey": "off"
+            },
+            "a11y": {
+                "noStaticElementInteractions": "off",
+                "noRedundantAlt": "off"
+            },
+            "correctness": {
+                "noUnusedImports": "warn",
+                "useExhaustiveDependencies": {
+                    "level": "warn",
+                    "options": {
+                        "reportUnnecessaryDependencies": false
+                    }
+                }
+            },
+            "performance": {
+                "noImgElement": "off"
+            },
+            "style": {
+                "noNonNullAssertion": "off"
+            }
+        },
+        "domains": {
+            "next": "recommended",
+            "react": "recommended"
+        }
+    },
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "css": {
+        "formatter": {
+            "enabled": true
+        },
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "semicolons": "asNeeded"
+        }
+    }
+}

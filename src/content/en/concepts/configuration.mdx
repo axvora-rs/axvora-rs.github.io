@@ -1,0 +1,85 @@
+---
+title: Configuration
+description: One typed axvora.toml model shared by the CLI and the host.
+icon: "Settings"
+order: 3
+tags: ["axvora.toml", "Profiles", "Environment"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+The host owns the initial `axvora.toml` loader. It parses application metadata, service
+activation and named database settings into one `ApplicationConfig` that can be applied to
+`AxvoraBuilder`.
+
+```toml title="axvora.toml"
+[application]
+name = "commerce"
+environment = "development"
+
+[services.users]
+databases = ["users"]
+
+[databases.users]
+driver = "sqlite"
+url = "${USERS_DB_URL}"
+max_connections = 5
+acquire_timeout_seconds = 10
+tls_mode = "driver_default"
+
+[profiles.production.databases.users]
+max_connections = 20
+```
+
+## Profiles
+
+`[application].environment` selects the default profile. The selected profile is
+deep-merged over the base settings:
+
+- Tables merge recursively.
+- Arrays and scalar values replace the base value.
+- Unset profile fields inherit from the base.
+
+`axvora config check --profile production` selects another declared profile explicitly and
+fails if it does not exist.
+
+## Environment references
+
+```toml
+url = "${USERS_DB_URL}"
+```
+
+Missing environment references report the setting path and the variable name. Values are
+resolved when the selected profile is parsed, so each process receives one immutable
+configuration snapshot. Endpoint tokens are redacted from debug output.
+
+## Validate configuration
+
+```bash
+axvora config check
+axvora config check --file path/to/axvora.toml
+axvora config check --profile production
+```
+
+The command reports application metadata and service, database and remote-endpoint counts.
+It never prints endpoint URLs, database URLs or tokens.
+
+## Use the model from Rust
+
+```rust
+let config = axvora::ApplicationConfig::parse(&std::fs::read_to_string("axvora.toml")?)?;
+let application = axvora::builder()
+    .configuration(config)?
+    .register_http(UsersService)
+    .build()?;
+```
+
+Configured service names must match registered services. A service omitted from
+`[services.*]` stays enabled; `enabled = false` removes it before dependency and route
+validation. Each database listed under a service becomes a required service dependency.
+
+Not implemented yet: general CLI field overrides, automatic environment overlays beyond
+`${NAME}` references, secret-reference backends, reload and a complete
+capability/deployment model.
+
+See the [configuration reference](/docs/reference/configuration-reference) for every table.

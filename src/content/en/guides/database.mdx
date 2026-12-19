@@ -1,0 +1,78 @@
+---
+title: Database
+description: Providers, migrations, transactions and tenant-safe queries.
+icon: "Database"
+order: 4
+tags: ["SQLx", "SQLite", "PostgreSQL", "MySQL"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Providers
+
+```toml
+axvora = { version = "0.0.1", features = ["sqlite"] }
+# or
+axvora = { version = "0.0.1", features = ["postgres"] }
+# or
+axvora = { version = "0.0.1", features = ["mysql"] }
+```
+
+Database definitions live in `axvora.toml`:
+
+```toml
+[databases.users]
+driver = "sqlite"
+url = "${USERS_DB_URL}"
+max_connections = 5
+acquire_timeout_seconds = 10
+tls_mode = "driver_default"
+```
+
+The host opens only databases referenced by active services, health-checks them before
+startup and injects only declared handles.
+
+## Maturity
+
+- **SQLite** - experimental, locally verified with in-memory databases. No persistent-file,
+  remote or production database is verified.
+- **PostgreSQL / MySQL** - experimental and compile-verified. Real-server conformance tests
+  exist but require servers or containers.
+- **MariaDB** - recognized through the MySQL protocol, not server-verified.
+
+## Migrations
+
+```toml
+axvora = { version = "0.0.1", features = ["sqlite-migrations"] }
+```
+
+Service-owned SQL migrations apply for SQLite, PostgreSQL and MySQL/MariaDB. Migration
+creation defaults to paired up/down files. Rollback is plan-only unless `--confirm` is
+passed, and it locks and preflights the full selected rollback before executing down SQL.
+Target one applied version, or `0`.
+
+Down-file checksums are not persisted, so review them before confirming.
+
+## Transactions
+
+`DatabaseEngine::begin_transaction` returns an owned transaction with consuming commit and
+rollback. `begin_transaction_with` selects an isolation level, and transactions expose
+validated savepoints (`savepoint`, `release_savepoint`, `rollback_to_savepoint`).
+
+SQLite tests verify commit, rollback, savepoint rollback keeping outer work and rejection of
+read-uncommitted. PostgreSQL and MySQL issue their isolation statements but real-server
+behavior is not verified.
+
+## Tenant-safe queries
+
+`axvora-query` compiles allow-listed filters and sort fields with bound placeholders.
+`QuerySpec::compile_for_tenant` injects a bound tenant equality predicate and rejects
+caller-supplied tenant filters. Use cases must route tenant-owned queries through it;
+arbitrary SQL remains outside the contract.
+
+## Rules
+
+- Parameterize every query and bound result sets.
+- Put multi-statement writes in an explicit transaction.
+- Install schema through versioned migrations, not runtime DDL.
+- Never point live-conformance tests at existing Docker services.

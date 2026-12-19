@@ -1,0 +1,51 @@
+---
+title: Deployment topologies
+description: Embedded, standalone and hybrid without rewriting domain logic.
+icon: "Network"
+order: 5
+tags: ["Deployment", "Extraction", "Architecture"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+import { TopologyDiagram } from "@/components/features/docs/diagrams/lifecycle"
+
+The same application contracts are designed for three topologies:
+
+| Embedded | Standalone | Hybrid |
+| :--- | :--- | :--- |
+| Multiple services in one process. | A service running in its own process. | A combination of local and remote services. |
+| Simple development and shared runtime resources. | Independent scaling and operational isolation. | Incremental extraction without replacing the application architecture. |
+| Working example available. | Under development. | Under development. |
+
+Remote communication has different failure and consistency guarantees from local calls.
+Axvora aims to preserve domain logic while keeping those differences explicit.
+
+<TopologyDiagram />
+
+## Extracting a service
+
+```bash
+axvora service extract <name> --output <path>
+```
+
+Prints a plan by default. Add `--confirm` to copy a supported HTTP service into a new
+directory outside the workspace.
+
+The extractor:
+
+- preserves the embedded service and its migrations
+- writes a standalone launcher and configuration
+- replaces configured database URLs with environment references such as
+  `AXVORA_<SERVICE>_<DATABASE>_DATABASE_URL`
+
+It rejects service-to-service dependencies, host capability requirements, custom Cargo
+dependencies or targets and unsupported source layouts. It does **not** migrate database
+contents, change service activation or route traffic. Review and perform those steps
+manually. The generated manifest depends on the local Axvora checkout until the public
+facade is published.
+
+## Next
+
+- [Service communication](/docs/concepts/service-communication)
+- [CLI workbench](/docs/guides/cli-workbench)

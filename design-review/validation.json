@@ -1,0 +1,54 @@
+{
+  "desktopOverflow": -11,
+  "interaction": {
+    "compositionPressed": 1,
+    "featureEnabled": 4,
+    "manifestMentionsOpenAI": true
+  },
+  "commandPalette": {
+    "dialogs": 1,
+    "hasSearchInput": true
+  },
+  "mobileOverflow": 0,
+  "wideOverflow": -11,
+  "reducedMotion": {
+    "matches": true,
+    "overflow": -11
+  },
+  "counts": {
+    "compositionButtons": 6,
+    "featureSwitches": 12
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "captures": [
+    {
+      "name": "final-1440-light",
+      "size": 184664
+    },
+    {
+      "name": "final-1440-full-light",
+      "size": 853345
+    },
+    {
+      "name": "final-1440-dark",
+      "size": 158231
+    },
+    {
+      "name": "final-interactions-dark",
+      "size": 158319
+    },
+    {
+      "name": "final-command-palette",
+      "size": 157527
+    },
+    {
+      "name": "final-390-full",
+      "size": 686548
+    },
+    {
+      "name": "final-2560-dark",
+      "size": 278833
+    }
+  ]
+}

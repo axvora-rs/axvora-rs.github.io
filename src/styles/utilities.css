@@ -1,0 +1,86 @@
+@utility scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@utility pattern-line {
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: repeating-linear-gradient(
+            315deg,
+            var(--color-border),
+            var(--color-border) 1px,
+            transparent 1px,
+            transparent 50%
+        );
+        background-size: 10px 10px;
+        pointer-events: none;
+    }
+}
+
+@utility scrollbar-overlay {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-muted) transparent;
+    scrollbar-gutter: stable;
+
+    &::-webkit-scrollbar {
+        width: 0.75rem;
+        height: 0.375rem;
+    }
+    &::-webkit-scrollbar-thumb {
+        border-radius: 0.375rem;
+    }
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+}
+
+@utility demo-text {
+    @apply font-medium tracking-tight text-5xl;
+}
+
+@utility shell {
+    width: 100%;
+    max-width: var(--spacing-landing-w);
+    margin-inline: auto;
+    padding-inline: var(--spacing-shell-x);
+}
+
+@utility mono-label {
+    font-family: var(--font-suse-mono), ui-monospace, monospace;
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+@utility grid-field {
+    background-image:
+        linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+@utility pointer-lens {
+    background: radial-gradient(
+        220px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+        var(--signal-muted),
+        transparent 70%
+    );
+}
+
+@utility signal-underline {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-signal);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
