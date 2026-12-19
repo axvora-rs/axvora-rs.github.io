@@ -1,0 +1,123 @@
+"use client"
+
+import { ArrowUpRight } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { SiGithub } from "react-icons/si"
+import { Link } from "@/i18n/navigation"
+import { BRAND, REPO_URL, VERSION } from "@/lib/constants"
+import Brand from "./Brand"
+import ThemeToggle from "./ThemeToggle"
+
+const FOOTER_LINKS = [
+    { key: "docs", href: "/docs" },
+    { key: "getting-started", href: "/docs/getting-started/installation" },
+    { key: "contribute", href: "/docs/contributing/contribution-guide" },
+] as const
+
+export default function Footer() {
+    const tFooter = useTranslations("footer")
+    const year = new Date().getFullYear()
+
+    return (
+        <footer className="border-t bg-muted/[0.12]">
+            <div className="shell">
+                <div className="grid gap-10 py-14 md:grid-cols-12 md:gap-8">
+                    <div className="md:col-span-5">
+                        <Brand version />
+                        <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                            The composable application framework for Rust. Build your domain,
+                            compose the infrastructure, keep the boundaries explicit.
+                        </p>
+                        <div className="mt-6 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                            {["Rust", "Axum", "Tokio", "Apache-2.0"].map((item) => (
+                                <span key={item} className="border bg-background/70 px-2 py-1">
+                                    {item}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+
+                    <nav
+                        aria-label={tFooter("pages")}
+                        className="flex flex-col gap-2.5 text-sm md:col-span-3 md:col-start-7"
+                    >
+                        <h2 className="mono-label">Pages</h2>
+                        {FOOTER_LINKS.map(({ key, href }) => (
+                            <Link
+                                key={key}
+                                href={href}
+                                className="w-fit text-muted-foreground transition-colors hover:text-foreground"
+                            >
+                                {tFooter(key)}
+                            </Link>
+                        ))}
+                    </nav>
+
+                    <nav
+                        aria-label={tFooter("social")}
+                        className="flex flex-col gap-2.5 text-sm md:col-span-3"
+                    >
+                        <h2 className="mono-label">Elsewhere</h2>
+                        <a
+                            href={REPO_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex w-fit items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            GitHub
+                            <ArrowUpRight
+                                aria-hidden="true"
+                                className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                            <span className="sr-only">({tFooter("opens-in-new-tab")})</span>
+                        </a>
+                        <a
+                            href={`${REPO_URL}#license`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex w-fit items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            Apache-2.0
+                            <ArrowUpRight
+                                aria-hidden="true"
+                                className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                        </a>
+                        <p className="mt-4 max-w-[16rem] font-mono text-[10px] leading-relaxed text-muted-foreground/80">
+                            Pre-1.0. Capability maturity is documented per feature, not claimed
+                            globally.
+                        </p>
+                    </nav>
+                </div>
+
+                <div className="flex flex-col gap-4 border-t py-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted-foreground">
+                        <span>
+                            {year} {BRAND}
+                        </span>
+                        <span aria-hidden="true" className="text-border">
+                            /
+                        </span>
+                        <span>v{VERSION}</span>
+                        <span aria-hidden="true" className="text-border">
+                            /
+                        </span>
+                        <span>Apache-2.0</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <a
+                            href={REPO_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub repository, opens in new tab"
+                            className="flex size-8 items-center justify-center border text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
+                        >
+                            <SiGithub aria-hidden="true" role="presentation" className="size-3.5" />
+                        </a>
+                        <ThemeToggle side="top" />
+                    </div>
+                </div>
+            </div>
+        </footer>
+    )
+}

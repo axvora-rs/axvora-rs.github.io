@@ -1,0 +1,56 @@
+---
+title: Architecture rules
+description: Dependency direction and crate boundaries.
+icon: "Network"
+order: 3
+tags: ["Architecture", "ADRs"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Dependency direction
+
+- `axvora-core` owns infrastructure-independent service descriptors and lifecycle contracts.
+- `axvora-host` owns application composition, dependency validation, HTTP route assembly and lifecycle orchestration. It may depend on core contracts and deliberately selected optional adapters.
+- `axvora` is the public facade. `apps/cli` owns developer commands and filesystem interaction.
+- Capability crates own their domain contracts and adapters. Database, broker, telemetry and other providers stay optional.
+- Examples and services consume public contracts. Framework crates never depend on examples or application code.
+
+Dependencies point toward stable contracts. Avoid cycles, hidden cross-crate state and feature flags that silently activate unrelated providers. The composition root selects implementations; core contracts do not discover infrastructure globally.
+
+## Change rule
+
+Before adding a crate or abstraction, identify:
+
+1. the caller
+2. the invariant
+3. the dependency direction
+4. the test seam it improves
+
+Record significant boundary changes in `docs/adr/`, then run `just architecture` after changing workspace dependencies.
+
+## Composition rules
+
+- Capabilities never depend on each other's internals; the facade composes them as peers.
+- A capability crate compiles and tests on its own.
+- Removing a capability means disabling its feature; no other capability changes.
+- Flags select behavior, never access.
+- In-memory implementations are for tests and single-process hosts, never presented as durable providers.
+
+## Data and boundary rules
+
+- All queries are parameterized and bounded.
+- Multi-statement writes use explicit transactions.
+- Schema changes go through versioned migrations, not runtime DDL.
+- A missing tenant is absence, never a sentinel or default tenant.
+- Authorization and tenant checks fail closed at both the use-case and persistence boundary.
+
+## Related ADRs
+
+- ADR 0001 - framework foundation: host/core/facade boundary
+- ADR 0002 - database provider foundation
+- ADR 0003 - application configuration
+- ADR 0005 - HTTP security guard
+- ADR 0006 - transaction lifecycle contract
+- ADR 0011 - supported service extraction
+- ADR 0012 - typed service communication

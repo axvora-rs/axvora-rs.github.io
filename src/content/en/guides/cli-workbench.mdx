@@ -1,0 +1,99 @@
+---
+title: CLI workbench
+description: Project, service, API and database commands.
+icon: "Terminal"
+order: 3
+tags: ["CLI", "Development", "Productivity"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+The `axvora` CLI is the developer entry point. Application startup and service lifecycle
+stay in the host; the CLI composes Cargo, service manifests and database capabilities.
+
+## Project and services
+
+```bash
+axvora new <name>                  # runnable standalone project
+axvora service list
+axvora service inspect <name>
+axvora service graph               # Mermaid or JSON via the host validator
+axvora service scaffold <name>     # new service crate + service.toml + workspace edits
+axvora service enable <name>
+axvora service disable <name>      # refuses to break the enabled dependency graph
+axvora service remove <name>       # plan only; --confirm archives the directory
+axvora service extract <name> --output <path>   # plan; --confirm copies a supported HTTP service
+```
+
+`service remove --confirm` moves the whole service directory into
+`.axvora-removed-services/<name>`, preserving files and data. Named database
+configuration is retained.
+
+## Configuration and readiness
+
+```bash
+axvora config check
+axvora config check --file path/to/axvora.toml
+axvora config check --profile production
+axvora doctor
+axvora doctor --json
+```
+
+## Development loop
+
+```bash
+axvora dev
+axvora dev --package billing --bin server
+axvora dev --debounce-ms 300 --ignore target
+```
+
+`dev` runs project tests, builds the selected binary, starts it, checks `/health/ready`,
+watches source and configuration files and rebuilds after changes. Failed builds leave the
+current process running so you can fix the error.
+
+## API workflow
+
+```bash
+axvora api routes --json
+axvora api openapi
+axvora api request get http://127.0.0.1:3000/accounts
+axvora api history
+axvora api test-draft <ID> --path /accounts --expect-status 201 \
+  --fixture-file fixtures/account.json \
+  --expect-json-file fixtures/created-account.json --confirm
+```
+
+- Requests are restricted to literal loopback IPs with bounded sizes and timeouts.
+- History stores request metadata only by default. `--save-request` stores the raw URL and
+  body, which may contain credentials or personal data.
+- Replay requires `--confirm`; use `--body-file` for bodies that should not appear in
+  process arguments.
+- `test-draft` writes a test under `tests/` and compiles/runs it against the app's
+  in-process router.
+
+## Database
+
+```bash
+axvora db list
+axvora db inspect <name>
+axvora db health <name>
+axvora db status <name>
+axvora db migrate <name>
+axvora db plan <name>
+axvora db create <name>
+axvora db schema <name> --json
+axvora db rows <name> --table accounts --limit 50
+```
+
+Schema inspection and bounded row browsing are currently SQLite-only. `--limit` is capped at
+500 and `--offset` at 1,000,000.
+
+## Resource scaffolding
+
+```bash
+axvora resource scaffold accounts --dry-run
+axvora resource scaffold accounts
+```
+
+Generates in-memory CRUD handlers, validation, a service route manifest and CRUD tests. It
+rolls back generated changes if verification fails.

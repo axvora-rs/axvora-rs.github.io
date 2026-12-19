@@ -1,0 +1,38 @@
+/* Arc registry components use their own token names. Scope them to the site's
+   shadcn theme instead of importing Arc's global foundation, which would
+   redefine --background/--foreground for the whole app. */
+[data-arc-scope] {
+    --surface: var(--card);
+    --surface-raised: var(--popover);
+    --surface-muted: var(--muted);
+    --foreground: var(--card-foreground);
+    --text-secondary: var(--muted-foreground);
+    --text-muted: var(--muted-foreground);
+    --border: var(--border);
+    --border-subtle: var(--border);
+    --border-strong: var(--input);
+    --accent: var(--signal);
+    --accent-strong: var(--signal);
+    --accent-subtle: var(--signal-muted);
+    --accent-foreground: var(--signal-foreground);
+    --danger: var(--destructive);
+    --success: var(--chart-3);
+    --focus-outline: var(--ring);
+
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.125rem;
+    --control-height-sm: 2rem;
+    --control-height-md: 2.5rem;
+    --radius-control: 0.125rem;
+    --radius-panel: 0.125rem;
+    --font-body: var(--font-geist-sans), sans-serif;
+    --text-xs: 0.6875rem;
+    --text-sm: 0.8125rem;
+    --tracking-body: 0;
+    --leading-body: 1.45;
+    --duration-fast: 150ms;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow-floating: 0 24px 64px -24px rgb(0 0 0 / 0.45);
+}

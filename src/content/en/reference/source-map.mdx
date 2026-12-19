@@ -1,0 +1,143 @@
+---
+title: Repository source map
+description: Every hand-written file in the Axvora repository and what it does.
+icon: "FolderSearch"
+order: 8
+tags: ["Source map", "Repository", "Reference"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+This page describes every tracked, hand-written file in the `axvora` repository. Generated
+directories are documented as one entry instead of per file. The CLI source tree has its own
+page: [CLI source map](/docs/reference/cli-source-map).
+
+## Workspace root
+
+| File | What it is |
+| :--- | :--- |
+| `Cargo.toml` | Workspace manifest. Members `crates/axvora` and `apps/cli`, shared dependency versions, MSRV 1.94, edition 2024, `unsafe_code = "forbid"` and Clippy policy. |
+| `Cargo.lock` | Pinned dependency graph. Committed so builds and audits are reproducible. |
+| `rust-toolchain.toml` | Pins `stable` with `rustfmt` and `clippy`; `rustup` installs it automatically. |
+| `deny.toml` | cargo-deny policy: advisory ignores with expiry, allowed licenses, duplicate-version policy, allowed registry and git sources. |
+| `.cargo/audit.toml` | cargo-audit ignore list. Mirrors the timeboxed advisory exception in `deny.toml` and `SECURITY.md`. |
+| `.gitignore` | Ignores `target/`, generated `graphify-out/`, and local harness state and context indexes. |
+| `LICENSE` | Apache-2.0 license text. |
+| `README.md` | Product overview, quickstart, architecture diagram, capabilities and roadmap entry points. |
+| `AGENTS.md` | Repository instructions for coding agents: facade stays thin, features stay optional, errors stay actionable. |
+| `CONTRIBUTING.md` | Contribution workflow, development setup, change expectations, PR style and review process. |
+| `CHANGELOG.md` | Keep-a-Changelog history: Unreleased, 0.2.0, 0.1.0 and known limitations. |
+| `GOVERNANCE.md` | Maintainer-led governance: roles, lazy consensus, design-first decisions, release process. |
+| `ROADMAP.md` | Public direction in Now / Next / Later. Not a support commitment. |
+| `SECURITY.md` | Security policy, private reporting, scope, disclosure and the dependency exception register. |
+
+## Facade crate
+
+| File | What it is |
+| :--- | :--- |
+| `crates/axvora/Cargo.toml` | Package manifest for the `axvora` facade. Declares every optional capability dependency and the feature graph (`sqlite`, `security`, `ai-*`, `jobs-*`, `full`, ...). |
+| `crates/axvora/src/lib.rs` | The entire facade source. Re-exports host, core contracts and each capability behind `#[cfg(feature = ...)]`; defines `builder()` and `Result`. |
+
+## CLI crate
+
+| File | What it is |
+| :--- | :--- |
+| `apps/cli/Cargo.toml` | `axvora-cli` manifest. Binary named `axvora`, dependencies on core/host/db, optional SQLx, Unix `nix`, feature flags and integration test targets. |
+| `apps/cli/src/**` | 54 Rust source files documented in the [CLI source map](/docs/reference/cli-source-map). |
+| `apps/cli/tests/**` | Integration tests, fixtures and opt-in provider scripts, also covered on the CLI source map page. |
+
+## GitHub automation
+
+| File | What it is |
+| :--- | :--- |
+| `.github/dependabot.yml` | Weekly grouped updates for GitHub Actions. |
+| `.github/ISSUE_TEMPLATE/bug_report.md` | Bug report template. |
+| `.github/ISSUE_TEMPLATE/docs_improvement.md` | Documentation issue template. |
+| `.github/ISSUE_TEMPLATE/feature_request.md` | Feature request template. |
+| `.github/pull_request_template.md` | PR checklist: what changed, why, verification, remaining risk. |
+| `.github/SUPPORT.md` | Where to get help and what is not supported. |
+| `.github/workflows/ci.yml` | Main CI: shared Rust CI, facade guard (one source per crate, no SQLx in the minimal facade), release audit, package verification. |
+| `.github/workflows/release-readiness.yml` | Manual per-package release readiness through the shared organization workflow. |
+| `.github/workflows/sbom.yml` | Generates CycloneDX SBOMs, verifies the lockfile did not change, uploads the artifact. |
+| `.github/workflows/trusted-publish.yml` | Manual crates.io publish via trusted publishing after verification and audit. |
+
+## Engineering harness
+
+`.harness/` is the local agentic engineering state. Several files are gitignored and
+regenerated; the tracked configuration describes the project.
+
+| File | What it is |
+| :--- | :--- |
+| `.harness/config.toml` | Harness execution settings: timeouts, attempts, leases, worktree root, evidence retention. |
+| `.harness/quality-gates.toml` | Project quality-gate metadata (`schema = 1`). |
+| `.harness/requirements.toml` | Project requirements metadata (`schema = 1`). |
+| `.harness/skill-lock.json` | Pinned skill versions used by the harness. |
+| `.harness/context/config.toml` | Context-index configuration. |
+| `.harness/context/index/*.json` | Generated semantic, document and freshness indexes. Do not hand-edit. |
+| `.harness/context/maps/map_lod_2.md` | Generated level-of-detail codebase map. |
+| `.harness/state.json`, `tasks.json`, `blockers.json`, `lessons.json`, `handoff.md` | Local working state. Gitignored; regenerated by the harness. |
+
+## Generated directories
+
+| Directory | What it is |
+| :--- | :--- |
+| `graphify-out/` | Generated knowledge graph, labels, report, HTML viewer and AST cache. Rebuild with `graphify update .`; never edit by hand. |
+| `target/` | Cargo build output. Gitignored. |
+
+## Documentation
+
+### Entry points
+
+| File | What it is |
+| :--- | :--- |
+| `docs/index.md` | Documentation hub linking framework, architecture and capability repositories. |
+| `docs/implementation-status.md` | The evidence record: per-requirement status, limitations and verification snapshot. |
+| `docs/configuration.md` | The `axvora.toml` model and the `config` / `service` CLI behavior. |
+| `docs/developer-workbench.md` | `dev`, API request, test-draft and database workbench: design, security, acceptance run and remaining work. |
+
+### Architecture
+
+| File | What it is |
+| :--- | :--- |
+| `docs/architecture/capabilities.md` | Capability catalog: crate, facade feature, what exists, what does not. |
+| `docs/architecture/service-communication.md` | Typed service communication: contracts, in-process and HTTP transports, budgets and limits. |
+| `docs/architecture/apyra-parity.md` | Capability comparison against the APYRA project, based on its README and manifests. |
+
+### Engineering
+
+| File | What it is |
+| :--- | :--- |
+| `docs/engineering/api-compatibility.md` | API stability and compatibility policy. |
+| `docs/engineering/architecture-rules.md` | Dependency direction and crate boundary rules. |
+| `docs/engineering/clean-code.md` | Clean-code conventions for the workspace. |
+| `docs/engineering/definition-of-done.md` | Checklist that decides when work is complete. |
+| `docs/engineering/dependency-policy.md` | Rules for adding and reviewing dependencies. |
+| `docs/engineering/performance-policy.md` | Measurement-first performance policy. |
+| `docs/engineering/principles.md` | Prioritized engineering principles and design rules. |
+| `docs/engineering/quality-gates.md` | Gate tiers and the commands that run them. |
+| `docs/engineering/quality-system.md` | The full quality framework, including the exception register. |
+| `docs/engineering/review-checklist.md` | What reviewers check in a pull request. |
+| `docs/engineering/rust-guidelines.md` | Rust implementation and style guidelines. |
+| `docs/engineering/security-standards.md` | Security requirements for the framework. |
+| `docs/engineering/skill-inventory.md` | Skills available to contributors and agents. |
+| `docs/engineering/testing-strategy.md` | Test levels, when to use each, and commands. |
+
+### Architecture decision records
+
+| File | Decision |
+| :--- | :--- |
+| `docs/adr/0001-framework-foundation.md` | Host/core/facade boundary and deferred plugin loading. |
+| `docs/adr/0002-database-provider-foundation.md` | Optional SQLx adapters; why generic SQL/ORM layers were deferred. |
+| `docs/adr/0003-application-configuration.md` | Application configuration ownership. |
+| `docs/adr/0004-capability-crates.md` | Capability crates as independent, feature-gated units. |
+| `docs/adr/0005-http-security-guard.md` | The host HTTP security guard. |
+| `docs/adr/0006-transaction-lifecycle-contract.md` | Provider-neutral transaction lifecycle and savepoints. |
+| `docs/adr/0007-dependency-security-msrv.md` | Dependency security and MSRV policy. |
+| `docs/adr/0008-jiff-date-time.md` | Jiff as the date/time contract. |
+| `docs/adr/0009-safe-service-removal.md` | Plan-first, recoverable service removal. |
+| `docs/adr/0010-ai-capability-boundary.md` | The AI capability boundary in the facade. |
+| `docs/adr/0011-supported-service-extraction.md` | Which services may be extracted and what extraction guarantees. |
+| `docs/adr/0012-typed-service-communication.md` | Typed service communication with replaceable transports. |
+| `docs/adr/0013-openbao-transit-provider.md` | OpenBao Transit as a key provider. |
+| `docs/adr/0014-durable-key-reference-store.md` | Durable key-reference storage and deletion fences. |
+| `docs/adr/0015-durable-tenant-audit-store.md` | Durable, tenant-scoped audit storage. |

@@ -1,0 +1,77 @@
+---
+title: Application host
+description: Composition root, lifecycle and HTTP assembly.
+icon: "Server"
+order: 2
+tags: ["Host", "Composition", "Lifecycle"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+import {
+    RequestLifecycleDiagram,
+    StartupSequenceDiagram,
+} from "@/components/features/docs/diagrams/lifecycle"
+
+The application host is the composition root. It owns:
+
+- configuration loading
+- service registration and dependency validation
+- HTTP route assembly
+- lifecycle startup, shutdown and rollback
+- health endpoints
+- database pool lifecycle and service-scoped injection
+
+## Building an application
+
+```rust
+use axvora::AxvoraBuilder;
+
+#[tokio::main]
+async fn main() -> Result<(), axvora::HostError> {
+    AxvoraBuilder::new()
+        .application_name("minimal")
+        .register_http(HelloService)
+        .build()?
+        .run()
+        .await
+}
+```
+
+Common builder steps:
+
+| Step | Purpose |
+| :--- | :--- |
+| `application_name` | Sets the application identity. |
+| `configuration` | Applies a parsed `ApplicationConfig`. |
+| `register_http` | Registers an HTTP service and its router. |
+| `in_process_operation` | Registers a typed local operation handler. |
+| `build` | Validates the graph and produces the application. |
+| `run` | Starts, serves and shuts down gracefully. |
+| `start` / `shutdown` | Manual lifecycle control for tests and embedding. |
+| `into_router` | Produces the Axum router without running a server. |
+
+<RequestLifecycleDiagram />
+
+## Lifecycle
+
+<StartupSequenceDiagram />
+
+## Health endpoints
+
+The host composes:
+
+- `/health/live` - liveness, unaffected by readiness-only failures
+- `/health/ready` - readiness, returns `503` when an aggregated component is unhealthy
+
+## Database lifecycle
+
+The host opens only the databases referenced by active service descriptors, health-checks
+them before service startup, injects only declared database handles and closes pools after
+service hooks.
+
+## Next
+
+- [Services](/docs/concepts/services)
+- [Configuration](/docs/concepts/configuration)
+- [Observability](/docs/concepts/observability)

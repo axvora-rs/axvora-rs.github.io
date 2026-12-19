@@ -1,0 +1,76 @@
+---
+title: Quickstart
+description: Build and run a minimal Axvora HTTP service.
+icon: "Play"
+order: 3
+tags: ["HTTP", "Service", "Axum"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+A minimal Axvora application needs one service and a composition root. This example is
+the `example-minimal` from the integration repository.
+
+```rust title="src/main.rs"
+use async_trait::async_trait;
+use axvora::{
+    AxvoraBuilder, HttpService, Service, ServiceDescriptor, ServiceId,
+    axum::{Router, routing::get},
+};
+
+struct HelloService;
+
+#[async_trait]
+impl Service for HelloService {
+    fn descriptor(&self) -> ServiceDescriptor {
+        let id =
+            ServiceId::new("hello").unwrap_or_else(|error| panic!("static id is valid: {error}"));
+        ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"))
+    }
+}
+
+impl HttpService for HelloService {
+    fn router(&self) -> Router {
+        Router::new().route("/hello", get(|| async { "hello from AXVORA" }))
+    }
+}
+
+#[tokio::main]
+async fn main() -> Result<(), axvora::HostError> {
+    AxvoraBuilder::new()
+        .application_name("minimal")
+        .register_http(HelloService)
+        .build()?
+        .run()
+        .await
+}
+```
+
+## What each part does
+
+- `Service` declares the service identity and version through a `ServiceDescriptor`.
+- `HttpService` contributes an Axum `Router` to the application.
+- `AxvoraBuilder` is the composition root. `register_http` adds the service, `build`
+  validates the graph and `run` starts the application.
+- The host exposes `/health/live` and `/health/ready` from its health aggregation.
+
+## Run it
+
+```bash
+git clone https://github.com/axvora-rs/integration
+cd integration
+cargo run -p example-minimal
+```
+
+```bash
+curl http://localhost:3000/hello
+curl http://localhost:3000/health/live
+```
+
+The application runs without a database, broker or Docker.
+
+## Next
+
+- Add a second service and a dependency: [Modular monolith](/docs/guides/modular-monolith)
+- Understand the host: [Application host](/docs/concepts/application-host)
+- Configure a database: [Database](/docs/guides/database)

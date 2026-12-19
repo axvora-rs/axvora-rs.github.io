@@ -1,0 +1,216 @@
+---
+title: CLI source map
+description: Every file in apps/cli, module by module.
+icon: "SquareTerminal"
+order: 9
+tags: ["CLI", "Source map", "Reference"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+This page documents every file under `apps/cli/` in the `axvora` repository. See the
+[repository source map](/docs/reference/source-map) for workspace-level files.
+
+## Module tree
+
+```text
+apps/cli/
+├── Cargo.toml
+├── src/
+│   ├── main.rs
+│   ├── cli.rs
+│   │   ├── api_types.rs
+│   │   └── database_command.rs
+│   ├── commands.rs
+│   │   ├── ai.rs
+│   │   └── doctor.rs
+│   ├── config.rs
+│   ├── output.rs
+│   ├── file_ops.rs
+│   ├── api.rs
+│   │   ├── contracts.rs
+│   │   ├── diagnostics.rs
+│   │   ├── history.rs
+│   │   ├── routes.rs
+│   │   ├── transport.rs
+│   │   ├── tests.rs
+│   │   └── resource.ts
+│   ├── api_test.rs
+│   │   └── tests.rs
+│   ├── database.rs
+│   │   ├── migration_files.rs
+│   │   ├── migration_runtime.rs
+│   │   ├── migrations.rs
+│   │   ├── relational.rs
+│   │   ├── schema.rs
+│   │   ├── snapshot.rs
+│   │   └── rows.rs
+│   │       ├── query.rs
+│   │       └── render.rs
+│   ├── dev.rs
+│   │   ├── cargo.rs
+│   │   ├── group.rs
+│   │   ├── process.rs
+│   │   ├── watch.rs
+│   │   └── tests.rs
+│   ├── extract/
+│   │   ├── mod.rs
+│   │   ├── fs_ops.rs
+│   │   ├── manifest.rs
+│   │   ├── render.rs
+│   │   └── tests.rs
+│   ├── project.rs
+│   │   └── profile.rs
+│   ├── resource/
+│   │   ├── mod.rs
+│   │   ├── sqlite.rs
+│   │   ├── templates.rs
+│   │   └── validation.rs
+│   ├── service.rs
+│   │   ├── compose.rs
+│   │   ├── manifests.rs
+│   │   └── remove.rs
+│   └── tests/
+│       ├── mod.rs
+│       ├── cli.rs
+│       ├── db_doctor.rs
+│       └── service.rs
+└── tests/
+    ├── ai_status.rs
+    ├── cli_contract.rs
+    ├── service_extraction.rs
+    ├── workbench_dev.rs
+    ├── workbench_flow.rs
+    ├── workbench_providers.sh
+    ├── workbench_sqlite.py
+    └── fixtures/
+        ├── cli-help.txt
+        ├── service-lib.rs
+        └── service.toml
+```
+
+## Crate manifest
+
+| File | Role |
+| :--- | :--- |
+| `apps/cli/Cargo.toml` | `axvora-cli` package. Binary `axvora` from `src/main.rs`. Depends on core, host, db, clap, hyper, tokio, toml/toml_edit, optional SQLx and Unix `nix`. Features: `ai-config`, `sqlite`, `postgres`, `mysql`, `migrations` and their combinations. Declares the `ai_status` and `service_extraction` test targets. |
+
+## Entry and dispatch
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/main.rs` | Binary entry. Declares the module tree and hands off to the CLI. |
+| `src/cli.rs` | Clap root parser and subcommand enum. Wires every command group; declares `api_types` and `database_command`. |
+| `src/cli/api_types.rs` | Clap value enums and shared argument types for API commands. |
+| `src/cli/database_command.rs` | Clap subcommands for the `db` command group. |
+| `src/commands.rs` | Dispatch for service, project, configuration and resource commands. Uses `axvora_host::validate_service_graph`; declares `ai` and `doctor`. |
+| `src/commands/ai.rs` | `ai status`. Reads AI settings and prints them with credential values redacted. |
+| `src/commands/doctor.rs` | `doctor`. Validates manifest, configuration and service graph and renders the report (human or JSON). |
+| `src/config.rs` | `load_application_config`: reads and parses `axvora.toml` for CLI commands. |
+| `src/output.rs` | Output helpers: stdout, human lines, terminal escaping of control characters, broken-pipe handling. |
+| `src/file_ops.rs` | Filesystem primitives: atomic writes, private permissions, temp-path handling and symlink refusal. |
+
+## API commands
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/api.rs` | API command module root. Declares contracts, diagnostics, history, routes, transport and tests; `shell_quote` for curl export. |
+| `src/api/contracts.rs` | Validates declared route contracts and response metadata. |
+| `src/api/diagnostics.rs` | Request/trace diagnostic records. Rejects uncorrelated or invalid measurements; uses `axvora_core::ServiceId`. |
+| `src/api/history.rs` | Bounded local request history with file locking and private permissions. Stores metadata only by default. |
+| `src/api/routes.rs` | Discovers declared service routes from manifests, builds the OpenAPI document and writes JSON. |
+| `src/api/transport.rs` | Loopback-only Hyper HTTP transport. Validates targets, bounds bodies and timeouts and owns the connection task lifecycle. |
+| `src/api/tests.rs` | Unit tests for route discovery, OpenAPI honesty, request validation, curl export, concurrent history writes and bounded bodies. |
+| `src/api/resource.ts` | TypeScript client template generated from `named-resource-v1` service declarations. Typed list/create/read/update/remove with strict response validation. |
+
+## API test drafts
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/api_test.rs` | Turns a saved request into a compiled test draft. Validates request IDs and route paths, reads the package manifest and test dependencies, loads bounded JSON fixtures, compiles/runs the test and rolls back on failure. |
+| `src/api_test/tests.rs` | Unit tests: path/ID confinement, explicit fixtures without saved secrets, regular bounded files, symlink rejection and rollback behavior. |
+
+## Database commands
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/database.rs` | Database command dispatch and module root. Implements list, inspect, health and migrate entry points. |
+| `src/database/migration_files.rs` | Creates paired up/down migration files. |
+| `src/database/migration_runtime.rs` | Feature-gated runner that applies migrations through a `DatabaseEngine`. |
+| `src/database/migrations.rs` | Migration status, plan and rollback logic; selects the databases a service owns. |
+| `src/database/relational.rs` | Catalog inspection for server databases. Keeps identifiers quoted and separate from bound values; builds paged SQL. |
+| `src/database/rows.rs` | Bounded row browsing. Validates limit/offset, dispatches per engine and declares `query` and `render`. |
+| `src/database/rows/query.rs` | Builds the read-only row query for an inspected table. |
+| `src/database/rows/render.rs` | Renders row values, including `NULL` and BLOB output. |
+| `src/database/schema.rs` | SQLite schema inspection and JSON report generation. |
+| `src/database/snapshot.rs` | Schema snapshot and diff helpers. |
+
+## Development loop
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/dev.rs` | `dev` orchestrator: run tests, build, start, wait for readiness, watch, restart and shut down gracefully. |
+| `src/dev/cargo.rs` | Cargo metadata loading and package/binary selection, including ambiguity errors. |
+| `src/dev/group.rs` | Child process group ownership and cleanup on drop (Unix). |
+| `src/dev/process.rs` | Spawns, stops and reaps the application process. |
+| `src/dev/watch.rs` | Workspace file watcher with default ignores, configured ignore prefixes and debounce. |
+| `src/dev/tests.rs` | Unit tests for listen-address validation, watched snapshot, ignore confinement, debounce and readiness failure. |
+
+## Service extraction
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/extract/mod.rs` | Extraction orchestration: plan by default, `--confirm` to apply. Declares the submodules. |
+| `src/extract/fs_ops.rs` | Sensitive path and content detection, regular-file copying, credential scanning and component-sequence checks. |
+| `src/extract/manifest.rs` | Builds the standalone manifest for the extracted service. |
+| `src/extract/render.rs` | Renders the standalone launcher and configuration, rewriting database URLs to environment references. |
+| `src/extract/tests.rs` | Extraction tests: plan default, source preservation, existing-output and dependency refusal, URL redaction. |
+
+## Project generation
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/project.rs` | `axvora new`: validates project names and writes manifest, configuration, README and HTTP service source. Includes tests. |
+| `src/project/profile.rs` | Test helper that starts a `RunningAxvora` with a temporary directory. |
+
+## Resource scaffolding
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/resource/mod.rs` | `resource scaffold` orchestration: generate, verify, clean up partial output, roll back on failure. Declares `sqlite`, `templates` and `validation`. |
+| `src/resource/sqlite.rs` | SQLite repository implementation used by generated resources. |
+| `src/resource/templates.rs` | Source templates for CRUD handlers, router, validation and tests. |
+| `src/resource/validation.rs` | Validates resource names as module identifiers and edits service registration TOML-aware. |
+
+## Service commands
+
+| File | Role and key items |
+| :--- | :--- |
+| `src/service.rs` | Service command orchestration and shared name validation. Declares `compose`, `manifests` and `remove`. |
+| `src/service/compose.rs` | Docker Compose fragments for local development providers. Secrets have no defaults and services declare health checks. |
+| `src/service/manifests.rs` | Reads typed `services/*/service.toml` manifests into `ServiceDescriptor`. |
+| `src/service/remove.rs` | Plan-first service removal: validates the dependency graph, archives the directory and preserves data. |
+
+## Unit test modules
+
+| File | Role |
+| :--- | :--- |
+| `src/tests/mod.rs` | Shared test helpers (mock writers) and module declarations. |
+| `src/tests/cli.rs` | CLI parsing, output behavior, doctor, service scaffolding and resource options. |
+| `src/tests/db_doctor.rs` | Database command parsing, rollback plan, credential redaction, atomic config permissions and migration file creation. |
+| `src/tests/service.rs` | Service removal, archiving, dependent rejection, disable behavior and workspace-glob handling. |
+
+## Integration tests and fixtures
+
+| File | Role |
+| :--- | :--- |
+| `tests/ai_status.rs` | Integration test for `ai status` (requires the `ai-config` feature). |
+| `tests/cli_contract.rs` | CLI help/contract snapshot test. |
+| `tests/fixtures/cli-help.txt` | Expected CLI help output for the contract test. |
+| `tests/fixtures/service-lib.rs` | Fixture service source used by extraction tests. |
+| `tests/fixtures/service.toml` | Fixture service manifest. |
+| `tests/service_extraction.rs` | End-to-end service extraction integration test. |
+| `tests/workbench_dev.rs` | Integration test for the watched development loop. |
+| `tests/workbench_flow.rs` | End-to-end workbench flow: project, resource, API request, draft and database. |
+| `tests/workbench_providers.sh` | Opt-in shell harness for disposable local provider containers. Never uses caller-supplied database URLs. |
+| `tests/workbench_sqlite.py` | Opt-in Python cross-checkout acceptance test for the SQLite/migration workbench. |

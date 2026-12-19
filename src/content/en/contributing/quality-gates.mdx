@@ -1,0 +1,58 @@
+---
+title: Quality gates
+description: The checks a change must pass.
+icon: "BadgeCheck"
+order: 2
+tags: ["CI", "Testing", "Quality"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+The pull request workflow is the blocking baseline. `just` recipes are executable entry points; CI remains authoritative. Run `just quality` for Rust changes before completion.
+
+## Fast local and pre-commit
+
+| Command | Checks |
+| :--- | :--- |
+| `just fmt-check` | Non-mutating rustfmt check |
+| `just check` | Workspace all-target compile |
+| `just lint` | Format check plus Clippy with warnings denied |
+| `just test` | Workspace tests with nextest |
+
+## Pull request
+
+`just quality` runs:
+
+- formatting
+- all-target check
+- Clippy
+- nextest
+- rustdoc warnings
+- dependency and advisory checks
+- unused dependency detection
+- architecture rules
+- optional feature compilation
+
+`just ci` mirrors the CI workflow.
+
+## Deeper checks
+
+| Command | Purpose |
+| :--- | :--- |
+| `just security` | RustSec audit and cargo-deny policy |
+| `just coverage` | LLVM coverage with nextest |
+| `just architecture` | Directed crate boundary check |
+| `just integration` | Ignored integration tests; requires their services |
+| `just mutation` | cargo-mutants on selected critical crates |
+| `just benchmark` | Criterion workloads when present |
+| `just release-check` | Quality gates plus package and semver checks |
+
+Fuzzing and Miri are targeted/manual until a target or unsafe code makes them applicable. Loom is for concrete concurrency models. Do not install tools just to make a task look complete.
+
+## Reporting results
+
+Report each check as `PASS`, `FAIL`, `BLOCKED`, `UNVERIFIED` or `NOT_APPLICABLE` with command and evidence. Register a narrowly scoped exception for a known baseline failure; never convert it into a pass or disable the control.
+
+## Live-conformance tests
+
+Tests against PostgreSQL, MySQL, Redis, OpenBao, MinIO or Mailpit are ignored by default. They need disposable containers on dynamic ports. CI runs them explicitly and fails if the services are unavailable. Never point them at existing Docker services.

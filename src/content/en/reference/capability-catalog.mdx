@@ -1,0 +1,38 @@
+---
+title: Capability catalog
+description: What each capability actually implements today.
+icon: "ListTree"
+order: 4
+tags: ["Capabilities", "Status", "Reference"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+The capability surface is optional and composable. This catalog records what exists in the repository; it does not promise providers that are not implemented.
+
+| Capability | Crate | Key features | Implemented now | Not implemented yet |
+| :--- | :--- | :--- | :--- | :--- |
+| HTTP API primitives | `axvora-api` | `api` | RFC 9457 problem details, validation, bounded pagination, ETags and preconditions, idempotency keys | OpenAPI generation, CRUD scaffolding, batch endpoints, WebSocket/SSE |
+| Query filtering | `axvora-query` | `query` | Allow-listed fields, typed coercion, bound placeholders, sort whitelist, tenant predicate compilation | Mandatory tenant enforcement everywhere, cursor pagination, full-text search |
+| Authentication | `axvora-auth` | `auth` | Principal, bearer parsing, hashed API keys, JWT/OIDC, JWKS refresh, Keycloak helpers, PKCE flow, LDAP | Browser IdP flows, LDAPS, service-to-service identity |
+| Authorization | `axvora-authz` | `authz` | Deny-by-default RBAC/ABAC, permission model, tenant guards | Resource/org policy stores, permission inheritance |
+| Multi-tenancy | `axvora-tenancy` | `tenancy` | TenantId, store, header resolver, context, tenant-scoped adapters | Schema/database-per-tenant routing, tenant caches, enforcement everywhere |
+| HTTP security guard | `axvora-host` | `security` | Bearer auth, tenant resolution, deny-by-default authorizer, problem details, request context | JWT/JWKS verifier registration, OIDC callback, request rate limiting |
+| Service communication | `axvora-communication` | `service-communication`, `service-http` | Typed contracts, replaceable transport, in-process and HTTP adapters, budgets | Typed server routes, discovery, token rotation, mTLS, gRPC |
+| Resilience | `axvora-resilience` | `resilience` | Circuit breaker, token bucket, concurrency limiter, timeout helper | Distributed circuit state, adaptive shedding |
+| Observability | `axvora-observability` | `observability`, `-otlp`, `-logging` | Bounded metrics, Prometheus, health aggregation, OTLP/HTTP export, structured logging | Live collector verification, more exporters |
+| Messaging | `axvora-messaging` | `messaging`, `-sqlite`, `-postgres`, `-mysql`, `-redis` | Outbox/inbox, SQL stores, Redis Streams, retries, DLQ, tenant scoping | Live Redis/remote SQL conformance |
+| Jobs | `axvora-jobs` | `jobs`, `-sqlite`, `-postgres`, `-mysql` | Leases, retry, cron, in-memory and SQL queues, worker loop, tenant scoping | Priorities, deduplication, live PG/MySQL evidence |
+| Storage | `axvora-storage` | `storage`, `-s3`, `-azure` | Streaming contracts, filesystem provider, tenant view, S3/Azure adapters | Multipart, presigned URLs, quotas, lifecycle |
+| Documents | `axvora-documents` | `documents` | Typed blocks, placeholders, escaped rendering | Version history, retention, search |
+| Import/export | `axvora-transfer` | `transfer`, `transfer-xlsx` | CSV, JSON-lines, XML, XLSX, bounds, formula neutralisation | PDF, background reports, conflict handling |
+| Audit | `axvora-audit` | `audit`, `-sqlite`, `-postgres`, `-mysql` | Hash-chained events, tenant store, SQL adapters | Live PG/MySQL conformance, anchoring, retention |
+| Notifications | `axvora-notifications` | `notifications`, `-smtp` | Templates, preferences, router, in-memory transport, SMTP | Webhooks, push, in-app state |
+| Integrations | `axvora-integration` | `integration` | Retry policy, HMAC signing, constant-time verification | HTTP adapter, checkpoints, ETL |
+| Workflow | `axvora-workflow` | `workflow` | Validated state machines, transitions, history | Approvals, compensation, versioned definitions |
+| Calendar | `axvora-calendar` | `calendar` | UTC events, timezone rendering, recurrence, availability | RFC 5545 RRULE, reminders |
+| Feature flags | `axvora-flags` | `flags` | Deterministic bucketing, targeting, typed reasons | External providers, tenant stores |
+| i18n | `axvora-i18n` | `i18n` | Locale negotiation, CLDR plurals, catalogs, interpolation, date/number formatting | Currency formatting, localized pipelines |
+| Crypto | `axvora-crypto` | `crypto`, sub-features | Versioned policy, key references, envelope encryption, hybrid TLS, ML-DSA, migration engine | CBOM, runtime discovery, SPIFFE, full KMS lifecycle |
+
+The authoritative per-requirement evidence lives in `docs/implementation-status.md` of the Axvora repository.

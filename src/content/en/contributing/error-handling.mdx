@@ -1,0 +1,53 @@
+---
+title: Error handling
+description: Typed errors, preserved causes and redacted output.
+icon: "TriangleAlert"
+order: 5
+tags: ["Errors", "Security", "Rust"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+Errors are part of the public contract. They must be actionable without leaking data.
+
+## Rules
+
+- Preserve provider, driver and IO causes as `#[source]`.
+- Attach a bounded `operation` label. Never include SQL, URLs, credentials or tenant values in the label.
+- Keep `Display` output redacted.
+- Never discard a cause with `map_err(|_| Sentinel)`. Error types carrying sources do not implement `Eq` or `Copy`; assert with `matches!` in tests.
+- Make invalid states hard to construct. Validate at input boundaries and propagate typed errors.
+- Avoid panics in request paths, silent fallbacks and hidden side effects.
+
+## Example shape
+
+```rust
+#[derive(Debug, thiserror::Error)]
+pub enum OrderError {
+    #[error("order storage failed")]
+    Storage {
+        operation: &'static str,
+        #[source]
+        source: sqlx::Error,
+    },
+}
+```
+
+```rust
+.map_err(|source| OrderError::Storage {
+    operation: "load order",
+    source,
+})?
+```
+
+The message names the operation. The source keeps the driver detail. The debug output must not print the connection string.
+
+## HTTP boundaries
+
+The `api` capability renders RFC 9457 problem details. Map domain errors to stable status codes and titles, and keep internal details out of the response body. Log correlation IDs instead of payloads.
+
+## Tests
+
+- Assert the error variant and operation label.
+- Assert that secrets do not appear in `Display` or debug output.
+- Cover failure paths, not just the happy path.

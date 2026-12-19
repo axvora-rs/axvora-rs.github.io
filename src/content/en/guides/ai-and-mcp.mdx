@@ -1,0 +1,58 @@
+---
+title: AI and MCP
+description: Provider-neutral AI, tools, agents, memory and retrieval.
+icon: "Bot"
+order: 8
+tags: ["AI", "MCP", "Agents", "RAG"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+AI is an optional capability composed from the facade.
+
+```toml
+axvora = { version = "0.0.1", features = ["ai", "ai-tools", "ai-agents"] }
+```
+
+## Feature groups
+
+| Group | Features |
+| :--- | :--- |
+| Providers | `ai-provider-openai`, `ai-provider-ollama`, `ai-provider-unsloth` |
+| MCP | `ai-mcp`, `ai-mcp-stdio`, `ai-mcp-streamable-http` |
+| Tools | `ai-tools`, `ai-tools-mcp` |
+| Agents | `ai-agents`, `ai-multi-agent`, `ai-a2a`, `ai-a2a-client`, `ai-a2a-server` |
+| Memory | `ai-memory`, `ai-memory-sqlite`, `ai-memory-postgres` |
+| Retrieval | `ai-embeddings`, `ai-vector`, `ai-retrieval` |
+| Workflow | `ai-prompts`, `ai-structured-output`, `ai-workflows`, `ai-evaluation`, `ai-telemetry` |
+
+## What exists
+
+- Provider-neutral chat contracts with explicit OpenAI-compatible, Ollama and Unsloth adapters.
+- Deterministic routing and privacy policy: provider allowlists, approvals, locality,
+  classification, capability, health, region, cost and latency. Restricted data is
+  local-only.
+- Authorized tool registry: schemas, tenant and permission context, side effects, bounds,
+  audit and explicit MCP exposure. Tools are never inferred from routes or tables.
+- MCP client/server transports over stdio and Streamable HTTP.
+- Bounded agent runs with deadlines, cancellation, checkpoints, token and tool budgets and
+  action-bound approvals.
+- Multi-agent delegation and A2A adapters.
+- Tenant and principal scoped memory with SQLite persistence and retention.
+- Embedding, vector and retrieval contracts with exact in-memory cosine search,
+  provenance, authorized ingest/read/delete, explicit reindex and citations.
+- Immutable prompt versions with trust-role separation, rollback, structured output
+  validation and bounded corrections.
+- Optional jobs adapter for durable AI workflows with checkpoints, approvals, retries,
+  cancellation and progress.
+- OpenTelemetry instrumentation with closed labels that exclude request data.
+- Deterministic evaluation with dataset and result hashes.
+
+## Boundaries
+
+No live model inference, external MCP/A2A peer, vendor embedding/structured-output adapter,
+durable external vector backend or external-effect retry safety is verified. Treat model,
+tool and provider output as untrusted: enforce authorization and tenant scope before tool
+execution or persistence, and keep prompts, credentials and memory out of logs.
+
+See [Status and maturity](/docs/reference/status-and-maturity) for the evidence levels.

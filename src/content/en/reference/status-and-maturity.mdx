@@ -1,0 +1,41 @@
+---
+title: Status and maturity
+description: How to read Axvora's implementation status without overclaiming.
+icon: "Gauge"
+order: 6
+tags: ["Status", "Maturity", "Evidence"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+Axvora distinguishes evidence levels. A capability name in a design document is not evidence that it exists.
+
+## Evidence vocabulary
+
+| Level | Meaning |
+| :--- | :--- |
+| **Implemented** | The code exists and builds. |
+| **Compile-verified** | It builds for a provider, not necessarily against a live server. |
+| **Integration-verified** | A test exercised the behavior against a real local component or mock service. |
+| **Production-observed** | It ran in production with real traffic. |
+
+Axvora does **not** claim production readiness. No real infrastructure, security review, performance evidence, deployment or fault-recovery validation exists yet.
+
+## Current snapshot
+
+- **Application host and HTTP embedding** - implemented. Dependency validation, startup order, reverse shutdown and rollback are covered by tests.
+- **Databases** - SQLite experimental and locally verified; PostgreSQL/MySQL compile-verified; MariaDB not server-verified.
+- **Security** - contracts slice implemented: API, auth, authz, tenancy, host guard, sessions, CSRF. Full browser IdP flows are unverified.
+- **Service communication** - partial; in-process and HTTP transports locally verified.
+- **Messaging/jobs** - contracts plus durable SQL queues; SQLite verified, PostgreSQL/MySQL compile-only, Redis runtime unverified.
+- **Storage/documents/transfer** - filesystem provider tested; S3/Azure verified against mocks only.
+- **AI** - partial; local feature tests per slice. No live model or external MCP/A2A peer.
+- **Crypto** - partial; policy, key references, envelope encryption, hybrid TLS, ML-DSA and migration engine with mixed verification.
+- **Observability/resilience** - partial; unit and in-process integration tests.
+- **Frontend/studio** - the studio has no GUI yet.
+
+## Why this page exists
+
+The framework moves quickly. This page keeps the website honest: the guide explains how to use something, and this page says how far it has been verified.
+
+For the per-requirement evidence, read `docs/implementation-status.md` in the Axvora repository.

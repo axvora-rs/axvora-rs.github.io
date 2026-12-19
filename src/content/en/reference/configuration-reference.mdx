@@ -1,0 +1,110 @@
+---
+title: Configuration reference
+description: Every axvora.toml table and key.
+icon: "FileCog"
+order: 1
+tags: ["axvora.toml", "Reference"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Complete example
+
+```toml title="axvora.toml"
+[application]
+name = "commerce"
+environment = "development"
+
+[services.notifications]
+enabled = false
+
+[services.users]
+databases = ["users"]
+
+[databases.users]
+driver = "sqlite"
+url = "${USERS_DB_URL}"
+max_connections = 5
+acquire_timeout_seconds = 10
+tls_mode = "driver_default"
+
+[remote_services.orders]
+url = "${ORDERS_SERVICE_URL}"
+token = "${ORDERS_SERVICE_TOKEN}"
+timeout_seconds = 3
+max_request_bytes = 262144
+max_response_bytes = 1048576
+max_in_flight = 32
+
+[profiles.production.services.notifications]
+enabled = true
+
+[profiles.production.databases.users]
+max_connections = 20
+```
+
+## `[application]`
+
+| Key | Description |
+| :--- | :--- |
+| `name` | Application identity. |
+| `environment` | Selects the profile merged over the base settings. |
+
+## `[services.<id>]`
+
+| Key | Description |
+| :--- | :--- |
+| `enabled` | `false` removes the service before dependency and route validation. Omitted means enabled. |
+| `databases` | Named databases the service requires. Each becomes a required service dependency. |
+
+Configured service names must match registered services.
+
+## `[databases.<name>]`
+
+| Key | Description |
+| :--- | :--- |
+| `driver` | Database driver, for example `sqlite`, `postgres` or `mysql`. |
+| `url` | Connection URL. Supports `${ENV_VAR}` references. |
+| `max_connections` | Pool size. |
+| `acquire_timeout_seconds` | Timeout for acquiring a connection. |
+| `tls_mode` | TLS policy passed to the driver. |
+
+Database names listed under a service must exist here. Definitions are registered at the host and opened only when an active service declares them.
+
+## `[remote_services.<service-id>]`
+
+Requires the `service-http` feature.
+
+| Key | Description |
+| :--- | :--- |
+| `url` | Endpoint URL. Supports `${ENV_VAR}`. |
+| `token` | Bearer token. Must come from an environment variable or secret provider. |
+| `timeout_seconds` | Deadline including concurrency-slot wait. |
+| `max_request_bytes` | Request serialization cap. |
+| `max_response_bytes` | Response cap. |
+| `max_in_flight` | Per-service concurrency limit. |
+
+Plain HTTP is rejected outside loopback, redirects are disabled and calls are never retried automatically.
+
+## `[profiles.<name>...]`
+
+The profile named by `[application].environment` is deep-merged over the base configuration.
+
+- Tables merge recursively.
+- Arrays and scalars replace the base value.
+- Unset fields inherit the base value.
+- Profiles may override services, databases, remote endpoints and crypto policy.
+
+`axvora config check --profile <name>` selects another declared profile explicitly.
+
+## Environment references
+
+```toml
+url = "${USERS_DB_URL}"
+```
+
+A missing variable reports the setting path and variable name. Values are resolved when the profile is parsed; each process gets one immutable snapshot. Endpoint tokens are redacted from settings debug output.
+
+## Not implemented
+
+General CLI field overrides, automatic environment overlays beyond `${NAME}` references, secret-reference backends, reload and a complete capability/deployment model. Provider settings beyond databases and configured HTTP endpoints are not accepted yet.

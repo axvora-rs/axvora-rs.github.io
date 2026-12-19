@@ -1,0 +1,79 @@
+---
+title: Services
+description: The unit of composition in an Axvora application.
+icon: "Boxes"
+order: 1
+tags: ["Service", "Lifecycle", "Dependencies"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+import { ServiceGraphDiagram } from "@/components/features/docs/diagrams/architecture"
+
+A service is the unit of business logic and composition. Services are registered on the
+application host, started in dependency order and stopped in reverse order.
+
+## The Service trait
+
+```rust
+use async_trait::async_trait;
+use axvora::{Service, ServiceDescriptor, ServiceId};
+
+struct UsersService;
+
+#[async_trait]
+impl Service for UsersService {
+    fn descriptor(&self) -> ServiceDescriptor {
+        let id = ServiceId::new("users")
+            .unwrap_or_else(|error| panic!("static id is valid: {error}"));
+        ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"))
+    }
+}
+```
+
+`ServiceId` is validated at construction. A descriptor carries the service identity,
+version, declared dependencies and capability requirements.
+
+## Dependencies
+
+Dependencies are explicit:
+
+```rust
+let users = ServiceId::new("users").unwrap_or_else(|error| panic!("valid: {error}"));
+descriptor.dependencies.push(ServiceDependency::required(users));
+```
+
+- **Required** dependencies must be registered and enabled.
+- **Optional** dependencies are started first when present and skipped when absent.
+- Cycles, duplicate service IDs, missing required services and conflicting HTTP routes are
+  rejected before startup.
+
+<ServiceGraphDiagram />
+
+## HTTP services
+
+Implement `HttpService` to contribute routes:
+
+```rust
+use axvora::axum::{Router, routing::get};
+
+impl HttpService for UsersService {
+    fn router(&self) -> Router {
+        Router::new().route("/users", get(|| async { "users service" }))
+    }
+}
+```
+
+Two services may not declare the same method and path.
+
+## Lifecycle
+
+- Startup follows dependency order.
+- Shutdown runs in reverse order.
+- If a service's `start` hook fails, already-started services are rolled back.
+- Database pools and other host-owned resources are closed after service hooks.
+
+## Next
+
+- [Application host](/docs/concepts/application-host)
+- [Modular monolith guide](/docs/guides/modular-monolith)

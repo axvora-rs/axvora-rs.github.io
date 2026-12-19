@@ -1,0 +1,83 @@
+---
+title: CLI reference
+description: All axvora command groups at a glance.
+icon: "SquareTerminal"
+order: 2
+tags: ["CLI", "Reference"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+Run `axvora --help` or `axvora <command> --help` for the flags installed in your checkout.
+
+## Project
+
+| Command | Description |
+| :--- | :--- |
+| `axvora new <name>` | Create a runnable standalone project. |
+| `axvora dev` | Test, build, start, watch and rebuild the application. |
+| `axvora doctor [--json]` | Validate Cargo, configuration and service manifests. |
+
+`dev` options include `--package`, `--bin`, `--debounce-ms` and repeated `--ignore`.
+
+## Configuration
+
+| Command | Description |
+| :--- | :--- |
+| `axvora config check` | Validate `axvora.toml`. |
+| `axvora config check --file <path>` | Validate another file. |
+| `axvora config check --profile <name>` | Validate a declared profile. |
+
+## Services
+
+| Command | Description |
+| :--- | :--- |
+| `axvora service list` | List services from `services/*/service.toml`. |
+| `axvora service inspect <name>` | Show one service manifest. |
+| `axvora service graph` | Export the validated graph as Mermaid or JSON. |
+| `axvora service scaffold <name>` | Create a service crate and manifest. |
+| `axvora service enable <name>` | Enable a service. |
+| `axvora service disable <name>` | Disable a service without breaking the graph. |
+| `axvora service remove <name>` | Plan removal; `--confirm` archives it. |
+| `axvora service extract <name> --output <path>` | Plan extraction; `--confirm` copies it out. |
+
+## Resources
+
+| Command | Description |
+| :--- | :--- |
+| `axvora resource scaffold <name>` | Generate CRUD handlers, validation, routes and tests. |
+| `axvora resource scaffold <name> --dry-run` | Preview without writing. |
+
+## API
+
+| Command | Description |
+| :--- | :--- |
+| `axvora api routes [--json]` | List declared service routes. |
+| `axvora api openapi` | Export declared contracts as OpenAPI. |
+| `axvora api request <method> <loopback-url>` | Send a bounded loopback request. |
+| `axvora api history` | Show saved request metadata. |
+| `axvora api test-draft <ID> ...` | Generate, compile and run an in-process test. |
+
+`api request` supports `--save-request`, `--body-file` and confirmed replay. `api test-draft`
+supports `--path`, `--expect-status`, `--fixture-file`, `--expect-json-file`, `--name`,
+`--dry-run`, `--compile-only` and `--confirm`.
+
+## Database
+
+| Command | Description |
+| :--- | :--- |
+| `axvora db list` | List configured databases. |
+| `axvora db inspect <name>` | Show redacted database settings. |
+| `axvora db health <name>` | Check connectivity. |
+| `axvora db status <name>` | Show migration status. |
+| `axvora db migrate <name>` | Apply migrations. |
+| `axvora db plan <name>` | Show the migration plan. |
+| `axvora db create <name>` | Create a migration. |
+| `axvora db schema <name> [--json]` | Inspect schema (SQLite only). |
+| `axvora db rows <name> --table <table>` | Read bounded rows (SQLite only). |
+
+## Notes
+
+- `doctor` is read-only and never starts external services.
+- API requests are restricted to literal loopback IPs.
+- Database schema and row inspection currently require the SQLite provider.

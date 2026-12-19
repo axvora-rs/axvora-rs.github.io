@@ -1,0 +1,77 @@
+---
+title: Project layout
+description: How the Axvora ecosystem and an application workspace are organized.
+icon: "FolderTree"
+order: 4
+tags: ["Workspace", "Cargo", "Repository"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Ecosystem repositories
+
+Axvora is split across independent Rust workspaces and git repositories. Each area can
+build and release on its own:
+
+- `axvora` - the public facade and the `axvora-cli` application
+- `foundation` - core contracts and shared primitives
+- `runtime` - application host, communication, resilience and observability
+- `data` - database contracts, providers and query support
+- `identity` - authentication, authorization and tenancy
+- `messaging` - messaging and jobs
+- `storage` - storage and integration adapters
+- `enterprise` - audit, documents, transfer, workflow, calendar, flags, notifications and i18n
+- `ai` - AI providers, tools, MCP, agents, memory, retrieval and prompts
+- `crypto` - cryptographic policy and providers
+- `harness` - agentic engineering harness
+- `integration` - runnable examples and cross-repository verification
+
+Capability crates are published independently. The `axvora` facade re-exports each one
+behind a matching Cargo feature.
+
+## The framework workspace
+
+The `axvora` repository is its own Cargo workspace with two members:
+
+```text
+axvora/
+├── crates/axvora/     # public facade
+├── apps/cli/          # axvora-cli
+├── docs/              # architecture, ADRs, engineering docs
+└── Cargo.toml
+```
+
+Sibling capability crates are declared as workspace dependencies and patched locally
+during development. Distributable manifests use semver dependencies, never `path`
+dependencies.
+
+## An application workspace
+
+A composed application typically looks like this:
+
+```text
+my-app/
+├── Cargo.toml
+├── axvora.toml
+├── src/
+│   └── main.rs
+└── services/
+    ├── users/
+    │   ├── Cargo.toml
+    │   ├── service.toml
+    │   └── src/
+    └── orders/
+        ├── Cargo.toml
+        ├── service.toml
+        └── src/
+```
+
+`axvora service scaffold <name>` creates `services/<name>/` with a workspace crate and a
+typed `service.toml`, adds the crate to `Cargo.toml` and enables the service in
+`axvora.toml`.
+
+## Next
+
+- [Services](/docs/concepts/services)
+- [Configuration](/docs/concepts/configuration)
+- [Crate map](/docs/reference/crate-map)

@@ -1,0 +1,59 @@
+---
+title: Jobs and messaging
+description: Outbox/inbox, brokers and durable job queues.
+icon: "Workflow"
+order: 6
+tags: ["Jobs", "Messaging", "Outbox", "Redis"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Messaging
+
+```toml
+axvora = { version = "0.0.1", features = ["messaging-sqlite"] }
+# or "messaging-postgres", "messaging-mysql", "messaging-redis"
+```
+
+`axvora-messaging` provides:
+
+- outbox/inbox contracts and in-memory implementations
+- `flush_outbox` and `consume_once`
+- durable SQL outbox, inbox and dead-letter stores
+- Redis Streams consumer groups with pending reclaim, dead-letter streams and replay
+- transaction-scoped SQL writes so business mutations and outbox/inbox records commit or
+  roll back together
+- tenant-validated outbox enqueue and tenant-scoped inbox deduplication
+
+SQLite tests cover both transaction outcomes, duplicate suppression, retryable handler
+failure, retry scheduling, dead-letter requeue and broker-outage handling. PostgreSQL/MySQL
+compile support and Redis runtime behavior are not verified against live providers here.
+
+## Jobs
+
+```toml
+axvora = { version = "0.0.1", features = ["jobs-sqlite"] }
+```
+
+`axvora-jobs` provides queue contracts, leases, bounded retry backoff, cron schedules,
+in-memory and SQL queues and explicit tenant-scoped operations.
+
+The worker loop (`process_once`, `run_worker`) supports graceful shutdown. PostgreSQL and
+MySQL use `FOR UPDATE SKIP LOCKED`; SQLite tests cover leases, expired-lease recovery,
+scheduling, cancellation, progress and worker shutdown.
+
+## Tenancy
+
+Tenant-scoped variants exist for:
+
+- outbox enqueue and inbox deduplication
+- job enqueue, claim, read, complete, fail, cancel and progress
+
+Existing unscoped inbox entries are not assigned to tenants automatically. Trusted relays
+still read and publish across tenants with tenant metadata.
+
+## Rules
+
+- Use in-memory stores only for tests and single-process hosts.
+- Do not present a compile-verified provider as durable production support.
+- Keep handler failures retryable and bounded; let the queue dead-letter after the budget.

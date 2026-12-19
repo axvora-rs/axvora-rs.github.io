@@ -1,0 +1,61 @@
+---
+title: Storage, documents and transfer
+description: Object storage, typed documents and import/export.
+icon: "HardDrive"
+order: 7
+tags: ["Storage", "Documents", "CSV", "XLSX"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Object storage
+
+```toml
+axvora = { version = "0.0.1", features = ["storage"] }
+# providers:
+# "storage-s3", "storage-azure"
+```
+
+`axvora-storage` provides streaming `ByteStream` contracts and a path-traversal-safe local
+filesystem provider. `TenantObjectStore` scopes reads, writes, deletes and prefix listings
+beneath `tenants/{tenant}/`; a two-tenant regression test verifies separation.
+
+Provider status:
+
+- **S3-compatible** - SigV4 signing, path-style or virtual-hosted addressing, HTTPS by
+  default, streaming upload/download, HEAD, DELETE and ListObjectsV2. Verified against an
+  in-process mock endpoint; the signer matches the official AWS example vector. No live
+  S3/MinIO conformance.
+- **Azure Blob** - SharedKey signing, HTTPS by default, streaming block-blob upload,
+  download, HEAD, DELETE and List Blobs. Verified against a mock endpoint; no live
+  Azure/Azurite conformance.
+- Multipart uploads, presigned URLs, quotas and lifecycle policies are not implemented.
+
+## Documents
+
+```toml
+axvora = { version = "0.0.1", features = ["documents"] }
+```
+
+Typed-block documents with `{{name}}` placeholders and Markdown, HTML or plain rendering.
+Output is escaped. Version history, retention and search are not implemented.
+
+## Import and export
+
+```toml
+axvora = { version = "0.0.1", features = ["transfer", "transfer-xlsx"] }
+```
+
+- Streaming CSV, JSON-lines and XML import/export
+- XLSX export/import behind the `xlsx` feature
+- Bounded rows, columns and bytes
+- Formula-injection neutralisation
+
+PDF export, background report pipelines, dry runs, conflict handling and progress are not
+implemented.
+
+## Rules
+
+- Bound every stream and buffer at the external boundary.
+- Keep tenant scoping at the storage view, not in callers.
+- A mock-verified provider is not a live-server guarantee.

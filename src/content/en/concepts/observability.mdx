@@ -1,0 +1,61 @@
+---
+title: Observability and resilience
+description: Metrics, health, tracing and bounded failure handling.
+icon: "Activity"
+order: 8
+tags: ["Metrics", "Health", "OTLP", "Resilience"]
+createdAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Observability
+
+Enable the capability:
+
+```toml
+axvora = { version = "0.0.1", features = ["observability"] }
+```
+
+`axvora-observability` provides:
+
+- a bounded metrics registry with counters, gauges and histograms
+- Prometheus text exposition with label escaping and a series limit
+- readiness/liveness health aggregation with per-component scopes
+
+The host composes `/health/live` and `/health/ready` from that registry. Readiness returns
+`503` when unhealthy; liveness is unaffected by readiness-only failures.
+
+Optional exporters:
+
+```toml
+axvora = { version = "0.0.1", features = ["observability-otlp", "observability-logging"] }
+```
+
+- **OTLP/HTTP** - OTLP JSON span encoding, resource attributes, bounded batching with drop
+  counters, retention of failed batches and partial-success accounting.
+- **Logging** - JSON, compact and pretty formats, per-target level directives and a
+  single-installation guard.
+
+Live-collector verification remains deferred.
+
+## Resilience
+
+```toml
+axvora = { version = "0.0.1", features = ["resilience"] }
+```
+
+`axvora-resilience` provides:
+
+- a circuit breaker with half-open probing
+- a bounded per-key token-bucket rate limiter
+- a bounded-concurrency limiter with an explicit queue limit
+- an explicit timeout helper
+
+Distributed circuit state, adaptive load shedding and provider-specific retry
+orchestration are not implemented.
+
+## Guidance
+
+- Bound every queue, concurrency limit, request size and timeout at an external boundary.
+- Keep metric labels closed and free of request data.
+- Do not claim production readiness from local tests alone.
