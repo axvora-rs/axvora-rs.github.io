@@ -144,7 +144,7 @@ Each exception has an owner (`frontend maintainers`) and a review date
   visual matrix still runs in CI with `PLAYWRIGHT_ALL_BROWSERS=1`.
 - **LGPL dependency — resolved for the Pages deployment (2026-12-21).**
   `@img/sharp-libvips-*` (LGPL-3.0-or-later) enters only as Next.js's
-  *optional* `sharp` dependency. This site imports `next/image` nowhere, and
+  _optional_ `sharp` dependency. This site imports `next/image` nowhere, and
   the deployed static-export artifact (`out/`) contains zero native files
   (`.node`, `sharp` or `vips`), so libvips is not distributed and no LGPL
   obligations arise from publishing the site. Full evidence:

@@ -12,12 +12,12 @@ LGPL obligations arise from publishing the website.
 
 ## Evidence (2026-12-21, canonical repo)
 
-| Check | Result |
-| :--- | :--- |
-| `next/image` imports in `src/` | 0 (`grep -rn "next/image" src/`) |
-| Native files in export artifact | 0 (`find out -name "*.node" -o -iname "*sharp*" -o -iname "*vips*"` → empty) |
-| `sharp` in `package.json` | absent; present in `bun.lock` only as Next.js's **optional** dependency (`@img/sharp-*`, `optionalDependencies`) |
-| Client chunks referencing sharp | 0 (checked 2026-12-21 release candidate) |
+| Check                           | Result                                                                                                           |
+| :------------------------------ | :--------------------------------------------------------------------------------------------------------------- |
+| `next/image` imports in `src/`  | 0 (`grep -rn "next/image" src/`)                                                                                 |
+| Native files in export artifact | 0 (`find out -name "*.node" -o -iname "*sharp*" -o -iname "*vips*"` → empty)                                     |
+| `sharp` in `package.json`       | absent; present in `bun.lock` only as Next.js's **optional** dependency (`@img/sharp-*`, `optionalDependencies`) |
+| Client chunks referencing sharp | 0 (checked 2026-12-21 release candidate)                                                                         |
 
 `sharp` is used by Next.js only for `next/image` optimization, which this
 site does not use. The Node-server deployment (`bun run start`) likewise
