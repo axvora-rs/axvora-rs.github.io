@@ -47,8 +47,10 @@ jobs:
             - name: Add redirect shims and .nojekyll
               run: |
                   printf '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/en"><title>Axvora</title></head><body><a href="/en">Axvora documentation</a></body></html>\n' > out/index.html
-                  mkdir -p out/docs
+                  mkdir -p out/docs out/en/docs/getting-started
                   printf '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/en/docs/getting-started/installation"><title>Axvora</title></head><body><a href="/en/docs/getting-started/installation">Installation</a></body></html>\n' > out/docs/index.html
+                  cp out/docs/index.html out/en/docs/index.html
+                  cp out/docs/index.html out/en/docs/getting-started/index.html
                   touch out/.nojekyll
             - name: Configure Pages
               uses: actions/configure-pages@v5
