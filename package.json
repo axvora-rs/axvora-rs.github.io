@@ -15,6 +15,7 @@
         "arch:test": "bun scripts/arch-negative-test.ts",
         "ci:validate": "bun scripts/validate-ci.ts",
         "docs:check": "bun scripts/check-docs.ts",
+        "links:check:external": "bun scripts/check-external-links.ts",
         "metadata:sync": "bun scripts/sync-cargo-metadata.ts",
         "metadata:check:local": "bun scripts/sync-cargo-metadata.ts --check",
         "metadata:check:strict": "bun scripts/sync-cargo-metadata.ts --check --strict",

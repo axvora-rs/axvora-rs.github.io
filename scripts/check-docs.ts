@@ -9,11 +9,34 @@ import { FRAMEWORK_VERSION } from "../src/lib/versions"
  * not fetched (network flakiness is not a content defect).
  */
 const contentRoot = path.join("src", "content", "en")
+const metadataPath = path.join(
+    "src",
+    "components",
+    "features",
+    "docs",
+    "diagrams",
+    "cargo-metadata.json",
+)
+/**
+ * Tokens that look like crate names but are not packages: the GitHub
+ * organization and the archived-services directory written by the CLI.
+ */
+const CRATE_REFERENCE_ALLOWLIST = new Set(["axvora-rs", "axvora-removed-services"])
 const failures: string[] = []
+const knownCrates = new Set<string>()
+if (existsSync(metadataPath)) {
+    const metadata = JSON.parse(readFileSync(metadataPath, "utf8")) as {
+        repositories: { packages: { name: string }[] }[]
+    }
+    for (const repository of metadata.repositories) {
+        for (const pkg of repository.packages) knownCrates.add(pkg.name)
+    }
+}
 let files = 0
 let links = 0
 let imports = 0
 let versions = 0
+let crates = 0
 
 function fail(file: string, message: string): void {
     failures.push(`${file}: ${message}`)
@@ -142,6 +165,15 @@ for (const rawFile of new Bun.Glob("src/content/en/**/*.mdx").scanSync({ onlyFil
         }
     }
 
+    for (const match of content.matchAll(/\baxvora[a-z0-9-]*\b/g)) {
+        const name = match[0]
+        if (CRATE_REFERENCE_ALLOWLIST.has(name)) continue
+        if (knownCrates.size > 0 && !knownCrates.has(name)) {
+            fail(file, `crate reference not in Cargo metadata: ${name}`)
+        }
+        crates += 1
+    }
+
     for (const match of content.matchAll(/^\s*import\s+[^"']*from\s+["']([^"']+)["']/gm)) {
         const specifier = match[1]
         if (!specifier) continue
@@ -159,5 +191,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-    `Documentation integrity passed: ${files} files, ${links} links, ${imports} imports, ${versions} dependency versions.`,
+    `Documentation integrity passed: ${files} files, ${links} links, ${imports} imports, ${versions} dependency versions, ${crates} crate references.`,
 )

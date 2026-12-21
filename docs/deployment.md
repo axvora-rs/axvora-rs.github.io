@@ -1,9 +1,8 @@
 # Website deployment (GitHub Pages)
 
 Canonical repository: `axvora-rs/axvora-rs.github.io` (branch `master`).
-Domain: `https://axvora-rs.github.io`. The `webseit/` working copy is the
-pre-consolidation duplicate and must not be developed in (see
-`CONSOLIDATION.md` in that directory).
+Domain: `https://axvora-rs.github.io`. This is the only website working copy;
+the former `webseit/` duplicate was consolidated into it and removed.
 
 ## How it deploys
 
@@ -38,7 +37,8 @@ automatic.
 
 ## Verification (local, 2026-12-21)
 
-`AXVORA_STATIC_EXPORT=1 bun run build` succeeds (44+ static pages); the
-exported tree serves `/en`, docs pages, `/sitemap.xml` and `/robots.txt`
-correctly under a static file server. GitHub-hosted execution is unverified
-until the first workflow run on `master`.
+`AXVORA_STATIC_EXPORT=1 NEXT_PUBLIC_SITE_URL=https://axvora-rs.github.io bun run build`
+succeeds (48 exported pages); the exported tree contains `/en`, docs pages,
+`/sitemap.xml` (absolute URLs on the public domain) and `/robots.txt`. GitHub-hosted
+execution is unverified until the first workflow run on `master`; the Pages source
+setting (**GitHub Actions**) is a maintainer step in the repository settings.

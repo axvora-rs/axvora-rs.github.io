@@ -11,6 +11,13 @@ versions come from Cargo metadata (`src/lib/generated/versions.ts`).
 - GitHub Pages deployment workflow (`.github/workflows/deploy-pages.yml`)
   with env-gated static export (`AXVORA_STATIC_EXPORT=1`) and redirect shims.
 - Migration and upgrades guide.
+- Enterprise application example guide, walking through the committed
+  `example-enterprise-app` (authz, workflow, audit, documents, notifications).
+- `docs:check` now validates every `axvora-*` crate reference in the
+  documentation against the committed Cargo metadata artifact, so renamed or
+  removed crates cannot linger in the docs.
+- Opt-in external link checker (`bun run links:check:external`) for
+  documentation URLs.
 - This changelog.
 
 ### Fixed
@@ -24,6 +31,9 @@ versions come from Cargo metadata (`src/lib/generated/versions.ts`).
   (`/catalog`); released code serves `/hello`. Docs now match the released
   example exactly.
 - CI workflow triggered on `main`; canonical branch is `master`.
+- Deployment notes still referred to the removed `webseit/` duplicate and an
+  outdated page count; they now describe the canonical repository and the
+  verified static export.
 
 ## [0.2.0] — 2026-12-21
 

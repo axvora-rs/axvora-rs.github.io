@@ -1,0 +1,103 @@
+---
+title: Enterprise application example
+description: Walk through a tenant-aware order workflow that composes five capability crates.
+icon: "ShieldCheck"
+order: 12
+tags: ["Example", "Authz", "Workflow", "Audit", "Notifications"]
+createdAt: "2026-12-21"
+updatedAt: "2026-12-21"
+---
+
+The `example-enterprise-app` in the integration repository is a synthetic, tenant-aware
+order approval flow. It composes five independent capability crates - authorization,
+workflow, audit, documents and notifications - and runs without a database, broker or
+Docker.
+
+```bash
+git clone https://github.com/axvora-rs/integration
+cd integration
+cargo run -p example-enterprise-app
+```
+
+```text
+Synthetic order ORD-1001: state=fulfilled, notifications=1, audit_events=2
+Invoice HTML bytes: 364
+```
+
+## What it demonstrates
+
+| Concern | Crate | What the example does |
+| :--- | :--- | :--- |
+| Authorization | `axvora-authz` | RBAC policy scoped to a tenant; denies cross-tenant and anonymous requests |
+| Workflow | `axvora-workflow` | Validated state machine `submitted → approved → fulfilled` |
+| Audit | `axvora-audit` | Hash-chained records for each successful transition, then `verify()` |
+| Documents | `axvora-documents` | Typed-block invoice with placeholders, escaped HTML rendering |
+| Notifications | `axvora-notifications` | Template catalog, recipient preferences, in-memory transport |
+
+## Authorization is deny-by-default
+
+```rust
+fn order_approval_policy() -> Result<RbacPolicy, Box<dyn Error>> {
+    let mut policy = RbacPolicy::new();
+    policy.add_role(
+        Role::new("order-approver")
+            .scoped_to(TENANT)
+            .grant(Permission::new("orders:approve")?),
+    );
+    Ok(policy)
+}
+```
+
+The role is scoped to one tenant and grants one permission. The request carries subject,
+action, resource, resource ID and tenant, and the decision must be `is_allowed()`. The
+example's tests assert that the same subject is denied for another tenant and that an
+anonymous subject is denied.
+
+## The workflow is a validated state machine
+
+```rust
+WorkflowDefinition::builder("order-fulfillment", "submitted")
+    .transition(Transition::new("approve", "submitted", "approved"))
+    .transition(Transition::new("dispatch", "approved", "fulfilled"))
+    .terminal("fulfilled")
+    .build()?
+```
+
+A rejected transition leaves the state unchanged and records no history - the test applies
+`dispatch` before `approve` and asserts the order is still `submitted`.
+
+## Audit records are chained and verified
+
+Each successful transition appends an `AuditRecord` with actor, tenant and outcome; the
+example calls `audit.verify()` before returning. A denied approval appends a `Denied`
+record and aborts.
+
+## Documents escape untrusted values
+
+The customer name in the example is deliberately hostile:
+
+```rust
+let customer = "Synthetic Customer <script>alert(1)</script>";
+```
+
+The rendered HTML contains `&lt;script&gt;` and the test asserts that the raw `<script>` tag
+never appears. Treat model, user and provider text as untrusted at every render boundary.
+
+## Notifications use templates and preferences
+
+The template catalog holds one email template, the notification names its tenant, and the
+router dispatches only channels the recipient preferences allow. The in-memory transport
+returns one receipt per delivery; a production transport replaces it without changing the
+call site.
+
+## What this example is not
+
+- It is synthetic data, not a production application.
+- It composes capability libraries directly; it does not start the HTTP host.
+- It verifies behavior locally only: no live SMTP relay, database or external identity
+  provider is involved.
+- The tenant, order and customer values are fixtures.
+
+For the surrounding pieces see [Authentication](/docs/guides/authentication),
+[Storage, documents and transfer](/docs/guides/storage-documents-transfer) and
+[Status and maturity](/docs/reference/status-and-maturity).

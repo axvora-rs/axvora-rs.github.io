@@ -40,6 +40,7 @@ redirects to `/en`.
 | `bun run perf:lighthouse` | Lighthouse CI (lab) |
 | `bun run metadata:sync` | Regenerate Cargo metadata + version constants |
 | `bun run metadata:check:strict` | Drift check against pinned ecosystem revisions |
+| `bun run links:check:external` | Opt-in external URL check (needs network) |
 
 ## Deployment
 
