@@ -5,7 +5,7 @@ icon: "FileCog"
 order: 1
 tags: ["axvora.toml", "Reference"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
 
 ## Complete example
@@ -86,6 +86,82 @@ Requires the `service-http` feature.
 
 Plain HTTP is rejected outside loopback, redirects are disabled and calls are never retried automatically.
 
+## `[ai]`
+
+Requires the `ai-config` feature. The AI table is strictly validated and holds no secrets;
+credentials are referenced by name only.
+
+```toml
+[ai]
+enabled = true
+
+[ai.providers.local]
+kind = "ollama"          # openai_compatible | ollama | unsloth
+enabled = true
+local = true
+endpoint = "http://127.0.0.1:11434"
+
+[ai.models.chat]
+provider = "local"
+capabilities = ["chat", "streaming"]
+
+[ai.routing]
+allowed_providers = ["local"]
+local_only = true
+```
+
+| Table | Keys |
+| :--- | :--- |
+| `[ai]` | `enabled` |
+| `[ai.providers.<id>]` | `kind`, `enabled`, `local`, `region`, `endpoint`, `credential_ref` |
+| `[ai.models.<id>]` | `provider`, `enabled`, `capabilities`, `max_context_tokens`, `max_output_tokens` |
+| `[ai.routing]` | `allowed_providers`, `allowed_regions`, `local_only`, `max_fallbacks` |
+| `[ai.agents]` | `enabled`, `max_steps`, `max_tool_calls`, `max_delegation_depth`, `timeout_seconds` |
+| `[ai.mcp]` | `enabled`, `transports`, `exposed_tools` |
+| `[ai.retrieval]` | `enabled`, `provider`, `max_results`, `max_document_bytes` |
+| `[ai.memory]` | `enabled`, `provider`, `retention_seconds`, `allow_sensitive_storage` |
+| `[ai.privacy]` | `local_only`, `allow_external_access`, `log_prompts` |
+| `[ai.budgets]` | `max_model_calls`, `max_tool_calls`, `max_input_tokens`, `max_output_tokens`, `max_cost_microusd` |
+
+Privacy defaults are fail-closed: `local_only = true`, `allow_external_access = false` and
+`log_prompts = false`. Routing denies every provider until one is allow-listed. Inspect the
+effective settings with `axvora ai status`.
+
+## `[crypto]`
+
+Requires the `crypto` feature. The table is a versioned `CryptoPolicy`; every field is
+validated before it is applied.
+
+```toml
+[crypto]
+version = "v1"
+profile = "standard"
+exceptions = []
+
+[crypto.transport]
+minimum_version = "tls13"
+allowed_key_exchange_groups = ["X25519"]
+require_hybrid_key_exchange = false
+allow_session_resumption = true
+allow_early_data = false
+
+[crypto.authentication]
+require_peer_certificate = false
+accepted_trust_domains = ["internal.example"]
+
+[crypto.signatures]
+allowed_algorithms = ["EdDSA"]
+deprecated_after_unix_seconds = {}
+
+[crypto.storage]
+allowed_algorithms = ["AES-256-GCM"]
+deprecated_after_unix_seconds = {}
+```
+
+Policy sections: `transport`, `authentication`, `signatures`, `storage`, `providers` and
+`exceptions`. The post-quantum profile requires hybrid key exchange and TLS 1.3. Validate
+with `axvora crypto status` (feature `crypto-config`) before starting the host.
+
 ## `[profiles.<name>...]`
 
 The profile named by `[application].environment` is deep-merged over the base configuration.
@@ -93,7 +169,8 @@ The profile named by `[application].environment` is deep-merged over the base co
 - Tables merge recursively.
 - Arrays and scalars replace the base value.
 - Unset fields inherit the base value.
-- Profiles may override services, databases, remote endpoints and crypto policy.
+- Profiles may override services, databases, remote endpoints, crypto policy and (with
+  `ai-config`) AI settings.
 
 `axvora config check --profile <name>` selects another declared profile explicitly.
 
@@ -107,4 +184,4 @@ A missing variable reports the setting path and variable name. Values are resolv
 
 ## Not implemented
 
-General CLI field overrides, automatic environment overlays beyond `${NAME}` references, secret-reference backends, reload and a complete capability/deployment model. Provider settings beyond databases and configured HTTP endpoints are not accepted yet.
+General CLI field overrides, automatic environment overlays beyond `${NAME}` references, secret-reference backends, reload and a complete capability/deployment model.

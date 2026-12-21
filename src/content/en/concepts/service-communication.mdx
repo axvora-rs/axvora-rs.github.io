@@ -8,6 +8,8 @@ createdAt: "2026-12-19"
 updatedAt: "2026-12-19"
 ---
 
+import { ServiceCallDiagram } from "@/components/features/docs/diagrams/communication"
+
 `axvora-communication` keeps request and response types in the application and delegates
 delivery through a replaceable `ServiceTransport`. The core contract has no HTTP
 dependency. The optional `service-http` facade feature adds the HTTP transport.
@@ -88,6 +90,8 @@ max_in_flight = 32
 - The token must come from an environment variable or secret provider.
 - Deadlines, byte budgets and concurrency are enforced per service.
 - Non-success statuses are surfaced without response bodies.
+
+<ServiceCallDiagram />
 - Transport errors omit URLs and payloads.
 - No automatic retries.
 

@@ -11,9 +11,15 @@
             "**",
             "!node_modules",
             "!.next",
+            "!out",
             "!dist",
             "!build",
+            "!coverage",
+            "!test-results",
+            "!playwright-report",
+            "!blob-report",
             "!graphify-out",
+            "!.lighthouseci",
             "!.agents",
             "!.claude",
             "!.codex",
@@ -23,6 +29,8 @@
             "!skills-lock.json",
             "!tsconfig.tsbuildinfo",
             "!next-env.d.ts",
+            "!src/components/features/docs/diagrams/cargo-metadata.json",
+            "!src/lib/generated/versions.ts",
             "!AGENTS.md",
             "!README.md",
             "!note.md",
@@ -50,24 +58,37 @@
                 "noRedundantAlt": "off"
             },
             "correctness": {
-                "noUnusedImports": "warn",
+                "noUnusedImports": "error",
+                "noUnusedVariables": "error",
                 "useExhaustiveDependencies": {
-                    "level": "warn",
+                    "level": "error",
                     "options": {
                         "reportUnnecessaryDependencies": false
                     }
                 }
             },
+            "complexity": {
+                "noExcessiveCognitiveComplexity": {
+                    "level": "error",
+                    "options": {
+                        "maxAllowedComplexity": 15
+                    }
+                }
+            },
+            "nursery": {
+                "useExhaustiveSwitchCases": "error"
+            },
             "performance": {
                 "noImgElement": "off"
             },
             "style": {
-                "noNonNullAssertion": "off"
+                "noNonNullAssertion": "error"
             }
         },
         "domains": {
             "next": "recommended",
-            "react": "recommended"
+            "react": "recommended",
+            "types": "recommended"
         }
     },
     "assist": {

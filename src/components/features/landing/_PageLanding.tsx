@@ -1,23 +1,21 @@
-"use client"
-
-import { ArrowUpRight, Check, Copy } from "lucide-react"
-import { motion, type Variants } from "motion/react"
-import { useTranslations } from "next-intl"
+import { ArrowUpRight } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 import Footer from "@/components/common/Footer"
 import MainNav from "@/components/common/MainNav"
 import AnimatedArrow from "@/components/ui/AnimatedArrow"
-import Badge from "@/components/ui/Badge"
+import { Badge } from "@/components/ui/Badge"
 import Button from "@/components/ui/Button"
 import { BorderBeam } from "@/components/ui/border-beam"
 import { DotPattern } from "@/components/ui/dot-pattern"
-import { useCopy } from "@/hooks/use-copy"
 import { Link } from "@/i18n/navigation"
 import { REPO_URL } from "@/lib/constants"
+import { FRAMEWORK_VERSION } from "@/lib/versions"
 import CodeSample from "./CodeSample"
 import CompositionField from "./CompositionField"
 import FactsStrip from "./FactsStrip"
 import FeatureBento from "./FeatureBento"
 import GuideIndex from "./GuideIndex"
+import InstallLine from "./InstallLine"
 import SignalMarquee from "./SignalMarquee"
 
 const PILLARS = [
@@ -47,49 +45,8 @@ const PILLARS = [
     },
 ] as const
 
-const heroStagger: Variants = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
-}
-
-const lineReveal: Variants = {
-    hidden: { y: "105%" },
-    show: { y: "0%", transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } },
-}
-
-const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 12 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] } },
-}
-
-function InstallLine() {
-    const { copied, copy } = useCopy({ resetAfterMs: 1800 })
-    const command = 'axvora = "0.0.1"'
-
-    return (
-        <div className="group mt-8 inline-flex max-w-full items-stretch border bg-card/80 font-mono text-xs backdrop-blur-sm">
-            <span className="hidden items-center border-r px-2.5 text-muted-foreground sm:flex">
-                Cargo.toml
-            </span>
-            <code className="min-w-0 truncate px-3 py-2.5 text-foreground/90">{command}</code>
-            <button
-                type="button"
-                onClick={() => copy(command)}
-                aria-label="Copy dependency line"
-                className="flex w-10 cursor-pointer items-center justify-center border-l text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-            >
-                {copied ? (
-                    <Check aria-hidden="true" className="size-3.5 text-signal" />
-                ) : (
-                    <Copy aria-hidden="true" className="size-3.5" />
-                )}
-            </button>
-        </div>
-    )
-}
-
-export default function PageLanding() {
-    const tMetadata = useTranslations("metadata")
+export default async function PageLanding() {
+    const tMetadata = await getTranslations("metadata")
 
     return (
         <>
@@ -116,13 +73,11 @@ export default function PageLanding() {
                     </div>
 
                     <div className="shell relative grid gap-12 pb-10 pt-14 sm:pt-16 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-16 lg:pt-20">
-                        <motion.div
-                            variants={heroStagger}
-                            initial="hidden"
-                            animate="show"
-                            className="min-w-0 lg:col-span-7"
-                        >
-                            <motion.div variants={fadeUp} className="mb-7 flex items-center gap-3">
+                        <div className="min-w-0 lg:col-span-7">
+                            <div
+                                className="a-rise mb-7 flex items-center gap-3"
+                                style={{ animationDelay: "0.05s" }}
+                            >
                                 <Badge
                                     variant="outline"
                                     className="mono-label h-auto gap-2 rounded-none border-border bg-background/70 px-2.5 py-1.5 backdrop-blur-sm"
@@ -134,35 +89,38 @@ export default function PageLanding() {
                                     composable Rust application framework
                                 </Badge>
                                 <span className="hidden h-px flex-1 bg-border sm:block" />
-                            </motion.div>
+                            </div>
 
                             <h1 className="font-display text-display">
-                                <span className="block overflow-hidden pb-1">
-                                    <motion.span variants={lineReveal} className="block">
+                                <span className="a-hero-reveal block pb-1">
+                                    <span
+                                        className="a-hero-line block"
+                                        style={{ animationDelay: "0.14s" }}
+                                    >
                                         Build backends.
-                                    </motion.span>
+                                    </span>
                                 </span>
-                                <span className="block overflow-hidden pb-1">
-                                    <motion.span
-                                        variants={lineReveal}
-                                        className="block text-foreground/85"
+                                <span className="a-hero-reveal block pb-1">
+                                    <span
+                                        className="a-hero-line block text-foreground/85"
+                                        style={{ animationDelay: "0.23s" }}
                                     >
                                         <span className="italic text-signal">Compose</span> the
                                         rest.
-                                    </motion.span>
+                                    </span>
                                 </span>
                             </h1>
 
-                            <motion.p
-                                variants={fadeUp}
-                                className="mt-7 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-lg"
+                            <p
+                                className="a-rise mt-7 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-lg"
+                                style={{ animationDelay: "0.32s" }}
                             >
                                 {tMetadata("description")}
-                            </motion.p>
+                            </p>
 
-                            <motion.div
-                                variants={fadeUp}
-                                className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center"
+                            <div
+                                className="a-rise mt-8 flex flex-col gap-2 sm:flex-row sm:items-center"
+                                style={{ animationDelay: "0.41s" }}
                             >
                                 <Button size="lg" className="w-full sm:w-auto" asChild>
                                     <Link href="/docs/getting-started/installation">
@@ -182,18 +140,16 @@ export default function PageLanding() {
                                         <ArrowUpRight aria-hidden="true" className="size-4" />
                                     </a>
                                 </Button>
-                            </motion.div>
+                            </div>
 
-                            <motion.div variants={fadeUp}>
+                            <div className="a-rise" style={{ animationDelay: "0.5s" }}>
                                 <InstallLine />
-                            </motion.div>
-                        </motion.div>
+                            </div>
+                        </div>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                            className="relative min-w-0 lg:col-span-5"
+                        <div
+                            className="a-rise relative min-w-0 lg:col-span-5"
+                            style={{ animationDelay: "0.28s" }}
                         >
                             <BorderBeam
                                 size={70}
@@ -204,7 +160,7 @@ export default function PageLanding() {
                                 className="motion-reduce:hidden"
                             />
                             <CompositionField />
-                        </motion.div>
+                        </div>
                     </div>
 
                     <FactsStrip />
@@ -258,7 +214,7 @@ export default function PageLanding() {
                                 >
                                     <div className="flex items-start gap-3 sm:block">
                                         <span className="mono-label pt-1">0{index + 1}</span>
-                                        <span className="mono-label pt-1 text-muted-foreground/60 sm:mt-2 sm:block sm:pt-0">
+                                        <span className="mono-label pt-1 text-muted-foreground sm:mt-2 sm:block sm:pt-0">
                                             {pillar.label}
                                         </span>
                                     </div>
@@ -273,7 +229,7 @@ export default function PageLanding() {
                                         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
                                             {pillar.text}
                                         </p>
-                                        <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70">
+                                        <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                                             {pillar.proof}
                                         </p>
                                     </div>
@@ -291,10 +247,11 @@ export default function PageLanding() {
                 >
                     <div className="shell grid gap-10 py-section lg:grid-cols-12 lg:items-start">
                         <div className="min-w-0 lg:col-span-5">
-                            <p className="mono-label !text-background/45">Architecture</p>
+                            <p className="mono-label !text-background/60">Architecture</p>
                             <h2 className="mt-3 max-w-md font-display text-title">
-                                The composition root <span className="italic text-signal">is</span>{" "}
-                                the application.
+                                The composition root{" "}
+                                <span className="italic text-signal-inverse">is</span> the
+                                application.
                             </h2>
                             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-background/62">
                                 Services declare identity, version and dependencies. The host
@@ -325,7 +282,7 @@ export default function PageLanding() {
                                     { k: "contracts", v: "axvora-core" },
                                 ].map((item) => (
                                     <div key={item.k} className="bg-foreground px-3 py-3">
-                                        <div className="mono-label !text-background/40">
+                                        <div className="mono-label !text-background/60">
                                             {item.k}
                                         </div>
                                         <div className="mt-1 font-mono text-xs text-background/85">
@@ -389,7 +346,7 @@ export default function PageLanding() {
 
                         <dl className="self-start border border-border/80 bg-card/40 lg:col-span-5">
                             {[
-                                ["version", "0.2.0"],
+                                ["version", FRAMEWORK_VERSION],
                                 ["license", "Apache-2.0"],
                                 ["msrv", "Rust 1.94 · edition 2024"],
                                 [

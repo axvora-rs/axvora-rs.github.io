@@ -1,7 +1,8 @@
+import "server-only"
 import { type BundledTheme, getSingletonHighlighter, type HighlighterGeneric } from "shiki"
 import type { CodeHast } from "@/types/code"
 
-export const themes: Record<"light" | "dark", BundledTheme> = {
+const themes: Record<"light" | "dark", BundledTheme> = {
     light: "github-light",
     dark: "github-dark",
 }
@@ -18,6 +19,16 @@ export function highlightToHast(
         colorReplacements: {
             // Replace the background color of the dark theme.
             "#24292e": "oklch(0.15 0.01 284.79)",
+            // GitHub Dark's comment grey is 4.07:1 on that darker panel;
+            // lift it to the theme's readable muted tone for WCAG AA.
+            "github-dark": {
+                "#6a737d": "#8b949e",
+            },
+            // GitHub Light's keyword red is 4.28:1 on the paper background.
+            // Primer's darker red clears 5:1 without changing the palette.
+            "github-light": {
+                "#d73a49": "#cf222e",
+            },
         },
     })
 }

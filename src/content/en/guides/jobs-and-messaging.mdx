@@ -11,7 +11,7 @@ updatedAt: "2026-12-19"
 ## Messaging
 
 ```toml
-axvora = { version = "0.0.1", features = ["messaging-sqlite"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["messaging-sqlite"] }
 # or "messaging-postgres", "messaging-mysql", "messaging-redis"
 ```
 
@@ -32,7 +32,7 @@ compile support and Redis runtime behavior are not verified against live provide
 ## Jobs
 
 ```toml
-axvora = { version = "0.0.1", features = ["jobs-sqlite"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["jobs-sqlite"] }
 ```
 
 `axvora-jobs` provides queue contracts, leases, bounded retry backoff, cron schedules,

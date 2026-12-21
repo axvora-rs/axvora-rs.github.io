@@ -91,6 +91,7 @@
     .dark .code-block-line .line::before {
         opacity: 0.5;
     }
+
     html {
         @apply font-sans;
     }
@@ -135,4 +136,19 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Accessibility: honour reduced-motion for every animation and transition.
+ * Kept unlayered so it wins over Tailwind utility layers without !important.
+ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
+        scroll-behavior: auto;
+    }
 }

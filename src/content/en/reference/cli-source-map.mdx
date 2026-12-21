@@ -5,7 +5,7 @@ icon: "SquareTerminal"
 order: 9
 tags: ["CLI", "Source map", "Reference"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
 
 This page documents every file under `apps/cli/` in the `axvora` repository. See the
@@ -21,8 +21,12 @@ apps/cli/
 │   ├── cli.rs
 │   │   ├── api_types.rs
 │   │   └── database_command.rs
+│   ├── add.rs
+│   │   └── tests.rs
 │   ├── commands.rs
 │   │   ├── ai.rs
+│   │   ├── crypto.rs
+│   │   ├── deploy.rs
 │   │   └── doctor.rs
 │   ├── config.rs
 │   ├── output.rs
@@ -93,7 +97,7 @@ apps/cli/
 
 | File | Role |
 | :--- | :--- |
-| `apps/cli/Cargo.toml` | `axvora-cli` package. Binary `axvora` from `src/main.rs`. Depends on core, host, db, clap, hyper, tokio, toml/toml_edit, optional SQLx and Unix `nix`. Features: `ai-config`, `sqlite`, `postgres`, `mysql`, `migrations` and their combinations. Declares the `ai_status` and `service_extraction` test targets. |
+| `apps/cli/Cargo.toml` | `axvora-cli` package. Binary `axvora` from `src/main.rs`. Depends on core, host, db, clap, hyper, tokio, toml/toml_edit, optional SQLx and Unix `nix`. Features: `ai-config`, `crypto-config`, `sqlite`, `postgres`, `mysql`, `migrations` and their combinations. Declares the `ai_status` and `service_extraction` test targets. |
 
 ## Entry and dispatch
 
@@ -103,9 +107,13 @@ apps/cli/
 | `src/cli.rs` | Clap root parser and subcommand enum. Wires every command group; declares `api_types` and `database_command`. |
 | `src/cli/api_types.rs` | Clap value enums and shared argument types for API commands. |
 | `src/cli/database_command.rs` | Clap subcommands for the `db` command group. |
-| `src/commands.rs` | Dispatch for service, project, configuration and resource commands. Uses `axvora_host::validate_service_graph`; declares `ai` and `doctor`. |
-| `src/commands/ai.rs` | `ai status`. Reads AI settings and prints them with credential values redacted. |
+| `src/commands.rs` | Dispatch for the top-level command groups. Uses `axvora_host::validate_service_graph`; declares `add`, `ai`, `crypto`, `deploy` and `doctor`.
+| `src/commands/ai.rs` | `ai status` (feature `ai-config`). Reads AI settings and prints them with credential values redacted. |
+| `src/commands/crypto.rs` | `crypto status` (feature `crypto-config`). Read-only policy and inventory validation; never loads key material or performs a crypto operation. |
+| `src/commands/deploy.rs` | `deploy dockerfile`. Generates a reviewable multi-stage Dockerfile; never builds, pushes or deploys, and never overwrites an existing file. |
 | `src/commands/doctor.rs` | `doctor`. Validates manifest, configuration and service graph and renders the report (human or JSON). |
+| `src/add.rs` | `add auth` and `add database`. Validates first, preserves TOML formatting, writes atomically and restores configuration if a later write fails. |
+| `src/add/tests.rs` | Unit tests for capability wiring, feature ownership and rollback. |
 | `src/config.rs` | `load_application_config`: reads and parses `axvora.toml` for CLI commands. |
 | `src/output.rs` | Output helpers: stdout, human lines, terminal escaping of control characters, broken-pipe handling. |
 | `src/file_ops.rs` | Filesystem primitives: atomic writes, private permissions, temp-path handling and symlink refusal. |

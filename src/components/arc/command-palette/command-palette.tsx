@@ -5,7 +5,7 @@ import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import type { Transition, ValueAnimationTransition, Variants } from "motion/react";
 import { Command as CommandIcon, Search, X } from "lucide-react";
-import { motionTokens } from "../lib/motion-tokens";
+import { motionTokens } from "../motion-tokens";
 import styles from "./command-palette.module.css";
 
 export interface CommandItem { id: string; label: string; description?: string; group?: string; keywords?: string[]; icon?: ReactNode; shortcut?: string; }
@@ -233,4 +233,3 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
   </motion.div>;
 }
 
-export default CommandPalette;

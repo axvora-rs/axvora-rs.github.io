@@ -1,8 +1,5 @@
-"use client"
-
 import { cva, type VariantProps } from "class-variance-authority"
-import { Slot } from "radix-ui"
-import type { ComponentProps } from "react"
+import { type ComponentProps, cloneElement, isValidElement, type ReactElement } from "react"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
@@ -38,6 +35,11 @@ type ButtonProps = ComponentProps<"button"> &
         asChild?: boolean
     }
 
+/**
+ * Renders a styled button, or merges the styles into its single child when
+ * `asChild` is set. The merge is plain React so the component stays usable from
+ * Server Components instead of pulling a client-side Slot into every page.
+ */
 export default function Button({
     className,
     variant,
@@ -46,15 +48,39 @@ export default function Button({
     children,
     ...props
 }: ButtonProps) {
-    const Tag = asChild ? Slot.Root : "button"
+    const classes = cn(buttonVariants({ variant, size, className }))
+
+    if (asChild && isValidElement(children)) {
+        const child = children as ReactElement<Record<string, unknown>>
+        const childProps = child.props
+
+        const merged: Record<string, unknown> = {
+            ...props,
+            ...childProps,
+            className: cn(classes, childProps.className as string | undefined),
+        }
+
+        for (const key of Object.keys(props)) {
+            const own = (props as Record<string, unknown>)[key]
+            const inherited = childProps[key]
+            if (
+                typeof own === "function" &&
+                typeof inherited === "function" &&
+                key.startsWith("on")
+            ) {
+                merged[key] = (...args: unknown[]) => {
+                    ;(inherited as (...a: unknown[]) => void)(...args)
+                    ;(own as (...a: unknown[]) => void)(...args)
+                }
+            }
+        }
+
+        return cloneElement(child, merged)
+    }
 
     return (
-        <Tag
-            data-slot="button"
-            className={cn(buttonVariants({ variant, size, className }))}
-            {...props}
-        >
+        <button data-slot="button" className={classes} {...props}>
             {children}
-        </Tag>
+        </button>
     )
 }

@@ -1,0 +1,82 @@
+---
+title: Troubleshooting
+description: Diagnose configuration, service graph, database and CLI problems.
+icon: "TriangleAlert"
+order: 10
+tags: ["Diagnostics", "Configuration", "Operations"]
+createdAt: "2026-12-21"
+updatedAt: "2026-12-21"
+---
+
+Start with the read-only checks. They never connect to external services or mutate state.
+
+```bash
+axvora doctor --json          # Cargo manifest, axvora.toml and service manifests
+axvora config check           # parse the selected configuration
+axvora service graph          # dependency and route conflicts
+axvora db health <name>        # database connectivity only
+```
+
+## A CLI command is missing
+
+The CLI is feature-driven. `ai status` needs `ai-config`, `crypto status` needs
+`crypto-config`, and database subcommands need the matching `sqlite`, `postgres` or `mysql`
+feature. `axvora --help` shows only what the current build contains. See the
+[CLI reference](/docs/reference/cli-reference).
+
+## Configuration errors
+
+The loader reports the exact setting path. Common messages:
+
+| Message | Cause |
+| :--- | :--- |
+| `invalid application TOML near line X, column Y` | Syntax error in `axvora.toml`. |
+| `invalid setting <path>: reason` | Unknown key or invalid value. Tables are strict; a typo is an error, not a silent fallback. |
+| `setting <path> references missing environment variable <NAME>` | A `${NAME}` reference has no value in the environment. |
+| `setting <path> contains an unterminated environment reference` | A `${` without a closing `}`. |
+| `configuration profile <name> is not defined` | `--profile` or `[application].environment` names no `[profiles.<name>]`. |
+
+Profiles may override `services`, `databases`, `remote_services`, `crypto` and (with
+`ai-config`) `ai`. Other sections in a profile are rejected.
+
+## Service graph errors
+
+Startup fails before any service starts when the graph is invalid:
+
+- A required dependency is missing or disabled.
+- Two services share an ID.
+- The dependency graph has a cycle.
+- Two services declare the same HTTP method and path.
+
+Registration order does not matter; the graph decides startup order. `axvora service
+enable`/`disable` refuse changes that would break the enabled graph.
+
+## The server does not start
+
+- `AXVORA_LISTEN_ADDR` must be a valid socket address such as `127.0.0.1:3000` or
+  `0.0.0.0:8080`; an invalid value is a startup error naming the setting.
+- A port already in use fails at bind time.
+- Database-backed services require the configured database to be reachable and healthy
+  before startup; the host closes pools after service hooks on shutdown.
+- A failed service start rolls back the services that already started.
+
+## API request commands fail
+
+`axvora api request` only targets literal loopback addresses (`127.0.0.1` or `::1`). A
+hostname such as `localhost`, a LAN address or a remote URL is rejected by design. Use
+`--body-file` for JSON bodies and `--debug` for bounded development diagnostics.
+
+## Database and migration problems
+
+- `db schema`, `db rows` and `db snapshot` currently require the SQLite provider.
+- `db migration status --service <name>` lists applied, pending, drifted and missing files.
+- `db migration plan` is read-only; `rollback` previews unless `--confirm` is passed.
+- Down-file checksums are not persisted; review down migrations before confirming.
+- Never point live-conformance tests at an existing Docker service.
+
+## The documentation disagrees with the code
+
+The implementation is the source of truth. [Status and maturity](/docs/reference/status-and-maturity)
+records what is verified; `docs/implementation-status.md` in the Axvora repository holds the
+per-requirement evidence. If this site is stale, it is a documentation bug - please open an
+issue.

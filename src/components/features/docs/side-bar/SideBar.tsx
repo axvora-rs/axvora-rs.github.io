@@ -1,111 +1,63 @@
-"use client"
-
 import { X } from "lucide-react"
-import { AnimatePresence, motion, type Transition, type Variants } from "motion/react"
-import { useEffect } from "react"
-import BrandLink from "@/components/common/Brand"
-import Button from "@/components/ui/Button"
-import { useScrollLock } from "@/hooks/use-scroll-lock"
-import { usePathname } from "@/i18n/navigation"
-import { VERSION } from "@/lib/constants"
-import { expoOut } from "@/lib/ease"
-import { useGlobalStore } from "@/lib/store"
+import Brand from "@/components/common/Brand"
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarRail,
+    SidebarTrigger,
+} from "@/components/ui/Sidebar"
+import { BRAND } from "@/lib/constants"
+import { DOCS_VERSION } from "@/lib/versions"
 import type { DocTree } from "@/types/docs"
 import SideBarContent, { type SideBarTool } from "./SideBarContent"
 
 type DocSidebarProps = {
     sections: DocTree[]
+    year: number
     tools?: SideBarTool[]
     renderBadge?: (node: DocTree) => React.ReactNode
 }
 
-const transition: Transition = {
-    ease: expoOut,
-    duration: 0.4,
-}
-
-const panelVariants: Variants = {
-    open: { x: 0, transition },
-    closed: { x: "-105%", transition },
-}
-
-const backdropVariants: Variants = {
-    open: { opacity: 1, transition },
-    closed: { opacity: 0, transition },
-}
-
-export default function SideBar({ sections, tools, renderBadge }: DocSidebarProps) {
-    const sheetSidebarOpen = useGlobalStore((state) => state.sheetSidebarOpen)
-    const toggleSheetSidebar = useGlobalStore((state) => state.toggleSheetSidebar)
-    const pathname = usePathname()
-
-    useScrollLock(sheetSidebarOpen)
-
-    useEffect(() => {
-        useGlobalStore.setState({ sheetSidebarOpen: false })
-    }, [pathname])
-
+export default function SideBar({ sections, year, tools, renderBadge }: DocSidebarProps) {
     return (
-        <>
-            {/* Desktop sidebar */}
-            <SideBarContent
-                className="max-lg:hidden min-w-70 sticky top-sticky"
-                topBarSlot={
-                    <div className="border-b h-under-nav-h flex items-center justify-between px-5 shrink-0">
-                        Docs {VERSION}
-                    </div>
-                }
-                sections={sections}
-                tools={tools}
-                renderBadge={renderBadge}
-            />
+        <Sidebar collapsible="icon" role="navigation" aria-label="Documentation">
+            <SidebarHeader className="h-under-nav-h justify-center border-b px-3">
+                <div className="flex items-center justify-between gap-2 group-data-[collapsible=icon]:justify-center">
+                    <Brand className="md:hidden" />
 
-            {/* Mobile sidebar */}
-            <AnimatePresence>
-                {sheetSidebarOpen && (
-                    <>
-                        <motion.div
-                            key="backdrop"
-                            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
-                            variants={backdropVariants}
-                            initial="closed"
-                            animate="open"
-                            exit="closed"
-                            onClick={toggleSheetSidebar}
-                        />
+                    <span className="flex min-w-0 items-center gap-2 max-md:hidden group-data-[collapsible=icon]:hidden">
+                        <span className="truncate font-medium">Docs</span>
+                        <span className="text-muted-foreground border px-1.5 py-0.5 font-mono text-[10px]">
+                            {DOCS_VERSION}
+                        </span>
+                    </span>
 
-                        <motion.div
-                            key="panel"
-                            className="fixed z-51 xs:left-4 xs:top-4 left-0 top-0 h-full w-full xs:w-85"
-                            variants={panelVariants}
-                            initial="closed"
-                            animate="open"
-                            exit="closed"
-                        >
-                            <SideBarContent
-                                sections={sections}
-                                tools={tools}
-                                renderBadge={renderBadge}
-                                className="xs:h-[calc(100vh-2rem)] h-screen xs:rounded-xl xs:border overflow-y-auto"
-                                topBarSlot={
-                                    <div className="flex p-4 h-nav-h border-b border-dashed items-center justify-between">
-                                        <BrandLink />
+                    <SidebarTrigger className="hidden md:inline-flex" title="Toggle sidebar (⌘B)" />
 
-                                        <Button
-                                            aria-label="Close sidebar"
-                                            onClick={toggleSheetSidebar}
-                                            variant="outline"
-                                            size="icon"
-                                        >
-                                            <X strokeWidth={1.5} className="size-5" />
-                                        </Button>
-                                    </div>
-                                }
-                            />
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
-        </>
+                    <SidebarTrigger className="md:hidden" aria-label="Close sidebar">
+                        <X className="size-5" strokeWidth={1.5} />
+                    </SidebarTrigger>
+                </div>
+            </SidebarHeader>
+
+            <SidebarContent>
+                <SideBarContent sections={sections} tools={tools} renderBadge={renderBadge} />
+            </SidebarContent>
+
+            <SidebarFooter className="border-t p-0">
+                <div className="text-muted-foreground flex h-10 items-center justify-center gap-1.5 px-3 font-mono text-xs">
+                    <span className="truncate group-data-[collapsible=icon]:hidden">
+                        {BRAND} {DOCS_VERSION}
+                    </span>
+                    <span className="group-data-[collapsible=icon]:hidden">·</span>
+                    <span className="group-data-[collapsible=icon]:hidden">&copy;{year}</span>
+                    <span className="hidden size-1.5 rounded-full bg-current opacity-60 group-data-[collapsible=icon]:block" />
+                </div>
+            </SidebarFooter>
+
+            <SidebarRail />
+        </Sidebar>
     )
 }

@@ -38,6 +38,18 @@ const GUIDES = [
         href: "/docs/guides/ai-and-mcp",
         tag: "ai",
     },
+    {
+        title: "Deployment",
+        detail: "containers, CI/CD, topologies",
+        href: "/docs/guides/deployment",
+        tag: "ship",
+    },
+    {
+        title: "Troubleshooting",
+        detail: "config, graph, database errors",
+        href: "/docs/guides/troubleshooting",
+        tag: "debug",
+    },
 ] as const
 
 export default function GuideIndex() {
@@ -68,7 +80,7 @@ export default function GuideIndex() {
                             >
                                 <span className="min-w-0">
                                     <span className="flex items-center gap-3">
-                                        <span className="mono-label !text-[10px] !text-muted-foreground/55">
+                                        <span className="mono-label !text-[10px] !text-muted-foreground">
                                             0{index + 1}
                                         </span>
                                         <span className="mono-label !text-[10px] !text-signal/80">

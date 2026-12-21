@@ -209,6 +209,78 @@
     }
 }
 
+@keyframes kf-border-orbit {
+    from {
+        offset-distance: 0%;
+    }
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@utility a-border-orbit {
+    animation-name: kf-border-orbit;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes kf-dot-glow {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .a-dot-glow {
+        animation: kf-dot-glow 3.5s ease-in-out infinite;
+    }
+
+    .a-rise {
+        animation: kf-hero-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .a-hero-line {
+        animation: kf-hero-line 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .a-hero-reveal {
+        animation: kf-hero-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@keyframes kf-hero-reveal {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(-20% -20% -20% -20%);
+    }
+}
+
+@keyframes kf-hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kf-hero-line {
+    from {
+        transform: translateY(105%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
 @keyframes kf-cap-pulse {
     0%,
     60%,

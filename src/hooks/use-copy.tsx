@@ -1,8 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { toast } from "sonner"
-import { getErrorMessage } from "@/lib/utils"
 
 type UseCopyOptions = {
     onSuccess?: () => void
@@ -12,22 +10,28 @@ type UseCopyOptions = {
 
 export function useCopy(options?: UseCopyOptions) {
     const [copied, setCopied] = useState(false)
+    const [error, setError] = useState<string | null>(null)
 
     const copy = async (text: string) => {
         if (copied) return
 
         try {
             await navigator.clipboard.writeText(text)
+            setError(null)
             setCopied(true)
             options?.onSuccess?.()
             if (options?.resetAfterMs) {
                 setTimeout(() => setCopied(false), options.resetAfterMs)
             }
-        } catch (error) {
-            toast.error(getErrorMessage(error))
-            options?.onError?.(error as Error)
+        } catch (cause) {
+            const message = cause instanceof Error ? cause.message : "Could not copy"
+            setError(message)
+            options?.onError?.(cause as Error)
+            if (options?.resetAfterMs) {
+                setTimeout(() => setError(null), options.resetAfterMs)
+            }
         }
     }
 
-    return { copied, copy }
+    return { copied, error, copy }
 }

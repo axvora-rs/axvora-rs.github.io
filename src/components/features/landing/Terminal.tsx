@@ -1,7 +1,8 @@
 "use client"
 
-import { useInView, useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
+import { useInView } from "@/hooks/use-in-view"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { cn } from "@/lib/utils"
 
 export type TerminalLine = {
@@ -38,18 +39,21 @@ export default function Terminal({
         }
         if (!inView || visible >= lines.length) return
 
-        const timer = setTimeout(() => setVisible((count) => count + 1), visible === 0 ? 350 : 750)
+        const timer = setTimeout(() => setVisible((count) => count + 1), visible === 0 ? 250 : 180)
         return () => clearTimeout(timer)
     }, [inView, visible, lines.length, reduceMotion])
 
     return (
-        <div ref={ref} className={cn("border bg-background font-mono text-xs", className)}>
+        <div
+            ref={ref}
+            className={cn("flex h-full flex-col border bg-background font-mono text-xs", className)}
+        >
             <div className="flex h-9 items-center justify-between border-b px-3 text-muted-foreground">
                 <span>{title}</span>
                 <span>{shell}</span>
             </div>
 
-            <div className="space-y-1.5 px-4 py-4 leading-relaxed">
+            <div className="flex-1 space-y-1.5 px-4 py-4 leading-relaxed">
                 {lines.map((line, index) => {
                     const shown = index < visible
                     return (
@@ -79,6 +83,14 @@ export default function Terminal({
                         </div>
                     )
                 })}
+            </div>
+
+            <div
+                aria-hidden="true"
+                className="flex h-8 items-center gap-2 border-t px-4 text-muted-foreground"
+            >
+                <span className="text-signal">$</span>
+                <span className="a-caret inline-block h-3 w-1.5 bg-signal" />
             </div>
         </div>
     )

@@ -17,7 +17,7 @@ const MATURITY_LABELS: Record<Maturity, string> = {
     roadmap: "Roadmap / active development",
 }
 
-export const CAPABILITY_GROUPS: CapabilityGroup[] = [
+export const CAPABILITY_GROUPS: [CapabilityGroup, ...CapabilityGroup[]] = [
     {
         id: "http",
         name: "HTTP & query",
@@ -110,7 +110,7 @@ export type Topology = {
     points: string[]
 }
 
-export const TOPOLOGIES: Topology[] = [
+export const TOPOLOGIES: [Topology, ...Topology[]] = [
     {
         id: "embedded",
         label: "Embedded",

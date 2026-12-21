@@ -1,26 +1,23 @@
-"use client"
 import AnimatedArrow from "@/components/ui/AnimatedArrow"
 import Button from "@/components/ui/Button"
 import Tooltip from "@/components/ui/Tooltip"
-import { useRouter } from "@/i18n/navigation"
+import { Link } from "@/i18n/navigation"
 import type { DocNavigation } from "@/types/docs"
 
 export default function DocHeaderNavButtons({ navigation }: { navigation: DocNavigation }) {
-    const router = useRouter()
-
     return (
         <>
             {navigation.prev !== null && (
                 <Tooltip side="top" title={navigation.prev.title}>
                     <Button
                         aria-label={navigation.prev.title}
-                        onClick={() => {
-                            if (navigation.prev) router.push(navigation.prev.url)
-                        }}
                         variant="outline"
                         size="icon"
+                        asChild
                     >
-                        <AnimatedArrow className="size-3.5" direction="left" />
+                        <Link href={navigation.prev.url}>
+                            <AnimatedArrow className="size-3.5" direction="left" />
+                        </Link>
                     </Button>
                 </Tooltip>
             )}
@@ -29,13 +26,13 @@ export default function DocHeaderNavButtons({ navigation }: { navigation: DocNav
                 <Tooltip side="top" title={navigation.next.title}>
                     <Button
                         aria-label={navigation.next.title}
-                        onClick={() => {
-                            if (navigation.next) router.push(navigation.next.url)
-                        }}
                         variant="outline"
                         size="icon"
+                        asChild
                     >
-                        <AnimatedArrow className="size-3.5" direction="right" />
+                        <Link href={navigation.next.url}>
+                            <AnimatedArrow className="size-3.5" direction="right" />
+                        </Link>
                     </Button>
                 </Tooltip>
             )}

@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 import MainNav from "@/components/common/MainNav"
 import SideBar from "@/components/features/docs/side-bar/SideBar"
+import { SidebarProvider } from "@/components/ui/Sidebar"
 import { routing } from "@/i18n/routing"
 import { getDocsTree } from "@/lib/docs"
 
@@ -28,13 +29,16 @@ export default async function DocsLayout({ children, params }: DocsLayoutProps) 
     }
 
     return (
-        <div className="mx-auto w-full relative flex flex-col">
+        <SidebarProvider
+            className="mx-auto w-full relative flex-col"
+            style={{ "--sidebar-offset": "var(--spacing-nav-h)" } as React.CSSProperties}
+        >
             <MainNav showMenu />
 
-            <div className="flex">
-                <SideBar sections={sections} />
-                {children}
+            <div className="flex min-w-0 flex-1">
+                <SideBar sections={sections} year={new Date().getFullYear()} />
+                <div className="min-w-0 flex-1">{children}</div>
             </div>
-        </div>
+        </SidebarProvider>
     )
 }

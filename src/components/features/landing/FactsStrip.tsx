@@ -1,5 +1,3 @@
-"use client"
-
 import { NumberTicker } from "@/components/ui/number-ticker"
 
 const FACTS = [
@@ -8,24 +6,32 @@ const FACTS = [
         label: "focused repositories",
         detail: "independent Rust workspaces",
         accent: false,
+        decimals: 0,
+        animated: true,
     },
     {
         value: 0,
         label: "default Cargo features",
         detail: "capabilities are opt-in",
         accent: true,
+        decimals: 0,
+        animated: true,
     },
     {
         value: 1,
         label: "composition root",
         detail: "the axvora facade + CLI",
         accent: false,
+        decimals: 0,
+        animated: true,
     },
     {
-        value: 2024,
-        label: "edition",
-        detail: "MSRV Rust 1.94",
+        value: 1.94,
+        label: "MSRV",
+        detail: "Rust 1.94 · edition 2024",
         accent: false,
+        decimals: 2,
+        animated: false,
     },
 ] as const
 
@@ -35,22 +41,30 @@ export default function FactsStrip() {
             {FACTS.map((fact, index) => (
                 <div
                     key={fact.label}
-                    className="group relative min-w-0 bg-background px-4 py-5 transition-colors hover:bg-card/70 sm:px-6 sm:py-6"
+                    className="group relative min-w-0 bg-background px-shell-x py-5 transition-colors before:absolute before:top-0 before:left-0 before:h-px before:w-0 before:bg-signal before:transition-all before:duration-500 hover:bg-card/70 hover:before:w-full sm:py-6"
                 >
-                    <span className="absolute top-0 left-0 h-px w-0 bg-signal transition-all duration-500 group-hover:w-full" />
                     <dt className="mono-label max-w-[16ch]">{fact.label}</dt>
-                    <dd className="mt-2 flex items-baseline gap-2">
+                    <dd className="mt-2">
                         <span
-                            className={`font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-none tracking-[-0.06em] ${
+                            className={`block font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-none tracking-[-0.06em] ${
                                 fact.accent ? "text-signal" : "text-foreground"
                             }`}
                         >
-                            <NumberTicker value={fact.value} startValue={0} delay={index * 0.08} />
+                            {fact.animated ? (
+                                <NumberTicker
+                                    value={fact.value}
+                                    startValue={0}
+                                    decimalPlaces={fact.decimals}
+                                    delay={index * 0.08}
+                                />
+                            ) : (
+                                fact.value.toFixed(fact.decimals)
+                            )}
+                        </span>
+                        <span className="mt-2 block font-mono text-[10px] tracking-tight text-muted-foreground">
+                            {fact.detail}
                         </span>
                     </dd>
-                    <p className="mt-2 font-mono text-[10px] tracking-tight text-muted-foreground">
-                        {fact.detail}
-                    </p>
                 </div>
             ))}
         </dl>

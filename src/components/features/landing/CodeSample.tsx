@@ -4,6 +4,7 @@ import { Check, Copy } from "lucide-react"
 import { useState } from "react"
 import { useCopy } from "@/hooks/use-copy"
 import { cn } from "@/lib/utils"
+import { FRAMEWORK_VERSION } from "@/lib/versions"
 
 const MAIN_RS = `use async_trait::async_trait;
 use axvora::{
@@ -39,10 +40,10 @@ async fn main() -> Result<(), axvora::HostError> {
 }`
 
 const CARGO_TOML = `[dependencies]
-axvora = "0.0.1"
+axvora = "${FRAMEWORK_VERSION}"
 
 # opt in to capabilities
-axvora = { version = "0.0.1", features = ["sqlite", "auth-jwt", "jobs"] }`
+axvora = { version = "${FRAMEWORK_VERSION}", features = ["sqlite", "auth-jwt", "jobs"] }`
 
 const AXVORA_TOML = `[application]
 name = "minimal"
@@ -98,64 +99,72 @@ const KEYWORDS = new Set([
 
 const TOKEN = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|(#\[[^\]]*\])|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g
 
-function highlightRust(code: string) {
-    return code.split("\n").map((line, lineIndex) => {
-        const parts: React.ReactNode[] = []
-        let last = 0
-        TOKEN.lastIndex = 0
-        let match: RegExpExecArray | null = TOKEN.exec(line)
+function renderRustToken(match: RegExpExecArray): React.ReactNode {
+    const [token, comment, string, attribute, word] = match
+    const key = match.index
 
-        while (match) {
-            if (match.index > last) parts.push(line.slice(last, match.index))
-
-            const [token, comment, string, attribute, word] = match
-            if (comment) {
-                parts.push(
-                    <span key={match.index} className="text-muted-foreground/80 italic">
-                        {token}
-                    </span>,
-                )
-            } else if (string) {
-                parts.push(
-                    <span key={match.index} className="text-signal">
-                        {token}
-                    </span>,
-                )
-            } else if (attribute) {
-                parts.push(
-                    <span key={match.index} className="text-muted-foreground">
-                        {token}
-                    </span>,
-                )
-            } else if (word && KEYWORDS.has(word)) {
-                parts.push(
-                    <span key={match.index} className="font-medium text-foreground">
-                        {token}
-                    </span>,
-                )
-            } else {
-                parts.push(token)
-            }
-
-            last = match.index + token.length
-            match = TOKEN.exec(line)
-        }
-
-        if (last < line.length) parts.push(line.slice(last))
-
+    if (comment) {
         return (
-            <span key={lineIndex} className="block min-h-[1.45em] whitespace-pre">
-                {parts.length ? parts : "\u00A0"}
+            <span key={key} className="text-(--code-muted) italic">
+                {token}
             </span>
         )
-    })
+    }
+    if (string) {
+        return (
+            <span key={key} className="text-(--code-accent)">
+                {token}
+            </span>
+        )
+    }
+    if (attribute) {
+        return (
+            <span key={key} className="text-(--code-muted)">
+                {token}
+            </span>
+        )
+    }
+    if (word && KEYWORDS.has(word)) {
+        return (
+            <span key={key} className="font-medium text-(--code-strong)">
+                {token}
+            </span>
+        )
+    }
+    return token
+}
+
+function highlightRustLine(line: string, lineIndex: number) {
+    const parts: React.ReactNode[] = []
+    let last = 0
+    TOKEN.lastIndex = 0
+    let match: RegExpExecArray | null = TOKEN.exec(line)
+
+    while (match) {
+        if (match.index > last) parts.push(line.slice(last, match.index))
+        parts.push(renderRustToken(match))
+        last = match.index + match[0].length
+        match = TOKEN.exec(line)
+    }
+
+    if (last < line.length) parts.push(line.slice(last))
+
+    return (
+        <span key={lineIndex} className="block min-h-[1.45em] whitespace-pre">
+            {parts.length ? parts : "\u00A0"}
+        </span>
+    )
+}
+
+function highlightRust(code: string) {
+    return code.split("\n").map(highlightRustLine)
 }
 
 function highlightToml(code: string) {
     return code.split("\n").map((line, index) => {
         if (line.trimStart().startsWith("#")) {
             return (
-                <span key={index} className="block whitespace-pre text-muted-foreground/80 italic">
+                <span key={index} className="block whitespace-pre text-(--code-muted) italic">
                     {line}
                 </span>
             )
@@ -163,7 +172,7 @@ function highlightToml(code: string) {
 
         if (line.trimStart().startsWith("[")) {
             return (
-                <span key={index} className="block whitespace-pre text-muted-foreground">
+                <span key={index} className="block whitespace-pre text-(--code-muted)">
                     {line}
                 </span>
             )
@@ -176,8 +185,8 @@ function highlightToml(code: string) {
                     line
                 ) : (
                     <>
-                        <span className="text-muted-foreground">{line.slice(0, quote)}</span>
-                        <span className="text-signal">{line.slice(quote)}</span>
+                        <span className="text-(--code-muted)">{line.slice(0, quote)}</span>
+                        <span className="text-(--code-accent)">{line.slice(quote)}</span>
                     </>
                 )}
             </span>
@@ -191,7 +200,7 @@ export default function CodeSample() {
     const { copied, copy } = useCopy({ resetAfterMs: 1800 })
 
     return (
-        <div className="min-w-0 max-w-full overflow-hidden border border-background/15 bg-foreground text-background shadow-[0_30px_100px_-40px_rgba(0,0,0,0.75)] dark:border-border dark:bg-card dark:text-card-foreground">
+        <div className="min-w-0 max-w-full overflow-hidden border border-background/15 bg-foreground text-background shadow-[0_30px_100px_-40px_rgba(0,0,0,0.75)] [--code-accent:#ff9d6b] [--code-muted:#9a958d] [--code-strong:#f4f1ea] dark:border-border dark:bg-card dark:text-card-foreground">
             <div className="flex items-stretch border-b border-background/10 bg-background/[0.02] dark:border-foreground/10">
                 <div className="flex items-center gap-1.5 px-4">
                     <span
@@ -232,14 +241,14 @@ export default function CodeSample() {
                     className="flex w-11 cursor-pointer items-center justify-center border-l border-background/10 text-background/50 transition-colors hover:bg-background/[0.04] hover:text-background dark:border-foreground/10 dark:text-foreground/50 dark:hover:bg-foreground/[0.04] dark:hover:text-foreground"
                 >
                     {copied ? (
-                        <Check aria-hidden="true" className="size-3.5 text-signal" />
+                        <Check aria-hidden="true" className="size-3.5 text-(--code-accent)" />
                     ) : (
                         <Copy aria-hidden="true" className="size-3.5" />
                     )}
                 </button>
             </div>
 
-            <div className="flex items-center justify-between border-b border-background/8 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-background/45 dark:border-foreground/8 dark:text-foreground/45">
+            <div className="flex items-center justify-between border-b border-background/8 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-background/60 dark:border-foreground/8 dark:text-foreground/60">
                 <span>composition root</span>
                 <span className="normal-case tracking-normal">real API shape</span>
             </div>
@@ -247,6 +256,9 @@ export default function CodeSample() {
             <div
                 id="code-sample-panel"
                 role="tabpanel"
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable tabpanel must be focusable for keyboard scrolling
+                tabIndex={0}
+                aria-label={`${sample.label} code example`}
                 className="max-h-[30rem] min-w-0 max-w-full overflow-auto px-4 py-4 font-mono text-[11px] leading-relaxed sm:px-5 sm:text-[12px]"
             >
                 <code>

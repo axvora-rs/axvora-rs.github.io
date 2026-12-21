@@ -1,6 +1,5 @@
 "use client"
 
-import { AnimatePresence, motion } from "motion/react"
 import { useRef, useState } from "react"
 import { TOPOLOGIES, type TopologyId } from "@/lib/capabilities"
 import { cn } from "@/lib/utils"
@@ -102,7 +101,9 @@ export default function TopologyTabs() {
 
     const move = (index: number, direction: number) => {
         const next = (index + direction + TOPOLOGIES.length) % TOPOLOGIES.length
-        setSelected(TOPOLOGIES[next].id)
+        const target = TOPOLOGIES[next]
+        if (!target) return
+        setSelected(target.id)
         tabsRef.current[next]?.focus()
     }
 
@@ -140,11 +141,7 @@ export default function TopologyTabs() {
                         )}
                     >
                         {selected === topology.id && (
-                            <motion.span
-                                layoutId="topology-tab-indicator"
-                                className="absolute inset-x-0 bottom-0 h-px bg-signal"
-                                transition={{ type: "spring", stiffness: 400, damping: 40 }}
-                            />
+                            <span className="a-slide-in absolute inset-x-0 bottom-0 h-px bg-signal" />
                         )}
                         {topology.label}
                     </button>
@@ -157,46 +154,38 @@ export default function TopologyTabs() {
                 aria-labelledby={`topology-tab-${selected}`}
                 className="flex flex-1 flex-col justify-between gap-4 p-4 sm:p-5"
             >
-                <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                        key={selected}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.22, ease: "easeOut" }}
-                    >
-                        <TopologyDiagram topology={selected} />
+                <div key={selected} className="a-slide-in">
+                    <TopologyDiagram topology={selected} />
 
-                        <div className="mt-4 border-t pt-3">
-                            <div className="flex items-start justify-between gap-3">
-                                <p className="text-lg leading-snug">{active.summary}</p>
-                                <span className="mono-label flex shrink-0 items-center gap-1.5 pt-1">
+                    <div className="mt-4 border-t pt-3">
+                        <div className="flex items-start justify-between gap-3">
+                            <p className="text-lg leading-snug">{active.summary}</p>
+                            <span className="mono-label flex shrink-0 items-center gap-1.5 pt-1">
+                                <span
+                                    aria-hidden="true"
+                                    className={cn(
+                                        "size-1.5",
+                                        active.id === "embedded"
+                                            ? "bg-signal"
+                                            : "border border-current",
+                                    )}
+                                />
+                                {active.status}
+                            </span>
+                        </div>
+                        <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+                            {active.points.map((point) => (
+                                <li key={point} className="flex gap-2">
                                     <span
                                         aria-hidden="true"
-                                        className={cn(
-                                            "size-1.5",
-                                            active.id === "embedded"
-                                                ? "bg-signal"
-                                                : "border border-current",
-                                        )}
+                                        className="mt-[0.55rem] size-1 shrink-0 bg-current"
                                     />
-                                    {active.status}
-                                </span>
-                            </div>
-                            <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                                {active.points.map((point) => (
-                                    <li key={point} className="flex gap-2">
-                                        <span
-                                            aria-hidden="true"
-                                            className="mt-[0.55rem] size-1 shrink-0 bg-current"
-                                        />
-                                        {point}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </motion.div>
-                </AnimatePresence>
+                                    {point}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     )

@@ -5,20 +5,32 @@ icon: "SquareTerminal"
 order: 2
 tags: ["CLI", "Reference"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
 
 Run `axvora --help` or `axvora <command> --help` for the flags installed in your checkout.
+The source is `apps/cli/src/cli.rs` in the `axvora` repository; the
+[CLI source map](/docs/reference/cli-source-map) documents every module.
 
 ## Project
 
 | Command | Description |
 | :--- | :--- |
-| `axvora new <name>` | Create a runnable standalone project. |
+| `axvora new <name>` | Create a runnable standalone project. Options: `--directory`, `--sqlite`, `--runtime-path`. |
 | `axvora dev` | Test, build, start, watch and rebuild the application. |
+| `axvora test [--package <name>]` | Run workspace tests with bounded Cargo output. |
+| `axvora build [--package <name>] [--bin <name>] [--release]` | Build the selected application binary. |
 | `axvora doctor [--json]` | Validate Cargo, configuration and service manifests. |
 
-`dev` options include `--package`, `--bin`, `--debounce-ms` and repeated `--ignore`.
+`dev` options include `--interval-ms`, `--debounce-ms`, `--package`, `--bin` and repeated
+`--ignore`.
+
+## Capabilities
+
+| Command | Description |
+| :--- | :--- |
+| `axvora add auth [--jwt] [--oidc] [--session] [--csrf]` | Enable the `security` facade feature and generate deny-by-default auth wiring. `--remove` reverts managed features and generated files. |
+| `axvora add database [--provider <p>] [--url <url>] [--service <name>]` | Configure a database, attach it to a service and enable the matching facade feature. |
 
 ## Configuration
 
@@ -34,18 +46,20 @@ Run `axvora --help` or `axvora <command> --help` for the flags installed in your
 | :--- | :--- |
 | `axvora service list` | List services from `services/*/service.toml`. |
 | `axvora service inspect <name>` | Show one service manifest. |
-| `axvora service graph` | Export the validated graph as Mermaid or JSON. |
+| `axvora service graph [--format mermaid\|json]` | Export the validated graph (Mermaid by default). |
 | `axvora service scaffold <name>` | Create a service crate and manifest. |
 | `axvora service enable <name>` | Enable a service. |
-| `axvora service disable <name>` | Disable a service without breaking the graph. |
+| `axvora service disable <name>` | Disable a service while preserving its files and data. |
 | `axvora service remove <name>` | Plan removal; `--confirm` archives it. |
-| `axvora service extract <name> --output <path>` | Plan extraction; `--confirm` copies it out. |
+| `axvora service extract <name> --output <path>` | Plan extraction; `--confirm` copies it out (`--dry-run` previews). |
+| `axvora service compose [services...] [--output <file>]` | Print Docker Compose fragments for local providers (postgres, mysql, redis, mailpit, rustfs). Secrets come from the environment. |
 
 ## Resources
 
 | Command | Description |
 | :--- | :--- |
 | `axvora resource scaffold <name>` | Generate CRUD handlers, validation, routes and tests. |
+| `axvora resource scaffold <name> --database <name>` | Persist through the selected configured SQLite database. |
 | `axvora resource scaffold <name> --dry-run` | Preview without writing. |
 
 ## API
@@ -53,14 +67,18 @@ Run `axvora --help` or `axvora <command> --help` for the flags installed in your
 | Command | Description |
 | :--- | :--- |
 | `axvora api routes [--json]` | List declared service routes. |
-| `axvora api openapi` | Export declared contracts as OpenAPI. |
-| `axvora api request <method> <loopback-url>` | Send a bounded loopback request. |
+| `axvora api openapi [--output <file>]` | Export declared contracts as an OpenAPI 3.1 document (prints JSON to stdout by default). |
+| `axvora api sdk --output <file>` | Write a typed client for declared `named-resource-v1` services. |
+| `axvora api request <method> <loopback-url>` | Send a bounded loopback request (`--body-file`, `--save-request`, `--debug`). |
 | `axvora api history` | Show saved request metadata. |
+| `axvora api inspect <id> [--json]` | Inspect one saved request without printing URLs or bodies. |
 | `axvora api test-draft <ID> ...` | Generate, compile and run an in-process test. |
+| `axvora api replay <id> --confirm` | Replay an explicitly saved request (`--url`, `--body-file` when unsaved). |
+| `axvora api curl <id>` | Print a shell-quoted cURL command for a saved request. |
 
-`api request` supports `--save-request`, `--body-file` and confirmed replay. `api test-draft`
-supports `--path`, `--expect-status`, `--fixture-file`, `--expect-json-file`, `--name`,
-`--dry-run`, `--compile-only` and `--confirm`.
+`api test-draft` takes `--path` and `--expect-status` as required arguments and supports
+`--fixture-file`, `--expect-json-file`, `--sqlite`, `--name`, `--dry-run`, `--compile-only`
+and `--confirm`.
 
 ## Database
 
@@ -68,16 +86,38 @@ supports `--path`, `--expect-status`, `--fixture-file`, `--expect-json-file`, `-
 | :--- | :--- |
 | `axvora db list` | List configured databases. |
 | `axvora db inspect <name>` | Show redacted database settings. |
-| `axvora db health <name>` | Check connectivity. |
-| `axvora db status <name>` | Show migration status. |
-| `axvora db migrate <name>` | Apply migrations. |
-| `axvora db plan <name>` | Show the migration plan. |
-| `axvora db create <name>` | Create a migration. |
-| `axvora db schema <name> [--json]` | Inspect schema (SQLite only). |
-| `axvora db rows <name> --table <table>` | Read bounded rows (SQLite only). |
+| `axvora db health [name]` | Check connectivity. |
+| `axvora db migrate --service <name> [--database <name>]` | Apply pending migrations owned by a service. |
+| `axvora db schema <name> [--json]` | Inspect schema without reading table data. |
+| `axvora db rows <name> --table <table>` | Read bounded rows (`--filter`, `--limit` 1-500, `--offset`, `--json`). |
+| `axvora db snapshot <name> --directory <path> --confirm` | Export a private SQLite snapshot (SQLite provider only). |
+
+Migration subcommands:
+
+| Command | Description |
+| :--- | :--- |
+| `axvora db migration create <name> --service <name>` | Create an up/down migration pair (`--simple` for forward-only). |
+| `axvora db migration status --service <name>` | Show applied, pending, drifted and missing migration files. |
+| `axvora db migration plan --service <name>` | Preview migrations that would be applied. |
+| `axvora db migration rollback --service <name> --to <version>` | Preview a rollback; `--confirm` executes the down migrations. |
+
+## Deployment
+
+| Command | Description |
+| :--- | :--- |
+| `axvora deploy dockerfile [--output <path>] [--bin <name>] [--port <port>]` | Generate a multi-stage Dockerfile without overwriting an existing file. |
+
+## Optional commands
+
+These exist only when the CLI is built with the matching feature:
+
+| Command | Feature | Description |
+| :--- | :--- | :--- |
+| `axvora ai status [--profile <name>] [--json]` | `ai-config` | Report effective AI configuration with credentials redacted. |
+| `axvora crypto status [--profile <name>] [--inventory <json>] [--json]` | `crypto-config` | Validate the crypto policy and an optional inventory file. |
 
 ## Notes
 
 - `doctor` is read-only and never starts external services.
 - API requests are restricted to literal loopback IPs.
-- Database schema and row inspection currently require the SQLite provider.
+- Schema and row inspection, plus `db snapshot`, currently require the SQLite provider.

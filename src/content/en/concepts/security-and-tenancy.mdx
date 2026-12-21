@@ -8,11 +8,13 @@ createdAt: "2026-12-19"
 updatedAt: "2026-12-19"
 ---
 
+import { SecurityBoundaryDiagram } from "@/components/features/docs/diagrams/security"
+
 The `security` feature combines the API, auth, authz and tenancy capabilities and enables
 the host's HTTP security guard.
 
 ```toml
-axvora = { version = "0.0.1", features = ["security"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["security"] }
 ```
 
 ## Authentication
@@ -59,7 +61,7 @@ across every persistence boundary are not implemented yet.
 Optional host features:
 
 ```toml
-axvora = { version = "0.0.1", features = ["session", "csrf"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["session", "csrf"] }
 ```
 
 - **Session:** server-side state keyed by a SHA-256 hash of an opaque 256-bit token,
@@ -76,3 +78,5 @@ integration work.
 - Fail closed on authentication, authorization and tenant checks.
 - Derive tenant IDs from authorized context, never from user input alone.
 - Keep prompts, credentials and memory out of logs.
+
+<SecurityBoundaryDiagram />

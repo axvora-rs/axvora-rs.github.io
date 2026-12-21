@@ -1,9 +1,12 @@
+import "server-only"
+import { env } from "@/env"
+
 function normalizeUrl(url: string) {
     return url.replace(/\/+$/, "")
 }
 
 function getVercelUrl() {
-    const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
+    const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL ?? env.VERCEL_URL
 
     if (!vercelUrl) {
         return null
@@ -15,7 +18,7 @@ function getVercelUrl() {
 }
 
 export function getSiteUrl() {
-    const envUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL
+    const envUrl = env.NEXT_PUBLIC_SITE_URL ?? env.SITE_URL
 
     if (envUrl) {
         return normalizeUrl(envUrl)

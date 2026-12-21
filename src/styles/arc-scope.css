@@ -1,6 +1,13 @@
 /* Arc registry components use their own token names. Scope them to the site's
    shadcn theme instead of importing Arc's global foundation, which would
-   redefine --background/--foreground for the whole app. */
+   redefine --background/--foreground for the whole app. The --arc-* aliases are
+   declared on :root so the scoped --border never references itself (a custom
+   property cycle resolves to invalid and drops the border entirely). */
+:root {
+    --arc-border: var(--border);
+    --arc-border-strong: var(--input);
+}
+
 [data-arc-scope] {
     --surface: var(--card);
     --surface-raised: var(--popover);
@@ -8,9 +15,9 @@
     --foreground: var(--card-foreground);
     --text-secondary: var(--muted-foreground);
     --text-muted: var(--muted-foreground);
-    --border: var(--border);
-    --border-subtle: var(--border);
-    --border-strong: var(--input);
+    --border: var(--arc-border);
+    --border-subtle: var(--arc-border);
+    --border-strong: var(--arc-border-strong);
     --accent: var(--signal);
     --accent-strong: var(--signal);
     --accent-subtle: var(--signal-muted);

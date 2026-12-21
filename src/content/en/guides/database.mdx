@@ -11,11 +11,11 @@ updatedAt: "2026-12-19"
 ## Providers
 
 ```toml
-axvora = { version = "0.0.1", features = ["sqlite"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["sqlite"] }
 # or
-axvora = { version = "0.0.1", features = ["postgres"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["postgres"] }
 # or
-axvora = { version = "0.0.1", features = ["mysql"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["mysql"] }
 ```
 
 Database definitions live in `axvora.toml`:
@@ -43,7 +43,7 @@ startup and injects only declared handles.
 ## Migrations
 
 ```toml
-axvora = { version = "0.0.1", features = ["sqlite-migrations"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["sqlite-migrations"] }
 ```
 
 Service-owned SQL migrations apply for SQLite, PostgreSQL and MySQL/MariaDB. Migration

@@ -1,10 +1,9 @@
-"use client"
-
 import { ArrowUpRight } from "lucide-react"
-import { useTranslations } from "next-intl"
-import { SiGithub } from "react-icons/si"
+import { getTranslations } from "next-intl/server"
+import { GitHubIcon } from "@/components/ui/GitHubIcon"
 import { Link } from "@/i18n/navigation"
-import { BRAND, REPO_URL, VERSION } from "@/lib/constants"
+import { BRAND, REPO_URL } from "@/lib/constants"
+import { DOCS_VERSION, FRAMEWORK_VERSION } from "@/lib/versions"
 import Brand from "./Brand"
 import ThemeToggle from "./ThemeToggle"
 
@@ -14,8 +13,8 @@ const FOOTER_LINKS = [
     { key: "contribute", href: "/docs/contributing/contribution-guide" },
 ] as const
 
-export default function Footer() {
-    const tFooter = useTranslations("footer")
+export default async function Footer() {
+    const tFooter = await getTranslations("footer")
     const year = new Date().getFullYear()
 
     return (
@@ -23,7 +22,7 @@ export default function Footer() {
             <div className="shell">
                 <div className="grid gap-10 py-14 md:grid-cols-12 md:gap-8">
                     <div className="md:col-span-5">
-                        <Brand version />
+                        <Brand version={DOCS_VERSION} />
                         <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
                             The composable application framework for Rust. Build your domain,
                             compose the infrastructure, keep the boundaries explicit.
@@ -83,7 +82,7 @@ export default function Footer() {
                                 className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                             />
                         </a>
-                        <p className="mt-4 max-w-[16rem] font-mono text-[10px] leading-relaxed text-muted-foreground/80">
+                        <p className="mt-4 max-w-[16rem] font-mono text-[10px] leading-relaxed text-muted-foreground">
                             Pre-1.0. Capability maturity is documented per feature, not claimed
                             globally.
                         </p>
@@ -98,7 +97,11 @@ export default function Footer() {
                         <span aria-hidden="true" className="text-border">
                             /
                         </span>
-                        <span>v{VERSION}</span>
+                        <span>docs v{DOCS_VERSION}</span>
+                        <span aria-hidden="true" className="text-border">
+                            /
+                        </span>
+                        <span>axvora v{FRAMEWORK_VERSION}</span>
                         <span aria-hidden="true" className="text-border">
                             /
                         </span>
@@ -112,7 +115,11 @@ export default function Footer() {
                             aria-label="GitHub repository, opens in new tab"
                             className="flex size-8 items-center justify-center border text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
                         >
-                            <SiGithub aria-hidden="true" role="presentation" className="size-3.5" />
+                            <GitHubIcon
+                                aria-hidden="true"
+                                role="presentation"
+                                className="size-3.5"
+                            />
                         </a>
                         <ThemeToggle side="top" />
                     </div>

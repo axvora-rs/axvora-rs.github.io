@@ -5,10 +5,11 @@ icon: "Boxes"
 order: 5
 tags: ["Architecture", "Crates", "Repositories"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
 
-import { RepositoryMapDiagram } from "@/components/features/docs/diagrams/architecture"
+import { CrateDependencyDiagram } from "@/components/features/docs/diagrams/architecture"
+import { RepositoryMapDiagram } from "@/components/features/docs/diagrams/repositories"
 
 ## Framework core
 
@@ -28,9 +29,11 @@ import { RepositoryMapDiagram } from "@/components/features/docs/diagrams/archit
 | Runtime | `axvora-communication`, `axvora-resilience`, `axvora-observability` |
 | Messaging | `axvora-messaging`, `axvora-jobs` |
 | Storage | `axvora-storage`, `axvora-documents`, `axvora-transfer` |
-| Enterprise | `axvora-audit`, `axvora-notifications`, `axvora-integration`, `axvora-workflow`, `axvora-calendar`, `axvora-flags`, `axvora-i18n` |
+| Enterprise | `axvora-audit`, `axvora-notifications`, `axvora-workflow`, `axvora-calendar`, `axvora-flags`, `axvora-i18n` |
+| Integration | `axvora-integration` (built in the `storage` repository) |
 | AI | `axvora-ai` |
 | Crypto | `axvora-crypto` |
+| Engineering harness | `axvora-harness` |
 
 ## Repository responsibilities
 
@@ -58,6 +61,8 @@ Each repository is its own Cargo workspace and git repository. Distributable man
 - `axvora-host` may depend on core contracts and deliberately selected optional adapters.
 - `axvora` is a thin facade; capability crates own their contracts and providers.
 - Framework crates never depend on examples or application code.
+
+<CrateDependencyDiagram />
 
 ## Next
 

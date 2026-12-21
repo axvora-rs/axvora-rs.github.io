@@ -1,0 +1,45 @@
+# Changelog — Axvora documentation site
+
+All notable changes to this website are documented here. The site is released
+independently of the Rust framework crates (see `package.json`); framework
+versions come from Cargo metadata (`src/lib/generated/versions.ts`).
+
+## [Unreleased]
+
+### Added
+
+- GitHub Pages deployment workflow (`.github/workflows/deploy-pages.yml`)
+  with env-gated static export (`AXVORA_STATIC_EXPORT=1`) and redirect shims.
+- Migration and upgrades guide.
+- This changelog.
+
+### Fixed
+
+- Installation and guide dependency snippets used a bare crates.io version
+  (`axvora = "0.0.1"`) that does not resolve: the workspace `0.0.1` line is
+  not published to crates.io (published line: `0.2.0`). Snippets now use the
+  git+rev table form pinned to the facade revision, matching the integration
+  workspace and CI. `docs:check` now rejects the bare form.
+- Quickstart/Installation described the uncommitted local `example-minimal`
+  (`/catalog`); released code serves `/hello`. Docs now match the released
+  example exactly.
+- CI workflow triggered on `main`; canonical branch is `master`.
+
+## [0.2.0] — 2026-12-21
+
+### Added
+
+- Complete English documentation set: getting started, concepts, guides
+  (HTTP service, modular monolith, CLI, database, authentication, jobs,
+  storage, AI/MCP, deployment, troubleshooting), and reference pages
+  (capability catalog, CLI reference and source map, configuration, crate
+  map, feature flags, glossary, source map, status and maturity).
+- Engineering platform gates: Biome lint/format, strict TypeScript,
+  dependency-cruiser architecture checks with negative tests, Knip dead-code,
+  bundle budgets, Playwright axe/visual/network checks, Lighthouse CI,
+  license inventory, Cargo metadata synchronization with drift detection.
+- Generated version constants and Cargo metadata diagram from
+  `scripts/sync-cargo-metadata.ts`.
+
+[Unreleased]: https://github.com/axvora-rs/axvora-rs.github.io/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/axvora-rs/axvora-rs.github.io/releases/tag/v0.2.0

@@ -2,9 +2,9 @@ import type { codeToHast } from "shiki"
 
 export type CodeHast = Awaited<ReturnType<typeof codeToHast>>
 
-export type CodeBlockMode = "expand" | "scroll" | "preview"
+type CodeBlockMode = "expand" | "scroll" | "preview"
 
-export type CodeBlockTabs = {
+type CodeBlockTabs = {
     label: string
     value: string
 }
@@ -17,11 +17,4 @@ export type CodeBlock = {
     mode?: CodeBlockMode
     showLineNumbers?: boolean
     className?: string
-}
-
-export type CodeFile = {
-    content: string
-    filename: string
-    extension: string
-    path: string
 }

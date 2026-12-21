@@ -1,3 +1,4 @@
+import "server-only"
 import fs from "node:fs"
 import path from "node:path"
 import matter from "gray-matter"
@@ -8,7 +9,7 @@ import { routing } from "@/i18n/routing"
 import { overlayRoots, resolveOverlayPath } from "@/lib/roots"
 import type { DirMeta, DocNavigation, DocTree } from "@/types/docs"
 import type { TOCItem } from "@/types/toc"
-import { getDocStatus, slugify } from "./utils"
+import { slugify } from "./utils"
 
 const DOCS_DIR = "src/content"
 const HEADING_REGEX = /^(#{2,3})\s+(.+)$/gm
@@ -54,8 +55,8 @@ export function getDocNavigation(locale: string, currentSlug: string[]): DocNavi
     const currentIndex = flatDocs.findIndex((doc) => doc.url === currentUrl)
 
     return {
-        prev: currentIndex > 0 ? flatDocs[currentIndex - 1] : null,
-        next: currentIndex < flatDocs.length - 1 ? flatDocs[currentIndex + 1] : null,
+        prev: currentIndex > 0 ? (flatDocs[currentIndex - 1] ?? null) : null,
+        next: currentIndex < flatDocs.length - 1 ? (flatDocs[currentIndex + 1] ?? null) : null,
     }
 }
 
@@ -70,10 +71,11 @@ export function getDocBySlug(
     const { content: rawMarkdown } = matter(fileContent)
 
     const headings: TOCItem[] = Array.from(rawMarkdown.matchAll(HEADING_REGEX), (match) => {
+        const [, hashes = "", text = ""] = match
         return {
-            id: slugify(match[2].trim()),
-            text: match[2].trim(),
-            level: match[1].length,
+            id: slugify(text.trim()),
+            text: text.trim(),
+            level: hashes.length,
         }
     })
 
@@ -109,10 +111,10 @@ function buildFolderNode(fullPath: string, urlPath: string, item: string): DocTr
         children: buildDocTree(fullPath, `${urlPath}/${item}`),
         title: dirMeta.title || item,
         order: dirMeta.order ?? Number.MAX_SAFE_INTEGER,
-        category: dirMeta.category,
-        icon: dirMeta.icon,
-        nav: dirMeta.nav,
-        display: dirMeta.display,
+        ...(dirMeta.category === undefined ? {} : { category: dirMeta.category }),
+        ...(dirMeta.icon === undefined ? {} : { icon: dirMeta.icon }),
+        ...(dirMeta.nav === undefined ? {} : { nav: dirMeta.nav }),
+        ...(dirMeta.display === undefined ? {} : { display: dirMeta.display }),
     }
 }
 
@@ -127,13 +129,13 @@ function buildFileNode(fullPath: string, urlPath: string, item: string): DocTree
         url: slug === "index" ? urlPath : `${urlPath}/${slug}`,
         children: [],
         title: data.title || slug,
-        description: data.description,
-        icon: data.icon,
         order: data.order ?? Number.MAX_SAFE_INTEGER,
-        tags: data.tags,
-        createdAt: createdAt ?? undefined,
-        updatedAt: updatedAt ?? undefined,
-        tag: data.tag,
+        ...(data.description === undefined ? {} : { description: data.description }),
+        ...(data.icon === undefined ? {} : { icon: data.icon }),
+        ...(data.tags === undefined ? {} : { tags: data.tags }),
+        ...(createdAt === undefined ? {} : { createdAt }),
+        ...(updatedAt === undefined ? {} : { updatedAt }),
+        ...(data.tag === undefined ? {} : { tag: data.tag }),
     }
 }
 
@@ -151,27 +153,6 @@ function buildDocTree(dirPath: string, urlPath: string): DocTree[] {
         }
     }
     return result.sort((a, b) => a.order - b.order)
-}
-
-export function getNewDocs(locale: string): DocTree[] {
-    const flatten = (nodes: DocTree[]): DocTree[] =>
-        nodes.flatMap((node) => (node.type === "file" ? [node] : flatten(node.children)))
-
-    return flatten(getDocsTree(locale))
-        .filter((node) => getDocStatus(node.createdAt) === "new")
-        .sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime())
-}
-
-export function getSection(locale: string, slug: string): DocTree | undefined {
-    const tree = getDocsTree(locale)
-    return tree.find((doc) => doc.url === `/docs/${slug}`)
-}
-
-export function getSectionCategories(locale: string, slug: string): DocTree[] {
-    const folder = getSection(locale, slug)
-    if (!folder) return []
-    const categories = folder.children.filter((item) => item.type === "folder")
-    return categories.length > 0 ? categories : [folder]
 }
 
 export const getCategorySlugs = cache(function getCategorySlugs(locale: string): string[] {

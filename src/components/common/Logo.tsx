@@ -1,5 +1,3 @@
-"use client"
-
 import { cn } from "@/lib/utils"
 
 type IconLogoProps = Omit<React.SVGProps<SVGSVGElement>, "width" | "height"> & {

@@ -5,8 +5,10 @@ icon: "ListTree"
 order: 4
 tags: ["Capabilities", "Status", "Reference"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
+
+import { ProviderMapDiagram } from "@/components/features/docs/diagrams/architecture"
 
 The capability surface is optional and composable. This catalog records what exists in the repository; it does not promise providers that are not implemented.
 
@@ -34,5 +36,12 @@ The capability surface is optional and composable. This catalog records what exi
 | Feature flags | `axvora-flags` | `flags` | Deterministic bucketing, targeting, typed reasons | External providers, tenant stores |
 | i18n | `axvora-i18n` | `i18n` | Locale negotiation, CLDR plurals, catalogs, interpolation, date/number formatting | Currency formatting, localized pipelines |
 | Crypto | `axvora-crypto` | `crypto`, sub-features | Versioned policy, key references, envelope encryption, hybrid TLS, ML-DSA, migration engine | CBOM, runtime discovery, SPIFFE, full KMS lifecycle |
+| AI | `axvora-ai` | `ai`, `ai-*` sub-features | Provider-neutral chat contracts with OpenAI, Ollama and Unsloth adapters, routing and privacy policy, tool registry, MCP stdio/streamable HTTP, bounded agents, multi-agent/A2A, memory, retrieval, prompts, workflows, telemetry, evaluation | Live model inference, external MCP/A2A peers, vendor embedding/structured-output adapters, durable external vector backend |
+
+The CLI workbench adds tooling on top of these crates: `axvora api openapi` exports
+declared route contracts and `axvora resource scaffold` generates CRUD resources. See the
+[CLI reference](/docs/reference/cli-reference).
 
 The authoritative per-requirement evidence lives in `docs/implementation-status.md` of the Axvora repository.
+
+<ProviderMapDiagram />

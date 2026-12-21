@@ -15,11 +15,16 @@ const components: MDXComponents = {
     table: ({ children }) => {
         return (
             <div className="not-prose my-6 rounded-lg border bg-background">
-                <div className="w-full overflow-x-auto scrollbar-overlay">
+                <section
+                    aria-label="Table"
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: a horizontally scrollable table must be keyboard reachable
+                    tabIndex={0}
+                    className="w-full overflow-x-auto scrollbar-overlay"
+                >
                     <table className="w-full min-w-150 border-separate border-spacing-0 text-sm">
                         {children}
                     </table>
-                </div>
+                </section>
             </div>
         )
     },
@@ -128,7 +133,7 @@ const components: MDXComponents = {
 
     code: ({ children }) => {
         return (
-            <code className="inline-block text-xs not-prose bg-secondary border rounded-md px-1.25 py-0.5 font-mono">
+            <code className="inline-block max-w-full break-words text-xs not-prose bg-secondary border rounded-md px-1.25 py-0.5 font-mono">
                 {children}
             </code>
         )

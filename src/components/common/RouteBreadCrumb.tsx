@@ -36,11 +36,8 @@ export default function RouteBreadCrumb({
     })
 
     return (
-        <nav
-            aria-label="breadcrumb"
-            className={cn("max-xs:hidden max-w-full overflow-x-auto scrollbar-overlay", className)}
-        >
-            <ol className="text-muted-foreground text-sm py-2 flex items-center gap-1.5 whitespace-nowrap">
+        <nav aria-label="breadcrumb" className={cn("max-xs:hidden max-w-full", className)}>
+            <ol className="text-muted-foreground text-sm py-2 flex flex-wrap items-center gap-1.5">
                 {breadcrumbs.map((item, index) => (
                     <React.Fragment key={index}>
                         {item.isFirst ? null : (

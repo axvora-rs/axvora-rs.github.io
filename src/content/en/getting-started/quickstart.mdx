@@ -5,14 +5,13 @@ icon: "Play"
 order: 3
 tags: ["HTTP", "Service", "Axum"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
 
-A minimal Axvora application needs one service and a composition root. This example is
-the `example-minimal` from the integration repository.
+A minimal Axvora application needs one HTTP service and a composition root. The
+`example-minimal` in the integration repository is the smallest working version:
 
-```rust title="src/main.rs"
-use async_trait::async_trait;
+```rust title="examples/minimal/src/main.rs"
 use axvora::{
     AxvoraBuilder, HttpService, Service, ServiceDescriptor, ServiceId,
     axum::{Router, routing::get},
@@ -20,7 +19,7 @@ use axvora::{
 
 struct HelloService;
 
-#[async_trait]
+#[async_trait::async_trait]
 impl Service for HelloService {
     fn descriptor(&self) -> ServiceDescriptor {
         let id =
@@ -46,13 +45,12 @@ async fn main() -> Result<(), axvora::HostError> {
 }
 ```
 
-## What each part does
+`HelloService` serves `GET /hello`. The framework side is only three steps:
 
-- `Service` declares the service identity and version through a `ServiceDescriptor`.
-- `HttpService` contributes an Axum `Router` to the application.
-- `AxvoraBuilder` is the composition root. `register_http` adds the service, `build`
-  validates the graph and `run` starts the application.
-- The host exposes `/health/live` and `/health/ready` from its health aggregation.
+- `AxvoraBuilder::new()` creates the composition root.
+- `register_http` adds a service and its Axum router.
+- `build` validates the service graph and `run` starts the application. The host also
+  exposes `/health/live` and `/health/ready` from its health aggregation.
 
 ## Run it
 
@@ -67,7 +65,42 @@ curl http://localhost:3000/hello
 curl http://localhost:3000/health/live
 ```
 
-The application runs without a database, broker or Docker.
+The application runs without a database, broker or Docker. The default listener is
+`127.0.0.1:3000`; override it with `AXVORA_LISTEN_ADDR`.
+
+## Write your own service
+
+A service implements `Service` for its descriptor and `HttpService` for its routes. This
+is the `UsersService` from `example-modular-monolith`:
+
+```rust title="src/main.rs"
+use async_trait::async_trait;
+use axvora::{
+    HttpService, Service, ServiceDescriptor, ServiceId,
+    axum::{Router, routing::get},
+};
+
+struct UsersService;
+
+#[async_trait]
+impl Service for UsersService {
+    fn descriptor(&self) -> ServiceDescriptor {
+        let id =
+            ServiceId::new("users").unwrap_or_else(|error| panic!("static id is valid: {error}"));
+        ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"))
+    }
+}
+
+impl HttpService for UsersService {
+    fn router(&self) -> Router {
+        Router::new().route("/users", get(|| async { "users service" }))
+    }
+}
+```
+
+Register it with `.register_http(UsersService)` and the route appears on the host router.
+The `Service` and `HttpService` traits come from `axvora-core` and `axvora-host` and are
+re-exported by the facade.
 
 ## Next
 

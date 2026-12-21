@@ -34,7 +34,20 @@ redirects to `/en`.
 | `bun run format:check` | Biome format check |
 | `bun run typecheck` | TypeScript check |
 | `bun run test:all` | Run Vitest |
-| `bun run check` | All of the above |
+| `bun run check` | Lint, format, types, architecture, dead code, docs, CI config, tests |
+| `bun run budget:check` | JS/CSS bundle budgets (after build) |
+| `bun run test:visual` | Playwright visual, axe and network-budget checks |
+| `bun run perf:lighthouse` | Lighthouse CI (lab) |
+| `bun run metadata:sync` | Regenerate Cargo metadata + version constants |
+| `bun run metadata:check:strict` | Drift check against pinned ecosystem revisions |
+
+## Deployment
+
+GitHub Pages via `.github/workflows/deploy-pages.yml` (static export,
+`AXVORA_STATIC_EXPORT=1`). See [`docs/deployment.md`](./docs/deployment.md)
+for the procedure, URL compatibility and rollback. The Node-server build
+(`bun run build && bun run start`) remains supported for container/Vercel
+hosting.
 
 ## Project layout
 

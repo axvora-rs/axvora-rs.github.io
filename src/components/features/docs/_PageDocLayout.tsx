@@ -1,5 +1,3 @@
-"use client"
-
 import SideRails from "@/components/common/SideRails"
 import { cn } from "@/lib/utils"
 import DocFooter from "./DocFooter"
@@ -27,16 +25,23 @@ export default function PageDocLayout({
 }: PageDocLayoutProps) {
     return (
         <SideRails className="flex flex-col min-w-0 w-full">
-            <header className="flex top-sticky w-full border-b h-under-nav-h sticky bg-background z-3">
-                <div className={cn("w-full flex items-center", maxWidth, paddingX)}>
-                    <div className="flex-1 flex items-center justify-between">
+            <div className="flex top-sticky w-full border-b min-h-under-nav-h py-1 sticky bg-background z-3">
+                <div
+                    className={cn("w-full flex flex-wrap items-center gap-y-1", maxWidth, paddingX)}
+                >
+                    <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2">
                         {topBarSlot}
 
-                        <div className="flex items-center gap-x-1">{navigationSlot}</div>
+                        <nav
+                            aria-label="Page actions"
+                            className="flex min-w-0 flex-wrap items-center gap-x-1"
+                        >
+                            {navigationSlot}
+                        </nav>
                     </div>
                     {TOCSlot && <Spacer />}
                 </div>
-            </header>
+            </div>
 
             <main id="main-content" className={cn("flex min-h-screen w-full", maxWidth, paddingX)}>
                 {contentSlot && (

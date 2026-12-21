@@ -2,7 +2,7 @@
 
 import { Box, FileCode2, FolderGit2, Layers3, Network, Sparkles } from "lucide-react"
 import { useState } from "react"
-import { TreeView, type TreeNode } from "@/components/arc/tree-view/tree-view"
+import { type TreeNode, TreeView } from "@/components/arc/tree-view/tree-view"
 
 const REPOSITORIES: Record<string, { role: string; note: string }> = {
     axvora: {
@@ -93,13 +93,18 @@ const NODES: TreeNode[] = [
     },
 ]
 
+const FALLBACK_REPOSITORY = { role: "unknown", note: "Select a repository node." }
+
 export default function RepositoryExplorer() {
     const [selectedId, setSelectedId] = useState("axvora")
-    const repository = REPOSITORIES[selectedId] ?? REPOSITORIES.axvora
+    const repository = REPOSITORIES[selectedId] ?? FALLBACK_REPOSITORY
 
     return (
         <div className="flex min-w-0 flex-col gap-3">
-            <div data-arc-scope="" className="max-h-[18rem] overflow-auto">
+            <div
+                data-arc-scope=""
+                className="max-h-[18rem] overflow-auto [mask-image:linear-gradient(to_bottom,#000_calc(100%-2.5rem),transparent)]"
+            >
                 <TreeView
                     nodes={NODES}
                     defaultExpandedIds={["workspace", "facade", "foundations", "capabilities"]}

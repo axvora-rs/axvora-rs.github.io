@@ -1,0 +1,93 @@
+---
+title: Deployment
+description: Containers, local providers, topologies and the release pipeline.
+icon: "Ship"
+order: 9
+tags: ["Deployment", "Docker", "CI/CD", "Operations"]
+createdAt: "2026-12-21"
+updatedAt: "2026-12-21"
+---
+
+Axvora separates the deployment artifact from the topology. One service can run embedded in
+a monolith, as its own process, or as part of a hybrid application; the domain code does not
+change. See [Deployment topologies](/docs/concepts/deployment-topologies) for the model.
+
+## Container image
+
+The CLI generates a reviewable multi-stage Dockerfile:
+
+```bash
+axvora deploy dockerfile
+axvora deploy dockerfile --output deploy/Dockerfile --bin server --port 8080
+```
+
+- The command only writes the file. It never builds, pushes or deploys an image.
+- It refuses to overwrite an existing path; review the generated file and commit it.
+- `--bin` selects the Cargo binary and `--port` sets the exposed runtime port.
+
+## Local provider infrastructure
+
+Local development backends can be rendered as Docker Compose fragments:
+
+```bash
+axvora service compose postgres redis mailpit --output compose.dev.yml
+```
+
+- Supported providers: `postgres`, `mysql`, `redis`, `mailpit` and `rustfs`.
+- Secrets come from the environment; they have no defaults in the generated file.
+- Generated services declare health checks.
+- Without `--output` the fragment is printed to stdout.
+
+## Runtime configuration
+
+| Setting | Effect |
+| :--- | :--- |
+| `AXVORA_LISTEN_ADDR` | Overrides the default listener `127.0.0.1:3000`. An invalid value is a startup error. |
+| `axvora.toml` `[application].environment` | Selects the profile merged over the base configuration. |
+| `[databases.*]` `url` | Accepts `${ENV_VAR}` references so the same image runs per environment. |
+
+Configuration is parsed once per process; there is no hot reload. Each environment gets one
+immutable snapshot.
+
+## Health probes
+
+The host always serves:
+
+- `GET`/`HEAD /health/live` - liveness, unaffected by readiness-only failures.
+- `GET`/`HEAD /health/ready` - readiness, returns `503` when an aggregated component is
+  unhealthy.
+
+Point container and orchestrator probes at these paths rather than at application routes.
+
+## CI/CD
+
+The Rust repositories share one versioned CI implementation in `axvora-rs/.github`:
+
+| Workflow | Purpose |
+| :--- | :--- |
+| `rust-ci.yml` | Reusable validation: fmt, audit, deny, check, clippy, tests/nextest, doctests, docs, feature matrix, MSRV and package/semver checks. |
+| `rust-release-readiness.yml` | Reusable per-package release readiness dry run. |
+| `rust-publish.yml` | Reusable Trusted Publishing through crates.io OIDC (dry run, then publish). Callers run `rust-ci` verification first. |
+
+Consumer repositories keep small declarative callers and pin the reusable workflow to an
+immutable commit SHA. Publishing uses OIDC Trusted Publishing, not a long-lived crates.io
+token. The ecosystem release order follows the dependency graph: foundation, then the
+capability workspaces, then `axvora`, then `integration`.
+
+The website repository has its own gates (`bun run check`, production build, bundle budget,
+Lighthouse assertions, Playwright accessibility and visual checks); see
+[Quality gates](/docs/contributing/quality-gates) for the Rust side.
+
+## Before you deploy
+
+- Run the repository quality gates for every workspace you changed.
+- Check [Status and maturity](/docs/reference/status-and-maturity): a capability that is
+  compile-verified is not production-verified.
+- Keep secrets in environment variables or a secret provider; never in `axvora.toml`.
+- Review generated artifacts (Dockerfile, Compose fragments) like any other code.
+
+## Not implemented yet
+
+Kubernetes manifests, Helm charts, cloud-provider deployment templates, autoscaling, service
+mesh integration and zero-downtime rollout tooling do not exist in the ecosystem. The CLI
+generates files; it does not operate a cluster.

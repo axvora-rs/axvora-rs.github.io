@@ -1,3 +1,4 @@
+import "server-only"
 import fs from "node:fs"
 import path from "node:path"
 import matter from "gray-matter"
@@ -16,7 +17,7 @@ export type DocModule = {
  * this module trying their trees first, which is why the import below is
  * relative: it must always target this checkout's content directory.
  */
-export async function tryImportDoc(locale: string, slug: string[]): Promise<DocModule | null> {
+async function tryImportDoc(locale: string, slug: string[]): Promise<DocModule | null> {
     const relPath = `../content/${locale}/${slug.join("/")}.mdx`
     try {
         const mod = (await import(relPath)) as Record<string, unknown>

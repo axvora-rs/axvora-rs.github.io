@@ -5,24 +5,187 @@ on:
         branches: [master]
     pull_request:
         branches: [master]
+    workflow_dispatch:
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+env:
+    BUN_VERSION: "1.5.0"
+    CI: "true"
+    NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:
-    test:
+    quality:
+        name: Lint, types, architecture, unit tests
         runs-on: ubuntu-latest
-
+        timeout-minutes: 15
         steps:
-            - uses: actions/checkout@v4
-
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
             - name: Setup Bun
-              uses: oven-sh/setup-bun@v2
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
               with:
-                  bun-version: latest
-
-            - name: Install all dependencies
-              run: bun install --frozen-lockfile
-
-            - name: Build all packages
-              run: bun run build
-
-            - name: Run integration tests
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Cache Bun install cache
+              uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+              with:
+                  path: ~/.bun/install/cache
+                  key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+                  restore-keys: ${{ runner.os }}-bun-
+            - name: Install (frozen lockfile)
+              run: bun install --frozen-lockfile --ignore-scripts
+            - name: Lint
+              run: bun run lint:check
+            - name: Format
+              run: bun run format:check
+            - name: Typecheck
+              run: bun run typecheck
+            - name: Architecture boundaries
+              run: bun run arch:check
+            - name: Dead code and dependency hygiene
+              run: bun run deadcode:check
+            - name: Unit tests
               run: bun run test:all
+            - name: Architecture negative tests
+              run: bun run arch:test
+            - name: Documentation integrity
+              run: bun run docs:check
+            - name: CI configuration validation
+              run: bun run ci:validate
+
+    build:
+        name: Production build and bundle budget
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Cache Bun install cache
+              uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+              with:
+                  path: ~/.bun/install/cache
+                  key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+                  restore-keys: ${{ runner.os }}-bun-
+            - name: Install (frozen lockfile)
+              run: bun install --frozen-lockfile --ignore-scripts
+            - name: Build
+              run: bun run build
+            - name: JavaScript budget
+              run: bun run budget:check
+
+    metadata:
+        name: Cargo metadata integrity (strict)
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Install (frozen lockfile)
+              run: bun install --frozen-lockfile --ignore-scripts
+            - name: Check out ecosystem at pinned revisions
+              run: |
+                  cargo --version
+                  mkdir -p .ecosystem
+                  while read -r name revision; do
+                      git clone --quiet --filter=blob:none --no-checkout "https://github.com/axvora-rs/${name}.git" ".ecosystem/${name}"
+                      git -C ".ecosystem/${name}" checkout --quiet "${revision}"
+                  done <<'REVISIONS'
+                  axvora 82775849383f1adf7566e3bb0957bb2aeba3a918
+                  foundation 5cd1d413c697a669075f0461ce46e2abb640ce8c
+                  runtime 1ccad34262b84e9948ab53a65c02ef13c13afa5f
+                  data 439a6e0dd9bb9d3f99e1deeb5e1e445eae2217aa
+                  identity 51179a2ada2c8ed1b9ddc0b44e79778978840d29
+                  messaging 04c63944c846335e73527961a323a70cae9c72d0
+                  storage e4305babb26390a30f3824735b898a3e76cc419e
+                  enterprise e79aa59e40e9c1bd2227fb81bcfb77ee6946ffe4
+                  ai bc96aff4cf6e4074d264d51ee0772ec58fb04d05
+                  crypto 0c3c2026662e5a6d958f60879e532219f417cb1d
+                  harness 0ec9a8343c6b87e6517ccceec599643b224be7e9
+                  integration 0a97f34fc956e625b86399d2064010e823b24a17
+                  REVISIONS
+            - name: Strict metadata validation
+              env:
+                  AXVORA_ECOSYSTEM_ROOT: .ecosystem
+              run: bun run metadata:check:strict
+
+    e2e:
+        name: Browser, accessibility and network budgets
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        env:
+            PLAYWRIGHT_ALL_BROWSERS: "1"
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Cache Bun install cache
+              uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+              with:
+                  path: ~/.bun/install/cache
+                  key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+                  restore-keys: ${{ runner.os }}-bun-
+            - name: Install (frozen lockfile)
+              run: bun install --frozen-lockfile --ignore-scripts
+            - name: Install Chromium
+              run: bunx playwright install --with-deps chromium firefox webkit
+            - name: Run Playwright (axe + network budgets, all engines)
+              run: bunx playwright test a11y.spec.ts network-budget.spec.ts
+            - name: Upload failure artifacts
+              if: failure()
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+              with:
+                  name: playwright-report
+                  path: |
+                      playwright-report/
+                      test-results/
+                  retention-days: 7
+
+    security:
+        name: Dependency audit and secret scan
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  fetch-depth: 0
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Install (frozen lockfile)
+              run: bun install --frozen-lockfile --ignore-scripts
+            - name: Dependency vulnerability audit
+              run: bun audit
+            - name: Licence inventory
+              run: bun run license:check
+            - name: Secret scan
+              run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source=/repo --redact --verbose
+
+    performance:
+        name: Lighthouse budgets (lab)
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+            - name: Install (frozen lockfile)
+              run: bun install --frozen-lockfile --ignore-scripts
+            - name: Build
+              run: bun run build
+            - name: Lighthouse CI
+              run: bun run perf:lighthouse

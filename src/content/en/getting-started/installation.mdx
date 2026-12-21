@@ -5,8 +5,10 @@ icon: "FolderDown"
 order: 2
 tags: ["Rust", "Cargo", "MSRV"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
+
+import { DOCS_VERSION, FRAMEWORK_VERSION } from "@/lib/versions"
 
 ## Requirements
 
@@ -21,18 +23,27 @@ The repository's `rust-toolchain.toml` pins `stable`, which must satisfy the MSR
 
 ```toml title="Cargo.toml"
 [dependencies]
-axvora = "0.0.1"
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918" }
 ```
 
-Axvora is pre-1.0, so APIs may change between minor releases. crates.io is the version
-record; there is no GitHub release or tag yet.
+Axvora is pre-1.0, so APIs may change between minor releases. The current workspace
+version is **{FRAMEWORK_VERSION}**; it is not yet published to crates.io under that
+number, so a bare crates.io version requirement cannot resolve it. Pin the framework
+by git revision as shown above (the same revision the integration workspace and this
+site's CI use), or depend on the published crates.io line
+([`axvora` on crates.io](https://crates.io/crates/axvora), currently `0.2.0`) and
+expect API differences from the workspace revision. There is no GitHub release or tag
+yet for the workspace line.
+
+This documentation site is released independently as **{DOCS_VERSION}**, so the
+numbers can differ.
 
 ## Enable capabilities
 
 The default feature set is empty beyond the host and core. Every capability is opt-in:
 
 ```toml title="Cargo.toml"
-axvora = { version = "0.0.1", features = ["sqlite", "security", "jobs"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["sqlite", "security", "jobs"] }
 ```
 
 See the [feature flags reference](/docs/reference/feature-flags) for the available groups.
@@ -64,8 +75,11 @@ cargo run -p axvora-cli -- new my-app
 ```
 
 `axvora new <name>` creates a runnable standalone project with a manifest, configuration,
-README and an HTTP service source. The generated manifest depends on the local Axvora
-checkout until the public facade is published.
+README and an HTTP service source. Run from a source checkout, it writes a path dependency
+on that checkout (keep it available while building); an installed CLI writes a crates.io
+version dependency instead. `--sqlite` configures a local SQLite database and isolated
+lifecycle tests, and `--runtime-path` uses a local runtime checkout with development
+request tracing.
 
 ## Check an application
 

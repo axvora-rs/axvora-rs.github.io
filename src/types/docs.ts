@@ -1,4 +1,4 @@
-export type SectionDisplay = "flat" | "group" | "folder"
+type SectionDisplay = "flat" | "group" | "folder"
 
 export type DirMeta = {
     title?: string
@@ -15,6 +15,8 @@ export type DocMeta = {
     title: string
     description: string
     tags?: string[]
+    createdAt?: string
+    updatedAt?: string
 }
 
 export type DocTree = {

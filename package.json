@@ -1,6 +1,6 @@
 {
     "name": "axvora-website",
-    "version": "0.0.1",
+    "version": "0.2.0",
     "private": true,
     "scripts": {
         "dev": "bun --bun next dev",
@@ -11,8 +11,24 @@
         "format:check": "biome format .",
         "format:fix": "biome format --write .",
         "typecheck": "tsc --noEmit",
+        "arch:check": "bun scripts/arch-check.ts",
+        "arch:test": "bun scripts/arch-negative-test.ts",
+        "ci:validate": "bun scripts/validate-ci.ts",
+        "docs:check": "bun scripts/check-docs.ts",
+        "metadata:sync": "bun scripts/sync-cargo-metadata.ts",
+        "metadata:check:local": "bun scripts/sync-cargo-metadata.ts --check",
+        "metadata:check:strict": "bun scripts/sync-cargo-metadata.ts --check --strict",
+        "budget:check": "bun scripts/bundle-budget.ts",
+        "deadcode:check": "knip",
+        "license:check": "bun scripts/license-report.ts",
         "test:all": "bun --bun vitest run",
-        "check": "bun run lint:check && bun run format:check && bun run typecheck && bun run test:all"
+        "test:visual": "playwright test",
+        "test:visual:update": "playwright test --update-snapshots",
+        "og:generate": "bun scripts/generate-og.ts",
+        "hooks:install": "lefthook install",
+        "perf:audit": "lighthouse http://127.0.0.1:3000/en --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./test-results/lighthouse.json --chrome-flags=\"--headless\"",
+        "perf:lighthouse": "lhci autorun",
+        "check": "bun run lint:check && bun run format:check && bun run typecheck && bun run arch:check && bun run arch:test && bun run deadcode:check && bun run docs:check && bun run ci:validate && bun run test:all"
     },
     "dependencies": {
         "@mdx-js/loader": "^3.1.1",
@@ -23,7 +39,6 @@
         "clsx": "^2.1.1",
         "gray-matter": "^4.0.3",
         "hast-util-to-jsx-runtime": "^2.3.7",
-        "lenis": "^1.3.32",
         "lucide-react": "^1.94.0",
         "motion": "^15.0.3",
         "next": "16.5.3",
@@ -32,35 +47,51 @@
         "radix-ui": "^1.9.1",
         "react": "19.3.1",
         "react-dom": "19.3.1",
-        "react-icons": "^5.7.0",
         "rehype-mdx-code-props": "^3.0.1",
         "remark-frontmatter": "^5.0.0",
         "remark-gfm": "^4.0.1",
-        "shadcn": "^4.24.1",
+        "server-only": "^0.0.1",
         "shiki": "^4.6.1",
-        "sonner": "^2.0.8",
         "tailwind-merge": "^3.7.3",
         "unist-util-visit": "^5.2.0",
-        "zod": "^4.6.7",
-        "zustand": "^5.1.0"
+        "zod": "^4.6.7"
     },
     "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
         "@biomejs/biome": "^2.6.11",
+        "@lhci/cli": "^0.18.0",
+        "@playwright/test": "^1.66.1",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/typography": "^0.5.20",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.15",
         "@types/bun": "^1.5.0",
         "@types/mdx": "^2.0.14",
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.1",
+        "dependency-cruiser": "^18.9.1",
         "jsdom": "^31.3.0",
+        "knip": "^6.57.0",
         "lefthook": "^2.3.3",
+        "lighthouse": "^13.9.1",
+        "shadcn": "^4.24.1",
         "tailwindcss": "^4.3.5",
         "tw-animate-css": "^1.5.0",
         "typescript": "^7.1.2",
-        "vite-tsconfig-paths": "^6.1.1",
         "vitest": "^5.1.2"
     },
-    "type": "module"
+    "type": "module",
+    "browserslist": [
+        "chrome >= 111",
+        "edge >= 111",
+        "firefox >= 111",
+        "safari >= 16.4"
+    ],
+    "overrides": {
+        "@tailwindcss/typography": {
+            "postcss-selector-parser": "6.1.5"
+        }
+    }
 }

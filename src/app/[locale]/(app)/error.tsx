@@ -13,16 +13,18 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
     }, [error])
 
     return (
-        <div className="flex flex-col min-h-screen mt-offset gap-4 p-6 max-w-3xl mx-auto my-10">
-            <div className="flex items-center gap-2 text-red-500">
-                <span className="text-xl">●</span>
+        <div className="mx-auto my-10 flex min-h-screen max-w-3xl flex-col gap-4 p-6 pt-offset">
+            <div className="flex items-center gap-2 text-destructive">
+                <span aria-hidden="true" className="text-xl">
+                    ●
+                </span>
                 <span className="font-mono font-semibold">{error.name}</span>
             </div>
 
             <p className="font-mono text-sm">{error.message}</p>
 
             {error.stack && (
-                <pre className="bg-zinc-950 text-zinc-100 p-4 rounded-lg text-xs font-mono overflow-x-auto whitespace-pre-wrap">
+                <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border bg-card p-4 font-mono text-xs text-card-foreground">
                     {error.stack}
                 </pre>
             )}
@@ -30,7 +32,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
             <button
                 type="button"
                 onClick={reset}
-                className="self-start px-4 py-2 rounded-md bg-zinc-800 text-zinc-100 hover:bg-zinc-700 transition text-sm"
+                className="cursor-pointer self-start border bg-foreground px-4 py-2 text-sm text-background transition-opacity hover:opacity-90"
             >
                 Retry
             </button>

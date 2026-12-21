@@ -1,6 +1,7 @@
-import Badge from "@/components/ui/Badge"
+import { Badge } from "@/components/ui/Badge"
 import { cn } from "@/lib/utils"
 import type { DocMeta } from "@/types/docs"
+import DocStatusBadge from "./DocStatusBadge"
 
 type DocHeaderGroupTitleProps = {
     meta: DocMeta
@@ -15,7 +16,12 @@ export default function DocHeaderGroupTitle({
 }: DocHeaderGroupTitleProps) {
     return (
         <div className={cn("not-prose items-start flex flex-col w-full mb-10", className)}>
-            <h1 className="font-semibold text-4xl tracking-tight mb-1">{meta.title}</h1>
+            <div className="mb-1 flex min-w-0 flex-wrap items-center gap-3">
+                <h1 className="min-w-0 font-semibold text-4xl tracking-tight [overflow-wrap:anywhere]">
+                    {meta.title}
+                </h1>
+                {meta.createdAt ? <DocStatusBadge createdAt={meta.createdAt} /> : null}
+            </div>
             <p className="text-lg text-muted-foreground">{meta.description}</p>
 
             {showMetaTags && (

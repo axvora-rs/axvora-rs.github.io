@@ -8,6 +8,7 @@ import DocPageDropdown from "@/components/features/docs/DocPageDropdown"
 import DocTableOfContent from "@/components/features/docs/DocTableOfContent"
 import { getAllDocs, getCategorySlugs, getDocBySlug, getDocNavigation } from "@/lib/docs"
 import { importDoc } from "@/lib/import-doc"
+import { pageMetadata } from "@/lib/metadata"
 import type { DocMeta } from "@/types/docs"
 
 type PageProps = {
@@ -22,13 +23,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { locale, slug } = await params
     const content = await importDoc(locale, slug)
     const { title, description, tags } = content.frontmatter as Partial<DocMeta>
-    return {
+    return pageMetadata({
         title,
         description,
         keywords: tags,
-        alternates: { canonical: `/${locale}/docs/${slug.join("/")}` },
-        openGraph: { title, description },
-    }
+        canonical: `/${locale}/docs/${slug.join("/")}`,
+    })
 }
 
 export default async function Page({ params }: PageProps) {

@@ -98,9 +98,9 @@ export default function CompositionField() {
                         <span aria-hidden="true" className="h-full w-px bg-border" />
                     </div>
 
-                    <div className="mb-3 flex items-center gap-3">
+                    <div className="relative z-10 mb-3 flex items-center gap-3">
                         <span className="h-px flex-1 bg-border" />
-                        <span className="mono-label">opt-in capabilities</span>
+                        <span className="mono-label bg-card px-2">opt-in capabilities</span>
                         <span className="h-px flex-1 bg-border" />
                     </div>
 

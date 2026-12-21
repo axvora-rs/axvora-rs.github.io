@@ -1,56 +1,27 @@
-"use client"
-
-import { motion, type MotionStyle, type Transition } from "motion/react"
-
+import type React from "react"
 import { cn } from "@/lib/utils"
 
 interface BorderBeamProps {
-    /**
-     * The size of the border beam.
-     */
+    /** Size of the orbiting highlight, in pixels. */
     size?: number
-    /**
-     * The duration of the border beam.
-     */
+    /** Duration of one full orbit, in seconds. */
     duration?: number
-    /**
-     * The delay of the border beam.
-     */
+    /** Delay before the orbit starts, in seconds. Negative values start mid-orbit. */
     delay?: number
-    /**
-     * The color of the border beam from.
-     */
     colorFrom?: string
-    /**
-     * The color of the border beam to.
-     */
     colorTo?: string
-    /**
-     * The motion transition of the border beam.
-     */
-    transition?: Transition
-    /**
-     * The class name of the border beam.
-     */
     className?: string
-    /**
-     * The style of the border beam.
-     */
     style?: React.CSSProperties
-    /**
-     * Whether to reverse the animation direction.
-     */
     reverse?: boolean
-    /**
-     * The initial offset position (0-100).
-     */
+    /** Starting position around the border, 0-100. */
     initialOffset?: number
-    /**
-     * The border width of the beam.
-     */
     borderWidth?: number
 }
 
+/**
+ * A highlight that travels around a container's border. Implemented with a
+ * CSS `offset-path` animation, so it renders on the server and never hydrates.
+ */
 export const BorderBeam = ({
     className,
     size = 50,
@@ -58,14 +29,16 @@ export const BorderBeam = ({
     duration = 6,
     colorFrom = "#ffaa40",
     colorTo = "#9c40ff",
-    transition,
     style,
     reverse = false,
     initialOffset = 0,
     borderWidth = 1,
 }: BorderBeamProps) => {
+    const start = (initialOffset / 100) * duration
+
     return (
         <div
+            aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-[inherit] border-(length:--border-beam-width) border-transparent mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]"
             style={
                 {
@@ -73,9 +46,9 @@ export const BorderBeam = ({
                 } as React.CSSProperties
             }
         >
-            <motion.div
+            <div
                 className={cn(
-                    "absolute aspect-square motion-reduce:hidden",
+                    "a-border-orbit absolute aspect-square motion-reduce:hidden",
                     "bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent",
                     className,
                 )}
@@ -85,22 +58,12 @@ export const BorderBeam = ({
                         offsetPath: `rect(0 auto auto 0 round ${size}px)`,
                         "--color-from": colorFrom,
                         "--color-to": colorTo,
+                        animationDuration: `${duration}s`,
+                        animationDelay: `${-(start + delay)}s`,
+                        animationDirection: reverse ? "reverse" : "normal",
                         ...style,
-                    } as MotionStyle
+                    } as React.CSSProperties
                 }
-                initial={{ offsetDistance: `${initialOffset}%` }}
-                animate={{
-                    offsetDistance: reverse
-                        ? [`${100 - initialOffset}%`, `${-initialOffset}%`]
-                        : [`${initialOffset}%`, `${100 + initialOffset}%`],
-                }}
-                transition={{
-                    repeat: Infinity,
-                    ease: "linear",
-                    duration,
-                    delay: -delay,
-                    ...transition,
-                }}
             />
         </div>
     )

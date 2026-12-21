@@ -5,7 +5,7 @@ icon: "Terminal"
 order: 3
 tags: ["CLI", "Development", "Productivity"]
 createdAt: "2026-12-19"
-updatedAt: "2026-12-19"
+updatedAt: "2026-12-21"
 ---
 
 The `axvora` CLI is the developer entry point. Application startup and service lifecycle
@@ -14,7 +14,9 @@ stay in the host; the CLI composes Cargo, service manifests and database capabil
 ## Project and services
 
 ```bash
-axvora new <name>                  # runnable standalone project
+axvora new <name>                  # runnable standalone project (--sqlite, --runtime-path)
+axvora test                        # workspace tests with bounded Cargo output
+axvora build --package app --bin server --release
 axvora service list
 axvora service inspect <name>
 axvora service graph               # Mermaid or JSON via the host validator
@@ -23,7 +25,12 @@ axvora service enable <name>
 axvora service disable <name>      # refuses to break the enabled dependency graph
 axvora service remove <name>       # plan only; --confirm archives the directory
 axvora service extract <name> --output <path>   # plan; --confirm copies a supported HTTP service
+axvora service compose postgres redis --output compose.dev.yml
 ```
+
+`service compose` prints Docker Compose fragments for local development providers
+(postgres, mysql, redis, mailpit, rustfs). Secrets come from the environment and the
+generated services declare health checks.
 
 `service remove --confirm` moves the whole service directory into
 `.axvora-removed-services/<name>`, preserving files and data. Named database
@@ -38,6 +45,17 @@ axvora config check --profile production
 axvora doctor
 axvora doctor --json
 ```
+
+## Capability wiring
+
+```bash
+axvora add auth --jwt --session --csrf   # enables `security` and generated wiring
+axvora add auth --remove                # reverts managed features and files
+axvora add database --provider sqlite --url '${APP_DB_URL}' --service users
+```
+
+Both commands validate first, preserve existing TOML formatting, write atomically and
+restore the configuration if a later write fails.
 
 ## Development loop
 
@@ -55,9 +73,13 @@ current process running so you can fix the error.
 
 ```bash
 axvora api routes --json
-axvora api openapi
-axvora api request get http://127.0.0.1:3000/accounts
+axvora api openapi --output openapi.json
+axvora api sdk --output src/api/client.ts
+axvora api request get http://127.0.0.1:3000/accounts --debug
 axvora api history
+axvora api inspect <ID> --json
+axvora api curl <ID>
+axvora api replay <ID> --confirm
 axvora api test-draft <ID> --path /accounts --expect-status 201 \
   --fixture-file fixtures/account.json \
   --expect-json-file fixtures/created-account.json --confirm
@@ -77,16 +99,18 @@ axvora api test-draft <ID> --path /accounts --expect-status 201 \
 axvora db list
 axvora db inspect <name>
 axvora db health <name>
-axvora db status <name>
-axvora db migrate <name>
-axvora db plan <name>
-axvora db create <name>
+axvora db migrate --service users
+axvora db migration status --service users
+axvora db migration plan --service users
+axvora db migration create add-accounts --service users
+axvora db migration rollback --service users --to 0 --confirm
 axvora db schema <name> --json
 axvora db rows <name> --table accounts --limit 50
+axvora db snapshot <name> --directory backups/snap1 --confirm
 ```
 
-Schema inspection and bounded row browsing are currently SQLite-only. `--limit` is capped at
-500 and `--offset` at 1,000,000.
+Schema inspection, bounded row browsing and `db snapshot` are currently SQLite-only.
+`--limit` is capped at 500 and `--offset` at 1,000,000.
 
 ## Resource scaffolding
 
@@ -95,5 +119,18 @@ axvora resource scaffold accounts --dry-run
 axvora resource scaffold accounts
 ```
 
-Generates in-memory CRUD handlers, validation, a service route manifest and CRUD tests. It
-rolls back generated changes if verification fails.
+Generates in-memory CRUD handlers, validation, a service route manifest and CRUD tests
+(`--database <name>` persists through a configured SQLite database). It rolls back
+generated changes if verification fails.
+
+## Deployment and optional diagnostics
+
+```bash
+axvora deploy dockerfile --port 3000      # reviewable multi-stage Dockerfile, no overwrite
+axvora ai status --json                  # requires the `ai-config` feature
+axvora crypto status --json              # requires the `crypto-config` feature
+```
+
+`deploy dockerfile` only writes the file. The CLI never builds, pushes or deploys an image.
+`ai status` and `crypto status` are read-only: they validate configuration and redact
+credentials or key material.

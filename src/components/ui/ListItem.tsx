@@ -39,7 +39,11 @@ export default function ListItem({
                 <span className="h-full w-[calc(100%+0.8rem)] -ml-[0.4rem] absolute -z-1 inset-0 rounded-sm bg-muted" />
             )}
 
-            <Link className="flex items-center gap-x-3" href={linkItem.href} onClick={onLinkClick}>
+            <Link
+                className="flex items-center gap-x-3"
+                href={linkItem.href}
+                {...(onLinkClick ? { onClick: onLinkClick } : {})}
+            >
                 {linkItem.icon}
                 <span>{linkItem.label}</span>
             </Link>

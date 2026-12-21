@@ -1,21 +1,19 @@
-"use client"
-
-import { useEffect, useState } from "react"
-import Badge from "@/components/ui/Badge"
+import { Badge } from "@/components/ui/Badge"
 import { getDocStatus } from "@/lib/utils"
 
 type DocStatusBadgeProps = {
     createdAt?: string
 }
 
+/** Server-rendered so the relative "new" status cannot drift between server and client. */
 export default function DocStatusBadge({ createdAt }: DocStatusBadgeProps) {
-    const [label, setLabel] = useState<string | null>(null)
-
-    useEffect(() => {
-        setLabel(getDocStatus(createdAt))
-    }, [createdAt])
+    const label = getDocStatus(createdAt)
 
     if (!label) return null
 
-    return <Badge title={label} variant="neutral" />
+    return (
+        <Badge variant="neutral" aria-label={`Document status: ${label}`}>
+            {label}
+        </Badge>
+    )
 }

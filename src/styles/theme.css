@@ -54,6 +54,7 @@
     --color-signal: var(--signal);
     --color-signal-muted: var(--signal-muted);
     --color-signal-foreground: var(--signal-foreground);
+    --color-signal-inverse: var(--signal-inverse);
 }
 
 .prose {

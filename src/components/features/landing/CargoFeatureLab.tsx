@@ -1,9 +1,10 @@
 "use client"
 
-import { Check } from "lucide-react"
+import { Check, Copy } from "lucide-react"
 import { useMemo, useState } from "react"
-import { CodeBlock } from "@/components/arc/code-block/code-block"
+import { useCopy } from "@/hooks/use-copy"
 import { cn } from "@/lib/utils"
+import { FRAMEWORK_VERSION } from "@/lib/versions"
 
 const OPTIONS = [
     { id: "sqlite", label: "SQLite", flag: "sqlite" },
@@ -16,14 +17,15 @@ type FeatureId = (typeof OPTIONS)[number]["id"]
 
 export default function CargoFeatureLab() {
     const [enabled, setEnabled] = useState<FeatureId[]>(["sqlite", "auth-jwt"])
+    const { copied, copy } = useCopy({ resetAfterMs: 1800 })
 
     const manifest = useMemo(() => {
         const flags = OPTIONS.filter((option) => enabled.includes(option.id)).map(
             (option) => option.flag,
         )
-        if (!flags.length) return '[dependencies]\naxvora = "0.0.1"'
+        if (!flags.length) return `[dependencies]\naxvora = "${FRAMEWORK_VERSION}"`
         return `[dependencies]
-axvora = { version = "0.0.1", features = [
+axvora = { version = "${FRAMEWORK_VERSION}", features = [
 ${flags.map((flag) => `    "${flag}",`).join("\n")}
 ] }`
     }, [enabled])
@@ -67,7 +69,7 @@ ${flags.map((flag) => `    "${flag}",`).join("\n")}
                                     {active && <Check className="size-2.5" />}
                                 </span>
                                 <span className="min-w-0 flex-1 truncate">{option.label}</span>
-                                <span className="text-[9px] text-muted-foreground/70">
+                                <span className="text-[9px] text-muted-foreground">
                                     {option.flag}
                                 </span>
                             </button>
@@ -76,10 +78,27 @@ ${flags.map((flag) => `    "${flag}",`).join("\n")}
                 </div>
             </fieldset>
 
-            <div aria-live="polite" aria-atomic="true" data-arc-scope="" className="min-w-0">
-                <CodeBlock code={manifest} filename="Cargo.toml" language="toml" maxLines={12} />
+            <div aria-live="polite" aria-atomic="true" className="min-w-0 border bg-background">
+                <div className="flex h-9 items-center justify-between border-b px-3 font-mono text-[11px] text-muted-foreground">
+                    <span>Cargo.toml</span>
+                    <button
+                        type="button"
+                        onClick={() => copy(manifest)}
+                        aria-label="Copy manifest"
+                        className="flex size-7 cursor-pointer items-center justify-center border border-transparent transition-colors hover:border-border hover:text-foreground"
+                    >
+                        {copied ? (
+                            <Check aria-hidden="true" className="size-3.5 text-signal" />
+                        ) : (
+                            <Copy aria-hidden="true" className="size-3.5" />
+                        )}
+                    </button>
+                </div>
+                <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed">
+                    <code>{manifest}</code>
+                </pre>
             </div>
-            <p className="font-mono text-[9px] leading-relaxed text-muted-foreground/70">
+            <p className="font-mono text-[9px] leading-relaxed text-muted-foreground">
                 Flags mirror the published axvora facade. No features are enabled by default.
             </p>
         </div>

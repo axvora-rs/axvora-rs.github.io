@@ -5,6 +5,7 @@ import { useMemo, useState } from "react"
 import { useCopy } from "@/hooks/use-copy"
 import { CAPABILITY_GROUPS } from "@/lib/capabilities"
 import { cn } from "@/lib/utils"
+import { FRAMEWORK_VERSION } from "@/lib/versions"
 
 const DEFAULT_SELECTION = ["data", "identity", "messaging"] as const
 
@@ -14,7 +15,7 @@ export default function CapabilityComposer() {
     const { copied, copy } = useCopy({ resetAfterMs: 1800 })
 
     const focusedGroup =
-        CAPABILITY_GROUPS.find((group) => group.id === focused) ?? CAPABILITY_GROUPS[1]
+        CAPABILITY_GROUPS.find((group) => group.id === focused) ?? CAPABILITY_GROUPS[0]
 
     const activeGroups = useMemo(
         () => CAPABILITY_GROUPS.filter((group) => selected.has(group.id)),
@@ -24,10 +25,10 @@ export default function CapabilityComposer() {
 
     const manifest =
         features.length === 0
-            ? `[dependencies]\naxvora = "0.0.1"\n# host and core only`
+            ? `[dependencies]\naxvora = "${FRAMEWORK_VERSION}"\n# host and core only`
             : [
                   "[dependencies]",
-                  'axvora = { version = "0.0.1", features = [',
+                  `axvora = { version = "${FRAMEWORK_VERSION}", features = [`,
                   ...features.map((feature) => `    "${feature}",`),
                   "] }",
               ].join("\n")

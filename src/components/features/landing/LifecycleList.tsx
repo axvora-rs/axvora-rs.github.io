@@ -1,7 +1,8 @@
 "use client"
 
-import { motion, useInView, useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
+import { useInView } from "@/hooks/use-in-view"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { cn } from "@/lib/utils"
 
 const STAGES = [
@@ -55,20 +56,24 @@ export default function LifecycleList() {
                                     current && "a-node-pulse",
                                 )}
                             />
-                            <motion.div
-                                initial={false}
-                                animate={{
-                                    opacity: reached ? 1 : 0.35,
-                                    x: reached ? 0 : -2,
+                            <div
+                                className="min-w-0 transition-transform duration-400 ease-expo-out"
+                                style={{
+                                    transform: reached ? "translateX(0)" : "translateX(-2px)",
                                 }}
-                                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                                className="min-w-0"
                             >
-                                <p className="font-mono text-xs text-foreground">{stage.title}</p>
+                                <p
+                                    className={cn(
+                                        "font-mono text-xs transition-colors duration-500",
+                                        reached ? "text-foreground" : "text-muted-foreground",
+                                    )}
+                                >
+                                    {stage.title}
+                                </p>
                                 <p className="mt-0.5 text-[11px] text-muted-foreground">
                                     {stage.detail}
                                 </p>
-                            </motion.div>
+                            </div>
                         </li>
                     )
                 })}

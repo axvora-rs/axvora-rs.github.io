@@ -12,12 +12,22 @@ import {
     ListChecks,
     Search,
 } from "lucide-react"
-import { useReducedMotion } from "motion/react"
-import { useEffect, useMemo, useState } from "react"
-import { Dialog } from "radix-ui"
-import { CommandPalette, type CommandItem } from "@/components/arc/command-palette/command-palette"
+import dynamic from "next/dynamic"
+import { useEffect, useMemo, useRef, useState } from "react"
+import type { CommandItem } from "@/components/arc/command-palette/command-palette"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { useRouter } from "@/i18n/navigation"
 import { REPO_URL } from "@/lib/constants"
+
+// The palette is only needed after the user opens the dialog, so its code
+// (and the animation/runtime it brings) stays out of the initial bundle.
+const CommandPalette = dynamic(
+    () =>
+        import("@/components/arc/command-palette/command-palette").then(
+            (module) => module.CommandPalette,
+        ),
+    { ssr: false },
+)
 
 type CommandMenuProps = {
     anchors: { href: string; label: string }[]
@@ -29,6 +39,14 @@ export default function CommandMenu({ anchors }: CommandMenuProps) {
     const [open, setOpen] = useState(false)
     const router = useRouter()
     const reduced = useReducedMotion()
+    const dialogRef = useRef<HTMLDialogElement>(null)
+
+    useEffect(() => {
+        const dialog = dialogRef.current
+        if (!dialog) return
+        if (open && !dialog.open) dialog.showModal()
+        if (!open && dialog.open) dialog.close()
+    }, [open])
 
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
@@ -144,41 +162,46 @@ export default function CommandMenu({ anchors }: CommandMenuProps) {
             <button
                 type="button"
                 onClick={() => setOpen(true)}
-                aria-label="Open command menu"
                 aria-keyshortcuts="Meta+K Control+K"
                 className="flex h-9 cursor-pointer items-center gap-2 border border-border bg-muted/30 px-2.5 text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-muted/60 hover:text-foreground max-sm:hidden"
             >
                 <Search aria-hidden="true" className="size-3.5" />
                 <span className="font-mono text-[11px]">Search</span>
                 <kbd className="flex items-center gap-0.5 border bg-background px-1 py-0.5 font-mono text-[10px] text-muted-foreground">
-                    <CommandIcon aria-hidden="true" className="size-2.5" />K
+                    <CommandIcon aria-hidden="true" className="size-2.5" />
+                    <span aria-hidden="true">K</span>
                 </kbd>
             </button>
 
-            <Dialog.Root open={open} onOpenChange={setOpen}>
-                <Dialog.Portal>
-                    <Dialog.Overlay className="fixed inset-0 z-50 bg-background/70 backdrop-blur-sm data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-                    <Dialog.Content
-                        className="fixed top-[12vh] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 outline-none"
-                        onOpenAutoFocus={(event) => event.preventDefault()}
-                    >
-                        <Dialog.Title className="sr-only">Command menu</Dialog.Title>
-                        <Dialog.Description className="sr-only">
-                            Search navigation, documentation and repository links.
-                        </Dialog.Description>
-                        <div data-arc-scope="">
-                            <CommandPalette
-                                items={items}
-                                placeholder="Search docs, sections, commands..."
-                                label="Search Axvora"
-                                autoFocus
-                                onClose={() => setOpen(false)}
-                                onSelect={(item) => select(item as CommandItem & { href?: string })}
-                            />
-                        </div>
-                    </Dialog.Content>
-                </Dialog.Portal>
-            </Dialog.Root>
+            <dialog
+                ref={dialogRef}
+                onClose={() => setOpen(false)}
+                onClick={(event) => {
+                    if (event.target === dialogRef.current) setOpen(false)
+                }}
+                onKeyDown={(event) => {
+                    if (event.key === "Escape") setOpen(false)
+                }}
+                aria-labelledby="command-menu-title"
+                className="fixed top-[12vh] left-1/2 m-0 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/70 backdrop:backdrop-blur-sm"
+            >
+                <h2 id="command-menu-title" className="sr-only">
+                    Command menu
+                </h2>
+                <p className="sr-only">Search navigation, documentation and repository links.</p>
+                {open && (
+                    <div data-arc-scope="">
+                        <CommandPalette
+                            items={items}
+                            placeholder="Search docs, sections, commands..."
+                            label="Search Axvora"
+                            autoFocus
+                            onClose={() => setOpen(false)}
+                            onSelect={(item) => select(item as CommandItem & { href?: string })}
+                        />
+                    </div>
+                )}
+            </dialog>
         </>
     )
 }

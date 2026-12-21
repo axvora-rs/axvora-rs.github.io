@@ -1,6 +1,6 @@
-import { SiGithub } from "react-icons/si"
 import ThemeToggle from "@/components/common/ThemeToggle"
 import Button from "@/components/ui/Button"
+import { GitHubIcon } from "@/components/ui/GitHubIcon"
 import { REPO_URL } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
@@ -41,7 +41,7 @@ export default function DocFooter({ className }: DocFooterProps) {
                         rel="noopener noreferrer"
                         href={REPO_URL}
                     >
-                        <SiGithub aria-hidden="true" role="presentation" className="size-4" />
+                        <GitHubIcon aria-hidden="true" role="presentation" className="size-4" />
                     </a>
                 </Button>
             </div>

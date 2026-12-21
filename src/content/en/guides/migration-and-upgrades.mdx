@@ -1,0 +1,57 @@
+---
+title: Migration and upgrades
+description: Versioning policy, moving between pinned revisions, and rollback.
+icon: "CircleArrowUp"
+order: 11
+tags: ["Migration", "Upgrades", "Versioning"]
+createdAt: "2026-12-21"
+updatedAt: "2026-12-21"
+---
+
+Axvora is pre-1.0: APIs may change between minor releases. This page describes
+how versions are identified today and the safe way to move between them.
+
+## Version identities
+
+There are two independent version lines:
+
+| Line | Current value | Source of truth |
+| :--- | :--- | :--- |
+| Framework crates (workspace) | `0.0.1` | Cargo package metadata in each repository |
+| Published crates.io line | `0.2.0` | [crates.io](https://crates.io/crates/axvora) |
+| Documentation site | `0.2.0` | `package.json` of the website repository |
+
+The workspace line is not yet published to crates.io under `0.0.1`, so a bare
+crates.io version requirement for it does not resolve. Depend on the pinned git
+revision (see [Installation](/docs/getting-started/installation)) or on the
+published crates.io line, and treat the two as different builds.
+
+## Moving to a newer pinned revision
+
+1. Update the `rev` in your `axvora` dependency to the new facade revision.
+2. Run `cargo update -p axvora` and rebuild.
+3. Run `axvora doctor --json` to validate manifest, configuration and service
+   manifests against the new build.
+4. Run your test suite (`cargo test`), including any live-conformance tests
+   your deployment needs.
+
+Persisted data follows the contract rules: database schemas change only
+through versioned `migrate()`/`install()` migrations, and messaging payloads
+carry explicit contract versions. Read [Security and tenancy](/docs/concepts/security-and-tenancy)
+and [Database](/docs/guides/database) before upgrading a production schema.
+
+## Rollback
+
+Rolling back is a dependency change, not a data migration:
+
+1. Restore the previous `rev` (or crates.io version) in `Cargo.toml`.
+2. `cargo update -p axvora`, rebuild, and re-run `doctor` and tests.
+3. If a migration was applied, follow the service's own down-migration path
+   (`axvora db migration rollback --service <name> --to <version>`) — schema
+   rollback is per service, never automatic.
+
+## Release notes
+
+Each Rust repository keeps a Keep-a-Changelog `CHANGELOG.md`; the website
+repository documents site releases the same way. Breaking changes are called
+out there before they land on a pinned revision.

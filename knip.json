@@ -1,0 +1,21 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "entry": [
+        "scripts/**/*.ts",
+        "tests/visual/**/*.ts",
+        "src/content/**/*.mdx",
+        "src/**/*.test.{ts,tsx}"
+    ],
+    "project": [
+        "src/**/*.{ts,tsx,mts,css,mdx}",
+        "scripts/**/*.ts",
+        "tests/**/*.ts",
+        "*.ts",
+        "*.mts"
+    ],
+    "ignoreIssues": {
+        "src/components/ui/**": ["exports"],
+        "src/components/arc/**": ["exports"],
+        "src/i18n/navigation.ts": ["exports"]
+    }
+}

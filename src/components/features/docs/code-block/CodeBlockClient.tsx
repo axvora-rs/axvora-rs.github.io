@@ -1,71 +1,47 @@
 "use client"
 
-import { toJsxRuntime } from "hast-util-to-jsx-runtime"
-import { Check, Copy, ListChevronsDownUp } from "lucide-react"
+import { Braces, Check, Copy, FileCode, ListChevronsDownUp, Terminal } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
-import { Fragment, jsx, jsxs } from "react/jsx-runtime"
-import { IoTerminal } from "react-icons/io5"
-import { SiCss, SiTypescript } from "react-icons/si"
-import { toast } from "sonner"
 import AnimatedArrow from "@/components/ui/AnimatedArrow"
 import Button from "@/components/ui/Button"
 import Card from "@/components/ui/Card"
 import Tooltip from "@/components/ui/Tooltip"
 import { useCopy } from "@/hooks/use-copy"
 import { cn } from "@/lib/utils"
-import type { CodeBlock, CodeHast } from "@/types/code"
+import type { CodeBlock } from "@/types/code"
 
 type CodeBlockClientProps = {
-    hast: CodeHast
+    /** Server-rendered, syntax-highlighted code contents. */
+    content: React.ReactNode
+    /** Theme variables from the highlighted <pre>, kept for code colours. */
+    preStyle?: React.CSSProperties
 } & CodeBlock
 
 const iconMap: Record<string, React.ReactNode> = {
-    tsx: (
-        <SiTypescript
-            aria-hidden="true"
-            role="presentation"
-            size={14}
-            className="text-foreground"
-        />
-    ),
-    ts: (
-        <SiTypescript
-            aria-hidden="true"
-            role="presentation"
-            size={14}
-            className="text-foreground"
-        />
-    ),
-    css: <SiCss aria-hidden="true" role="presentation" size={14} className="text-foreground" />,
-    bash: (
-        <IoTerminal aria-hidden="true" role="presentation" size={15} className="text-foreground" />
-    ),
+    tsx: <FileCode aria-hidden="true" role="presentation" size={14} className="text-foreground" />,
+    ts: <FileCode aria-hidden="true" role="presentation" size={14} className="text-foreground" />,
+    css: <Braces aria-hidden="true" role="presentation" size={14} className="text-foreground" />,
+    bash: <Terminal aria-hidden="true" role="presentation" size={15} className="text-foreground" />,
 }
 
 export default function CodeBlockClient({
     code,
     lang,
     title,
-    hast,
+    content,
+    preStyle,
     mode,
     installTabs,
     showLineNumbers,
     className,
 }: CodeBlockClientProps) {
     const [isExpanded, setIsExpanded] = useState(false)
-    const [selectedTab, setSelectedTab] = useState(installTabs?.[0].value)
+    const [selectedTab, setSelectedTab] = useState(installTabs?.[0]?.value)
 
     const tTooltips = useTranslations("docs.tooltips")
-    const tCommon = useTranslations("common")
 
-    const { copied, copy } = useCopy({
-        onSuccess: () =>
-            toast.success(tCommon("copied"), {
-                position: "top-center",
-            }),
-        resetAfterMs: 2000,
-    })
+    const { copied, copy } = useCopy({ resetAfterMs: 2000 })
 
     const CopyIcon = copied ? Check : Copy
 
@@ -148,72 +124,52 @@ export default function CodeBlockClient({
         >
             {mode === "preview" && copyButton}
 
-            {toJsxRuntime(hast, {
-                Fragment,
-                jsx,
-                jsxs,
-                components: {
-                    pre: (props) => (
-                        <pre
-                            {...props}
-                            className={cn("p-5 relative font-mono scrollbar-hide", {
-                                "overflow-y-auto max-h-125": mode === "scroll",
-                                "m-0 flex-1 min-h-0 overflow-y-auto": mode === "preview",
-                                "max-h-50 overflow-y-hidden": mode === "expand" && !isExpanded,
-                                "max-h-full overflow-y-auto pb-18": mode === "expand" && isExpanded,
-                                "code-block-line": !installTabs && showLineNumbers === true,
+            <pre
+                style={preStyle}
+                {...(mode === "expand" && !isExpanded ? {} : { tabIndex: 0 })}
+                className={cn("p-5 relative font-mono scrollbar-hide overflow-x-auto", {
+                    "overflow-y-auto max-h-125": mode === "scroll",
+                    "m-0 flex-1 min-h-0 overflow-y-auto": mode === "preview",
+                    "max-h-50 overflow-y-hidden": mode === "expand" && !isExpanded,
+                    "max-h-full overflow-y-auto pb-18": mode === "expand" && isExpanded,
+                    "code-block-line": !installTabs && showLineNumbers === true,
 
-                                // makes the text color of the install tabs 'unthemed'.
-                                "**:text-foreground": installTabs,
-                            })}
+                    // makes the text color of the install tabs 'unthemed'.
+                    "**:text-foreground": installTabs,
+                })}
+            >
+                {installTabs && <>{selectedTab} </>}
+
+                {content}
+
+                {mode === "expand" && (
+                    <div
+                        className={cn(
+                            "bg-linear-to-t from-30% from-background to-100% to-transparent flex items-end h-full w-full absolute bottom-0 left-0 right-0",
+                            { "bg-none": isExpanded },
+                        )}
+                    >
+                        <Button
+                            onClick={() => setIsExpanded(!isExpanded)}
+                            variant="outline"
+                            className="font-sans text-xs mx-auto mb-4 font-light border-dashed"
+                            aria-expanded={isExpanded}
                         >
-                            {installTabs && (
+                            {isExpanded ? (
                                 <>
-                                    {selectedTab} {props.children}
+                                    <AnimatedArrow direction="up" className="size-3" />
+                                    Collapse
+                                </>
+                            ) : (
+                                <>
+                                    <AnimatedArrow direction="down" className="size-3" />
+                                    {tTooltips("expand-code")}
                                 </>
                             )}
-
-                            {!installTabs && props.children}
-
-                            {mode === "expand" && (
-                                <div
-                                    className={cn(
-                                        "bg-linear-to-t from-30% from-background to-100% to-transparent flex items-end h-full w-full absolute bottom-0 left-0 right-0",
-                                        { "bg-none": isExpanded },
-                                    )}
-                                >
-                                    <Button
-                                        onClick={() => setIsExpanded(!isExpanded)}
-                                        variant="outline"
-                                        className="font-sans text-xs mx-auto mb-4 font-light border-dashed"
-                                        aria-expanded={isExpanded}
-                                    >
-                                        {isExpanded ? (
-                                            <>
-                                                <AnimatedArrow direction="up" className="size-3" />
-                                                Collapse
-                                            </>
-                                        ) : (
-                                            <>
-                                                <AnimatedArrow
-                                                    direction="down"
-                                                    className="size-3"
-                                                />
-                                                {tTooltips("expand-code")}
-                                            </>
-                                        )}
-                                    </Button>
-                                </div>
-                            )}
-                        </pre>
-                    ),
-                    code: (props) => (
-                        <code className="font-mono" {...props}>
-                            {props.children}
-                        </code>
-                    ),
-                },
-            })}
+                        </Button>
+                    </div>
+                )}
+            </pre>
         </Card>
     )
 }

@@ -11,7 +11,7 @@ updatedAt: "2026-12-19"
 ## Object storage
 
 ```toml
-axvora = { version = "0.0.1", features = ["storage"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["storage"] }
 # providers:
 # "storage-s3", "storage-azure"
 ```
@@ -34,7 +34,7 @@ Provider status:
 ## Documents
 
 ```toml
-axvora = { version = "0.0.1", features = ["documents"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["documents"] }
 ```
 
 Typed-block documents with `{{name}}` placeholders and Markdown, HTML or plain rendering.
@@ -43,7 +43,7 @@ Output is escaped. Version history, retention and search are not implemented.
 ## Import and export
 
 ```toml
-axvora = { version = "0.0.1", features = ["transfer", "transfer-xlsx"] }
+axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["transfer", "transfer-xlsx"] }
 ```
 
 - Streaming CSV, JSON-lines and XML import/export

@@ -1,14 +1,14 @@
-import { BRAND, VERSION } from "@/lib/constants"
+import { BRAND } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import Logo from "./Logo"
 
 type BrandProps = {
     slot?: React.ReactNode
     className?: string
-    version?: boolean
+    version?: string
 }
 
-export default function Brand({ className, version = false }: BrandProps) {
+export default function Brand({ className, version }: BrandProps) {
     return (
         <span className={cn("flex w-fit items-center gap-x-1.5", className)}>
             <Logo />
@@ -18,9 +18,9 @@ export default function Brand({ className, version = false }: BrandProps) {
                 <sup>&reg;</sup>
             </p>
 
-            {version && (
-                <span className="text-muted-foreground font-display text-xl">({VERSION})</span>
-            )}
+            {version ? (
+                <span className="text-muted-foreground font-display text-xl">({version})</span>
+            ) : null}
         </span>
     )
 }

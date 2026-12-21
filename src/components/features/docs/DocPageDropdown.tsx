@@ -1,11 +1,8 @@
 "use client"
 
-import { Copy, Ellipsis, FileText } from "lucide-react"
+import { Check, Copy, Ellipsis, FileText } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { DropdownMenu } from "radix-ui"
-import { toast } from "sonner"
-import Card from "@/components/ui/Card"
-import DropdownButton from "@/components/ui/DropdownButton"
+import { useEffect, useRef } from "react"
 import { useCopy } from "@/hooks/use-copy"
 
 const DROPDOWN_ACTIONS = [
@@ -19,64 +16,77 @@ type DocPageDropdownProps = {
 
 export default function DocPageDropdown({ rawMarkdown }: DocPageDropdownProps) {
     const tDropdown = useTranslations("docs.page-dropdown")
-    const tCommon = useTranslations("common")
+    const { copied, copy } = useCopy({ resetAfterMs: 2000 })
+    const detailsRef = useRef<HTMLDetailsElement>(null)
 
-    const { copy } = useCopy({
-        onSuccess: () =>
-            toast.success(tCommon("copied"), {
-                position: "top-center",
-            }),
-        resetAfterMs: 2000,
-    })
+    useEffect(() => {
+        const close = (event: Event) => {
+            const details = detailsRef.current
+            if (!details?.open) return
+            if (event instanceof KeyboardEvent) {
+                if (event.key === "Escape") details.open = false
+                return
+            }
+            if (!details.contains(event.target as Node)) details.open = false
+        }
+
+        document.addEventListener("pointerdown", close)
+        document.addEventListener("keydown", close)
+        return () => {
+            document.removeEventListener("pointerdown", close)
+            document.removeEventListener("keydown", close)
+        }
+    }, [])
+
+    const close = () => {
+        if (detailsRef.current) detailsRef.current.open = false
+    }
 
     const actionsMap = {
-        copy: () => copy(rawMarkdown),
+        copy: () => {
+            void copy(rawMarkdown)
+            close()
+        },
         view: () => {
             const blob = new Blob([rawMarkdown], { type: "text/plain" })
             const url = URL.createObjectURL(blob)
             window.open(url, "_blank")
+            close()
         },
     }
 
     return (
         <div className="flex items-center isolate max-lg:hidden">
-            <DropdownMenu.Root modal={false}>
-                <DropdownMenu.Trigger asChild>
-                    <DropdownButton aria-label="Page menu" variant="outline">
-                        <Ellipsis className="size-4" />
-                    </DropdownButton>
-                </DropdownMenu.Trigger>
+            <details ref={detailsRef} className="group relative">
+                <summary
+                    aria-label="Page menu"
+                    className="flex size-9 cursor-pointer list-none items-center justify-center border bg-background shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground [&::-webkit-details-marker]:hidden"
+                >
+                    {copied ? <Check className="size-4" /> : <Ellipsis className="size-4" />}
+                </summary>
 
-                <DropdownMenu.Portal>
-                    <DropdownMenu.Content
-                        align="end"
-                        sideOffset={4}
-                        asChild
-                        className="data-[state=open]:a-pop-in data-[state=closed]:a-pop-out z-10"
-                    >
-                        <Card className="min-w-70 p-2 ">
-                            {DROPDOWN_ACTIONS.map(({ key, icon: Icon, action }) => (
-                                <DropdownMenu.Item
-                                    key={key}
-                                    onClick={actionsMap[action]}
-                                    className="flex items-center gap-2 rounded-xl p-2 text-sm cursor-pointer select-none hover:bg-accent focus:bg-accent"
-                                >
-                                    <span className="border p-2 rounded-md bg-background">
-                                        <Icon className="size-4 text-foreground" />
-                                    </span>
+                <div className="a-pop-in absolute top-full right-0 z-10 mt-1 min-w-70 border bg-card p-2 text-card-foreground shadow-sm">
+                    {DROPDOWN_ACTIONS.map(({ key, icon: Icon, action }) => (
+                        <button
+                            key={key}
+                            type="button"
+                            onClick={actionsMap[action]}
+                            className="flex w-full cursor-pointer items-center gap-2 rounded-xl p-2 text-left text-sm select-none hover:bg-accent focus:bg-accent focus:outline-none"
+                        >
+                            <span className="rounded-md border bg-background p-2">
+                                <Icon className="size-4 text-foreground" />
+                            </span>
 
-                                    <div>
-                                        <span className="font-medium">{tDropdown(key)}</span>
-                                        <p className="text-muted-foreground text-xs">
-                                            {tDropdown(`${key}-description`)}
-                                        </p>
-                                    </div>
-                                </DropdownMenu.Item>
-                            ))}
-                        </Card>
-                    </DropdownMenu.Content>
-                </DropdownMenu.Portal>
-            </DropdownMenu.Root>
+                            <span>
+                                <span className="font-medium">{tDropdown(key)}</span>
+                                <span className="block text-xs text-muted-foreground">
+                                    {tDropdown(`${key}-description`)}
+                                </span>
+                            </span>
+                        </button>
+                    ))}
+                </div>
+            </details>
         </div>
     )
 }

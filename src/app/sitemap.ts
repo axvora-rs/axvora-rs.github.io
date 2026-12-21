@@ -3,6 +3,8 @@ import { routing } from "@/i18n/routing"
 import { getAllDocs } from "@/lib/docs"
 import { getSiteUrl } from "@/lib/site-url"
 
+export const dynamic = "force-static"
+
 const BASE_URL = getSiteUrl()
 
 const STATIC_PATHS = ["", "/docs"] as const

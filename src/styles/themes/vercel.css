@@ -21,6 +21,8 @@
     --signal: oklch(0.48 0.17 38);
     --signal-muted: oklch(0.48 0.17 38 / 0.12);
     --signal-foreground: oklch(0.985 0.004 85);
+    /* Accent for text on the inverted (dark) architecture surface. */
+    --signal-inverse: oklch(0.74 0.14 45);
     --chart-1: oklch(0.63 0.17 38);
     --chart-2: oklch(0.45 0.008 65);
     --chart-3: oklch(0.72 0 0);
@@ -76,6 +78,8 @@
     --signal: oklch(0.72 0.17 42);
     --signal-muted: oklch(0.72 0.17 42 / 0.16);
     --signal-foreground: oklch(0.135 0.004 60);
+    /* In dark mode the inverted architecture surface is light. */
+    --signal-inverse: oklch(0.5 0.17 38);
     --chart-1: oklch(0.72 0.17 42);
     --chart-2: oklch(0.7 0.006 75);
     --chart-3: oklch(0.56 0 0);

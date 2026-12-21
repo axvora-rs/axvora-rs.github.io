@@ -3,8 +3,8 @@ import type { ReactNode } from "react"
 import { Link } from "@/i18n/navigation"
 import { ORG_URL } from "@/lib/constants"
 import { cn } from "@/lib/utils"
-import CargoFeatureLab from "./CargoFeatureLab"
 import CapabilityComposer from "./CapabilityComposer"
+import CargoFeatureLab from "./CargoFeatureLab"
 import LifecycleList from "./LifecycleList"
 import MaturityLedger from "./MaturityLedger"
 import RepositoryExplorer from "./RepositoryExplorer"
@@ -13,8 +13,8 @@ import TopologyTabs from "./TopologyTabs"
 
 const TERMINAL_LINES: TerminalLine[] = [
     { kind: "command", text: "cargo run -p example-minimal" },
-    { kind: "command", text: "curl http://localhost:3000/hello" },
-    { kind: "output", text: "hello from AXVORA" },
+    { kind: "command", text: "curl http://localhost:3000/catalog" },
+    { kind: "output", text: "catalog service" },
     { kind: "comment", text: "# no database, broker or Docker" },
     { kind: "command", text: "cargo run -p axvora-cli -- doctor" },
     { kind: "comment", text: "# checks Cargo.toml, axvora.toml, service manifests" },
@@ -44,7 +44,7 @@ function BentoCell({ children, className, label, meta, note, footer }: BentoCell
                         {label}
                     </span>
                     {meta && (
-                        <span className="text-[10px] normal-case tracking-normal text-muted-foreground/80">
+                        <span className="text-[10px] normal-case tracking-normal text-muted-foreground">
                             {meta}
                         </span>
                     )}
