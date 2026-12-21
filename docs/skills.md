@@ -183,6 +183,10 @@ only ~140 tokens while breaking upstream file integrity.
   (g) new landing section -> `axvora-design-system, no-ai-design-slop`;
   (h) command-palette a11y regression -> `axvora-visual-verification`;
   (i) Lighthouse regression -> `axvora-visual-verification`.
+- **Clean checkout (commit `be7aec8`, fresh clone):** `bun install --frozen-lockfile`
+  passed, `bun run check` passed, and a fresh headless session listed all five native IDs.
+  After deleting `.agents/skills`, `bunx skills install --frozen-lockfile` restored exactly
+  the four locked upstream skills.
 - **Not repeatable in the authoring session:** the current session's catalog is fixed at
   startup, so newly installed skills are only invocable from a new session; the headless
   runs above are that evidence.
