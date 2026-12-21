@@ -13,8 +13,8 @@ import TopologyTabs from "./TopologyTabs"
 
 const TERMINAL_LINES: TerminalLine[] = [
     { kind: "command", text: "cargo run -p example-minimal" },
-    { kind: "command", text: "curl http://localhost:3000/catalog" },
-    { kind: "output", text: "catalog service" },
+    { kind: "command", text: "curl http://localhost:3000/hello" },
+    { kind: "output", text: "hello from AXVORA" },
     { kind: "comment", text: "# no database, broker or Docker" },
     { kind: "command", text: "cargo run -p axvora-cli -- doctor" },
     { kind: "comment", text: "# checks Cargo.toml, axvora.toml, service manifests" },
