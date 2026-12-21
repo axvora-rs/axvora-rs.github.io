@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "html-to-interaction-prompts": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "4ec561dbcf308eb0081f362552ceb5119d93881e9fc8004baac7977e576dd047",
+      "skillPath": "agent-skills/codex/html-to-interaction-prompts/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "image-to-code": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "95eb38f750f046fafe47f4c053f2a075ed07f2ae1925774a6f435c81f503fba8",
+      "skillPath": "agent-skills/web-design/image-to-code/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "no-ai-design-slop": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "9c83a9f3855b69dab04224cec2bfc821107d3f0d1da2f5584bdfc550807446b3",
+      "skillPath": "agent-skills/ui/no-ai-design-slop/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "stitched-full-page-capture": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "831d896090f1db3c33faf61703a9c79cd2de2361ce35359898e5e2c9f2ba3830",
+      "skillPath": "agent-skills/codex/stitched-full-page-capture/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

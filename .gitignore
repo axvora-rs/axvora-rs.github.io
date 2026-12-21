@@ -58,10 +58,10 @@ public/video/catalog
 next-env.d.ts
 
 # Temp (*minion*)
-AGENTS.md
 .claude*
-.agents*
-skills-lock.json
+# Agent state stays local; the approved project skills and their lock are versioned.
+.agents/*
+!.agents/skills/
 
 packages/cli-tool/dist
 packages/cli-tool/node_modules

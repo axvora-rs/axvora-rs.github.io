@@ -15,6 +15,7 @@
         "arch:test": "bun scripts/arch-negative-test.ts",
         "ci:validate": "bun scripts/validate-ci.ts",
         "docs:check": "bun scripts/check-docs.ts",
+        "skills:check": "bun scripts/check-skills.ts",
         "links:check:external": "bun scripts/check-external-links.ts",
         "metadata:sync": "bun scripts/sync-cargo-metadata.ts",
         "metadata:check:local": "bun scripts/sync-cargo-metadata.ts --check",
@@ -29,7 +30,7 @@
         "hooks:install": "lefthook install",
         "perf:audit": "lighthouse http://127.0.0.1:3000/en --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./test-results/lighthouse.json --chrome-flags=\"--headless\"",
         "perf:lighthouse": "lhci autorun",
-        "check": "bun run lint:check && bun run format:check && bun run typecheck && bun run arch:check && bun run arch:test && bun run deadcode:check && bun run docs:check && bun run ci:validate && bun run test:all"
+        "check": "bun run lint:check && bun run format:check && bun run typecheck && bun run arch:check && bun run arch:test && bun run deadcode:check && bun run docs:check && bun run skills:check && bun run ci:validate && bun run test:all"
     },
     "dependencies": {
         "@mdx-js/loader": "^3.1.1",
