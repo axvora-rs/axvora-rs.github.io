@@ -19,6 +19,7 @@ env:
     CI: "true"
     NEXT_TELEMETRY_DISABLED: "1"
     AXVORA_STATIC_EXPORT: "1"
+    NEXT_PUBLIC_SITE_URL: "https://axvora-rs.github.io"
 
 jobs:
     deploy:
