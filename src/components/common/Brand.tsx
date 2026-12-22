@@ -1,4 +1,4 @@
-import { BRAND } from "@/lib/constants"
+import { BRAND } from "@/config/site"
 import { cn } from "@/lib/utils"
 import Logo from "./Logo"
 

@@ -15,6 +15,8 @@ bun run format:check  # biome format
 bun run format:fix    # biome format --write
 bun run typecheck     # tsc --noEmit
 bun run test:all      # vitest run
+bun run metadata:sync # regenerate the ecosystem metadata snapshot
+bun run hardcoded:check # no ecosystem facts outside approved sources
 bun run check         # lint + format + typecheck + architecture + dead code + tests
 ```
 
@@ -38,7 +40,12 @@ Full policy, decisions, and exception log: `docs/engineering-platform.md`.
 - `src/components/features/landing/` — the landing page.
 - `src/components/features/docs/` — docs layout, code blocks, table of contents, sidebar.
 - `src/components/ui/` — shadcn-style primitives.
+- `src/config/` — typed configuration: ecosystem metadata adapter, capability
+  catalog, repository presentation, site identity. Generated facts come from
+  `src/lib/generated/`; see `docs/data-architecture.md`.
 - `src/lib/` — docs loader (`docs.ts`), site URL, Shiki highlighting, utilities.
+  `src/lib/generated/` is written by `scripts/sync-ecosystem-metadata.ts` and
+  never edited by hand.
 - `src/i18n/` — next-intl routing. Only `en` is enabled; routes are prefixed (`/en/...`).
 
 ## Adding documentation
@@ -64,6 +71,9 @@ Code fences are highlighted with Shiki. Languages must be registered in
 - Axvora is a Rust application framework built on Axum and Tokio. Keep product
   claims aligned with the `axvora/` repository and its README; do not invent APIs.
 - Mention that Axvora is pre-1.0 and that capabilities are opt-in Cargo features.
+- Never hardcode an ecosystem version, repository URL, crate/feature name or
+  count in a component. Read it from `src/config/` or the generated snapshot;
+  `bun run hardcoded:check` enforces this. Data flow: `docs/data-architecture.md`.
 
 ## Code Style
 

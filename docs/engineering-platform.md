@@ -90,9 +90,9 @@ success without applying rules because the programmatic API defaults to
 | Metric                                     | Value                                                           |
 | ------------------------------------------ | --------------------------------------------------------------- |
 | Full gate (`bun run check`)                | ~2 s                                                            |
-| Unit tests                                 | 6 files / 64 tests                                              |
-| Production build                           | succeeds, 44 static pages                                       |
-| First-load JS (HTML-derived)               | 232.0–247.7 KB gzip                                             |
+| Unit tests                                 | 8 files / 75 tests                                              |
+| Production build                           | succeeds, 42 static routes                                      |
+| First-load JS (HTML-derived)               | 232.9–248.0 KB gzip                                             |
 | First-load JS (browser network)            | 197.4–213.5 KB transferred (Brotli)                             |
 | CSS (HTML-derived / browser)               | 20.8 / 22.6 KB                                                  |
 | Lighthouse (production server, mobile lab) | Performance 100, Accessibility 100, Best Practices 100, SEO 100 |
@@ -115,11 +115,19 @@ See `rule-enforcement-matrix.md` for the full rule → mechanism → command map
 The local delivery gate is:
 
 ```sh
-bun run check          # lint, format, types, architecture, dead code, docs, CI config, unit tests
+bun run check          # lint, format, types, architecture, dead code, docs, CI config, metadata guard, unit tests
 bun run build
 bun run budget:check   # JS + CSS budgets from the production HTML
+bun run metadata:check:reproducible # committed snapshot vs committed ecosystem HEADs
 bun run perf:lighthouse # lab performance, manual/CI dispatch
 ```
+
+Ecosystem facts have one pipeline: Cargo workspaces, the coordinator manifest
+and `package.json` feed `scripts/sync-ecosystem-metadata.ts`, which writes the
+validated snapshot under `src/lib/generated/`. Components read `src/config/`.
+`hardcoded:check` rejects a version, URL, count, crate or feature literal
+outside those approved sources, and `hardcoded:test` proves each rule fires on a
+deliberate violation. Details: `data-architecture.md`.
 
 ## Known limitations and exceptions
 

@@ -17,9 +17,13 @@
         "docs:check": "bun scripts/check-docs.ts",
         "skills:check": "bun scripts/check-skills.ts",
         "links:check:external": "bun scripts/check-external-links.ts",
-        "metadata:sync": "bun scripts/sync-cargo-metadata.ts",
-        "metadata:check:local": "bun scripts/sync-cargo-metadata.ts --check",
-        "metadata:check:strict": "bun scripts/sync-cargo-metadata.ts --check --strict",
+        "metadata:sync": "bun scripts/sync-ecosystem-metadata.ts",
+        "metadata:sync:committed": "bun scripts/sync-ecosystem-metadata.ts --committed",
+        "metadata:check:local": "bun scripts/sync-ecosystem-metadata.ts --check",
+        "metadata:check:reproducible": "bun scripts/sync-ecosystem-metadata.ts --check --committed",
+        "metadata:check:strict": "bun scripts/sync-ecosystem-metadata.ts --check --strict",
+        "hardcoded:check": "bun scripts/check-hardcoded-metadata.ts",
+        "hardcoded:test": "bun scripts/check-hardcoded-metadata.ts --self-test",
         "budget:check": "bun scripts/bundle-budget.ts",
         "deadcode:check": "knip",
         "license:check": "bun scripts/license-report.ts",
@@ -30,7 +34,7 @@
         "hooks:install": "lefthook install",
         "perf:audit": "lighthouse http://127.0.0.1:3000/en --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./test-results/lighthouse.json --chrome-flags=\"--headless\"",
         "perf:lighthouse": "lhci autorun",
-        "check": "bun run lint:check && bun run format:check && bun run typecheck && bun run arch:check && bun run arch:test && bun run deadcode:check && bun run docs:check && bun run skills:check && bun run ci:validate && bun run test:all"
+        "check": "bun run lint:check && bun run format:check && bun run typecheck && bun run arch:check && bun run arch:test && bun run deadcode:check && bun run docs:check && bun run skills:check && bun run ci:validate && bun run hardcoded:check && bun run hardcoded:test && bun run test:all"
     },
     "dependencies": {
         "@mdx-js/loader": "^3.1.1",

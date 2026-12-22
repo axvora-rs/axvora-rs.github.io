@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { TOPOLOGIES, type TopologyId } from "@/lib/capabilities"
+import { TOPOLOGIES, type TopologyId } from "@/config/capabilities"
 import { cn } from "@/lib/utils"
 
 function Service({ label, remote = false }: { label: string; remote?: boolean }) {
@@ -170,7 +170,9 @@ export default function TopologyTabs() {
                                             : "border border-current",
                                     )}
                                 />
-                                {active.status}
+                                {active.status === "available"
+                                    ? "Working example"
+                                    : "Under development"}
                             </span>
                         </div>
                         <ul className="mt-2 space-y-1 text-sm text-muted-foreground">

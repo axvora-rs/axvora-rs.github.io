@@ -9,34 +9,36 @@ import { FRAMEWORK_VERSION } from "../src/lib/versions"
  * not fetched (network flakiness is not a content defect).
  */
 const contentRoot = path.join("src", "content", "en")
-const metadataPath = path.join(
-    "src",
-    "components",
-    "features",
-    "docs",
-    "diagrams",
-    "cargo-metadata.json",
-)
+const metadataPath = path.join("src", "lib", "generated", "ecosystem.json")
 /**
  * Tokens that look like crate names but are not packages: the GitHub
  * organization and the archived-services directory written by the CLI.
  */
 const CRATE_REFERENCE_ALLOWLIST = new Set(["axvora-rs", "axvora-removed-services"])
+/**
+ * Feature-gated commands that the default `axvora --help` transcript cannot
+ * list (for example `crypto status` behind the `crypto-config` feature).
+ */
+const CLI_REFERENCE_ALLOWLIST = new Set(["crypto status"])
 const failures: string[] = []
 const knownCrates = new Set<string>()
+const knownCliCommands = new Set<string>()
 if (existsSync(metadataPath)) {
     const metadata = JSON.parse(readFileSync(metadataPath, "utf8")) as {
         repositories: { packages: { name: string }[] }[]
+        cli: { commands: { path: string }[] } | null
     }
     for (const repository of metadata.repositories) {
         for (const pkg of repository.packages) knownCrates.add(pkg.name)
     }
+    for (const command of metadata.cli?.commands ?? []) knownCliCommands.add(command.path)
 }
 let files = 0
 let links = 0
 let imports = 0
 let versions = 0
 let crates = 0
+let cliReferences = 0
 
 function fail(file: string, message: string): void {
     failures.push(`${file}: ${message}`)
@@ -174,6 +176,28 @@ for (const rawFile of new Bun.Glob("src/content/en/**/*.mdx").scanSync({ onlyFil
         crates += 1
     }
 
+    for (const match of content.matchAll(/`axvora ([^`]+)`/g)) {
+        const value = match[1]
+        if (!value) continue
+        const words: string[] = []
+        for (const token of value.trim().split(/\s+/)) {
+            if (/^[a-z][a-z0-9-]*$/.test(token)) words.push(token)
+            else break
+        }
+        if (words.length === 0) continue
+        let known = false
+        for (let size = words.length; size > 0; size--) {
+            if (knownCliCommands.has(words.slice(0, size).join(" "))) {
+                known = true
+                break
+            }
+        }
+        if (knownCliCommands.size > 0 && !known && !CLI_REFERENCE_ALLOWLIST.has(words.join(" "))) {
+            fail(file, `CLI command not in axvora --help inventory: axvora ${words.join(" ")}`)
+        }
+        cliReferences += 1
+    }
+
     for (const match of content.matchAll(/^\s*import\s+[^"']*from\s+["']([^"']+)["']/gm)) {
         const specifier = match[1]
         if (!specifier) continue
@@ -191,5 +215,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-    `Documentation integrity passed: ${files} files, ${links} links, ${imports} imports, ${versions} dependency versions, ${crates} crate references.`,
+    `Documentation integrity passed: ${files} files, ${links} links, ${imports} imports, ${versions} dependency versions, ${crates} crate references, ${cliReferences} CLI references.`,
 )

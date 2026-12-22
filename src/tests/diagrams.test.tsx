@@ -31,10 +31,7 @@ import {
 } from "@/components/features/docs/diagrams/lifecycle"
 import { RepositoryMapDiagram } from "@/components/features/docs/diagrams/repositories"
 import { SecurityBoundaryDiagram } from "@/components/features/docs/diagrams/security"
-import {
-    ECOSYSTEM_REPOSITORIES,
-    EXTERNAL_AXVORA_PACKAGES,
-} from "@/components/features/docs/diagrams/sources"
+import { ECOSYSTEM_REPOSITORIES, EXTERNAL_AXVORA_PACKAGES } from "@/config/repositories"
 
 const DIAGRAMS = [
     ["architecture", ArchitectureDiagram],
@@ -101,7 +98,7 @@ describe("server rendering", () => {
 
 describe("cargo metadata integrity", () => {
     it("is deterministic and sorted", () => {
-        expect(CARGO_METADATA.format).toBe(1)
+        expect(CARGO_METADATA.format).toBe(2)
         expect(CARGO_METADATA.command).toContain("cargo metadata")
         expect(CARGO_METADATA.repositories.map((repository) => repository.name)).toEqual(
             ECOSYSTEM_REPOSITORIES.map((repository) => repository.name),

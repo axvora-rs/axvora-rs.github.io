@@ -1,7 +1,7 @@
 import ThemeToggle from "@/components/common/ThemeToggle"
 import Button from "@/components/ui/Button"
 import { GitHubIcon } from "@/components/ui/GitHubIcon"
-import { REPO_URL } from "@/lib/constants"
+import { REPO_URL } from "@/config/site"
 import { cn } from "@/lib/utils"
 
 const LINKS = [{ label: "Star on GitHub", href: REPO_URL }]

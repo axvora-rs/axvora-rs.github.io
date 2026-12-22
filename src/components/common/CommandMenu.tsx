@@ -15,9 +15,9 @@ import {
 import dynamic from "next/dynamic"
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { CommandItem } from "@/components/arc/command-palette/command-palette"
+import { REPO_URL } from "@/config/site"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { useRouter } from "@/i18n/navigation"
-import { REPO_URL } from "@/lib/constants"
 
 // The palette is only needed after the user opens the dialog, so its code
 // (and the animation/runtime it brings) stays out of the initial bundle.

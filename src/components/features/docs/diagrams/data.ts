@@ -2,66 +2,56 @@
  * Diagram data.
  *
  * Crate names, versions, features and internal dependency edges come from the
- * generated Cargo metadata artifact (`cargo-metadata.json`, refreshed with
+ * generated ecosystem snapshot (`ecosystem.json`, refreshed with
  * `bun run metadata:sync`). Only facts that cannot be derived - capability
  * grouping, provider display names, topology status - are written by hand.
  *
  * Presentation components read from here; they never hard-code project facts.
  * ------------------------------------------------------------------------- */
-import cargoMetadata from "./cargo-metadata.json"
-import { ECOSYSTEM_REPOSITORIES, REPOSITORY_GROUPS, type RepositoryGroup } from "./sources"
+import {
+    TOPOLOGIES as CONFIG_TOPOLOGIES,
+    DIAGRAM_CAPABILITY_GROUPS,
+    PROVIDER_FOOTNOTE,
+    PROVIDER_MAP,
+} from "@/config/capabilities"
+import { assertCapabilityCatalog } from "@/config/capability-validation"
+import {
+    CARGO_METADATA,
+    cargoPackage,
+    FACADE_DEPENDENCIES,
+    FACADE_FEATURES,
+    HOST_DEPENDENCIES,
+    PACKAGE_COUNT,
+    repositoryOf,
+    WORKSPACE_COUNT,
+} from "@/config/ecosystem"
+import {
+    ECOSYSTEM_REPOSITORIES,
+    REPOSITORY_GROUPS,
+    type RepositoryGroup,
+} from "@/config/repositories"
 
-export { REPOSITORY_GROUPS }
+assertCapabilityCatalog()
 
-export type CargoPackage = {
-    name: string
-    version: string
-    features: string[]
-    dependencies: string[]
+export {
+    CARGO_METADATA,
+    cargoPackage,
+    FACADE_DEPENDENCIES,
+    FACADE_FEATURES,
+    HOST_DEPENDENCIES,
+    PACKAGE_COUNT,
+    PROVIDER_FOOTNOTE,
+    PROVIDER_MAP,
+    REPOSITORY_GROUPS,
+    repositoryOf,
+    WORKSPACE_COUNT,
 }
 
-type CargoRepository = {
-    name: string
-    packages: CargoPackage[]
-}
-
-export type CargoMetadata = {
-    format: number
-    command: string
-    repositories: CargoRepository[]
-}
-
-export const CARGO_METADATA: CargoMetadata = cargoMetadata
-
-const PACKAGES = new Map<string, { repository: string; cargoPackage: CargoPackage }>()
-for (const repository of CARGO_METADATA.repositories) {
-    for (const cargoPackage of repository.packages) {
-        if (PACKAGES.has(cargoPackage.name)) {
-            throw new Error(`Duplicate Cargo package in metadata: ${cargoPackage.name}`)
-        }
-        PACKAGES.set(cargoPackage.name, { repository: repository.name, cargoPackage })
-    }
-}
-
-export function cargoPackage(name: string): CargoPackage | undefined {
-    return PACKAGES.get(name)?.cargoPackage
-}
-
-export function repositoryOf(name: string): string | undefined {
-    return PACKAGES.get(name)?.repository
-}
+type CargoPackage = import("@/config/ecosystem").CargoPackage
 
 function packagesIn(repository: string): CargoPackage[] {
     return CARGO_METADATA.repositories.find((entry) => entry.name === repository)?.packages ?? []
 }
-
-export const PACKAGE_COUNT = PACKAGES.size
-export const WORKSPACE_COUNT = CARGO_METADATA.repositories.filter(
-    (repository) => repository.packages.length > 0,
-).length
-export const FACADE_FEATURES: ReadonlySet<string> = new Set(cargoPackage("axvora")?.features ?? [])
-export const FACADE_DEPENDENCIES = cargoPackage("axvora")?.dependencies ?? []
-export const HOST_DEPENDENCIES = cargoPackage("axvora-host")?.dependencies ?? []
 
 export type Repository = {
     name: string
@@ -72,7 +62,10 @@ export type Repository = {
 }
 
 export const REPOSITORIES: Repository[] = ECOSYSTEM_REPOSITORIES.map((repository) => ({
-    ...repository,
+    name: repository.name,
+    role: repository.role,
+    group: repository.group,
+    ...(repository.focal === undefined ? {} : { focal: repository.focal }),
     crates: packagesIn(repository.name).map((cargoPackage) => cargoPackage.name),
 }))
 
@@ -82,40 +75,7 @@ export type CapabilityGroup = {
     crates: string[]
 }
 
-export const CAPABILITY_GROUPS: CapabilityGroup[] = [
-    { id: "data", label: "Data", crates: ["axvora-db", "axvora-query", "axvora-api"] },
-    {
-        id: "identity",
-        label: "Identity",
-        crates: ["axvora-auth", "axvora-authz", "axvora-tenancy"],
-    },
-    {
-        id: "runtime",
-        label: "Runtime",
-        crates: ["axvora-communication", "axvora-resilience", "axvora-observability"],
-    },
-    { id: "messaging", label: "Messaging", crates: ["axvora-messaging", "axvora-jobs"] },
-    {
-        id: "storage",
-        label: "Storage",
-        crates: ["axvora-storage", "axvora-documents", "axvora-transfer"],
-    },
-    {
-        id: "enterprise",
-        label: "Enterprise",
-        crates: [
-            "axvora-audit",
-            "axvora-notifications",
-            "axvora-integration",
-            "axvora-workflow",
-            "axvora-calendar",
-            "axvora-flags",
-            "axvora-i18n",
-        ],
-    },
-    { id: "ai", label: "AI", crates: ["axvora-ai"] },
-    { id: "crypto", label: "Security", crates: ["axvora-crypto"] },
-]
+export const CAPABILITY_GROUPS: CapabilityGroup[] = DIAGRAM_CAPABILITY_GROUPS
 
 /** One composition track per row: facade feature -> contract -> provider -> adapter. */
 export type CompositionTrack = {
@@ -155,98 +115,6 @@ export const COMPOSITION_TRACKS: CompositionTrack[] = [
         adapter: "S3-compatible adapter",
     },
 ]
-
-type Provider = {
-    label: string
-    /** Facade feature that enables the provider, when one exists. */
-    feature?: string
-}
-
-export type ProviderRow = {
-    capability: string
-    providers: Provider[]
-    note?: string
-}
-
-export const PROVIDER_MAP: ProviderRow[] = [
-    {
-        capability: "database",
-        providers: [
-            { label: "SQLite", feature: "sqlite" },
-            { label: "PostgreSQL", feature: "postgres" },
-            { label: "MySQL", feature: "mysql" },
-        ],
-    },
-    {
-        capability: "messaging",
-        providers: [
-            { label: "SQLite", feature: "messaging-sqlite" },
-            { label: "PostgreSQL", feature: "messaging-postgres" },
-            { label: "MySQL", feature: "messaging-mysql" },
-            { label: "Redis Streams", feature: "messaging-redis" },
-        ],
-    },
-    {
-        capability: "jobs",
-        providers: [
-            { label: "in-memory", feature: "jobs" },
-            { label: "SQLite", feature: "jobs-sqlite" },
-            { label: "PostgreSQL", feature: "jobs-postgres" },
-            { label: "MySQL", feature: "jobs-mysql" },
-        ],
-    },
-    {
-        capability: "storage",
-        providers: [
-            { label: "filesystem", feature: "storage" },
-            { label: "S3", feature: "storage-s3" },
-            { label: "Azure Blob", feature: "storage-azure" },
-        ],
-    },
-    {
-        capability: "identity",
-        providers: [
-            { label: "API keys", feature: "auth" },
-            { label: "JWT", feature: "auth-jwt" },
-            { label: "OIDC", feature: "auth-oidc-http" },
-            { label: "LDAP", feature: "auth-ldap" },
-            { label: "Keycloak", feature: "auth" },
-        ],
-    },
-    {
-        capability: "ai",
-        providers: [
-            { label: "OpenAI-compatible", feature: "ai-provider-openai" },
-            { label: "Ollama", feature: "ai-provider-ollama" },
-            { label: "Unsloth", feature: "ai-provider-unsloth" },
-        ],
-    },
-    {
-        capability: "crypto",
-        providers: [
-            { label: "OpenBao Transit", feature: "crypto-openbao-transit" },
-            { label: "age", feature: "crypto-envelope-age" },
-            { label: "ML-DSA", feature: "crypto-ml-dsa" },
-        ],
-    },
-    {
-        capability: "observability",
-        providers: [
-            { label: "Prometheus", feature: "observability" },
-            { label: "OTLP/HTTP", feature: "observability-otlp" },
-        ],
-    },
-    {
-        capability: "notifications",
-        providers: [
-            { label: "in-memory", feature: "notifications" },
-            { label: "SMTP", feature: "notifications-smtp" },
-        ],
-    },
-]
-
-export const PROVIDER_FOOTNOTE =
-    "In-memory implementations serve tests and single-process hosts. They are not durable providers."
 
 export type SequenceStepData = {
     title: string
@@ -359,36 +227,17 @@ export type Topology = {
     processes: { label: string; services: string[]; remote?: boolean }[]
 }
 
-export const TOPOLOGIES: Topology[] = [
-    {
-        id: "embedded",
-        label: "Embedded",
-        status: "available",
-        note: "Multiple services in one process with shared runtime resources.",
-        processes: [{ label: "one process", services: ["api", "orders", "jobs"] }],
-    },
-    {
-        id: "standalone",
-        label: "Standalone",
-        status: "in development",
-        note: "Each service runs in its own process for independent scaling.",
-        processes: [
-            { label: "process", services: ["api"] },
-            { label: "process", services: ["orders"] },
-            { label: "process", services: ["jobs"] },
-        ],
-    },
-    {
-        id: "hybrid",
-        label: "Hybrid",
-        status: "in development",
-        note: "Local and remote services combine without changing domain logic.",
-        processes: [
-            { label: "local process", services: ["api", "orders"] },
-            { label: "remote", services: ["jobs"], remote: true },
-        ],
-    },
-]
+export const TOPOLOGIES: Topology[] = CONFIG_TOPOLOGIES.map((topology) => ({
+    id: topology.id,
+    label: topology.label,
+    status: topology.status,
+    note: topology.summary,
+    processes: topology.processes.map((process) => ({
+        label: process.label,
+        services: process.services,
+        ...(process.remote === undefined ? {} : { remote: process.remote }),
+    })),
+}))
 
 export const SERVICE_GRAPH_RULES = [
     "cycles",

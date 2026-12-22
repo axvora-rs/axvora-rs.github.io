@@ -1,4 +1,6 @@
 import "server-only"
+
+import { SITE } from "@/config/site"
 import { env } from "@/env"
 
 function normalizeUrl(url: string) {
@@ -29,5 +31,5 @@ export function getSiteUrl() {
         return vercelUrl
     }
 
-    return "http://localhost:3000"
+    return SITE.fallbackUrl
 }

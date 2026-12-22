@@ -62,6 +62,8 @@ for (const command of [
     "typecheck",
     "arch:check",
     "arch:test",
+    "hardcoded:check",
+    "hardcoded:test",
     "deadcode:check",
     "docs:check",
     "ci:validate",

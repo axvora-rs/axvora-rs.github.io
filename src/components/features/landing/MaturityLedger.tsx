@@ -1,4 +1,4 @@
-import { CAPABILITY_GROUPS, type Maturity } from "@/lib/capabilities"
+import { CAPABILITY_GROUPS, type Maturity } from "@/config/capabilities"
 import { cn } from "@/lib/utils"
 
 const LEVEL: Record<Maturity, number> = {

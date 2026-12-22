@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { CAPABILITY_GROUPS } from "@/lib/capabilities"
+import { CAPABILITY_GROUPS } from "@/config/capabilities"
 import { cn } from "@/lib/utils"
 import AnimatedBeam from "./AnimatedBeam"
 

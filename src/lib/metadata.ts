@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
-import { BRAND } from "@/lib/constants"
+import { SITE } from "@/config/site"
+import { assertSiteConfiguration } from "@/config/site-validation"
+
+assertSiteConfiguration()
 
 export const OG_IMAGE = {
     url: "/og.png",
     width: 1200,
     height: 630,
-    alt: "Axvora - the composable application framework for Rust",
+    alt: SITE.ogAlt,
 } as const
 
 type PageMetadataInput = {
@@ -28,19 +31,19 @@ export function pageMetadata({
     keywords,
     type = "article",
 }: PageMetadataInput): Metadata {
-    const socialTitle = title ? `${title} · ${BRAND}` : undefined
+    const socialTitle = title ? `${title} · ${SITE.brand}` : undefined
 
     return {
-        title: title ? { absolute: `${title} · ${BRAND}` } : undefined,
+        title: title ? { absolute: `${title} · ${SITE.brand}` } : undefined,
         description,
         keywords,
         alternates: { canonical },
         openGraph: {
             title: socialTitle,
             description,
-            siteName: BRAND,
+            siteName: SITE.brand,
             type,
-            locale: "en_US",
+            locale: SITE.locale,
             url: canonical,
             images: [OG_IMAGE],
         },

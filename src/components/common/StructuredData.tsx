@@ -1,4 +1,4 @@
-import { BRAND, ORG_URL, REPO_URL } from "@/lib/constants"
+import { BRAND, ORG_URL, REPO_URL } from "@/config/site"
 import { getSiteUrl } from "@/lib/site-url"
 import { FRAMEWORK_VERSION } from "@/lib/versions"
 

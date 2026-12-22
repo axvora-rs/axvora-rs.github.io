@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { BRAND } from "@/lib/constants"
+import { BRAND } from "@/config/site"
 
 export const dynamic = "force-static"
 

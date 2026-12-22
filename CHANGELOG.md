@@ -2,9 +2,17 @@
 
 All notable changes to this website are documented here. The site is released
 independently of the Rust framework crates (see `package.json`); framework
-versions come from Cargo metadata (`src/lib/generated/versions.ts`).
+versions come from Cargo metadata (`src/lib/generated/ecosystem.json`).
 
 ## [Unreleased]
+
+### Changed
+
+- Ecosystem facts now have one generation pipeline
+  (`scripts/sync-ecosystem-metadata.ts`): Cargo workspaces, the coordinator
+  manifest and `package.json` feed a validated snapshot consumed by
+  configuration modules. Capability, provider and topology definitions were
+  unified, and a hardcoded-metadata guard with negative tests was added.
 
 ### Added
 

@@ -11,8 +11,9 @@ design changes or speculative optimization were performed.
 | Framework packages | `0.0.1` | Cargo package metadata (`axvora` facade) |
 | Documentation site | `0.2.0` | `package.json`, released independently   |
 
-Both are generated into `src/lib/generated/versions.ts` by
-`scripts/sync-cargo-metadata.ts`; the files are never edited by hand.
+Both are generated into `src/lib/generated/ecosystem.json` (with the client
+projection in `facts.ts`) by `scripts/sync-ecosystem-metadata.ts`; the files are
+never edited by hand.
 
 - Pinned-revision verification (2026-12-21 03:01): `metadata:check:strict`
   passed against the ecosystem checkouts at the pinned commits in

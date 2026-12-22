@@ -1,0 +1,1294 @@
+{
+    "format": 2,
+    "generated_by": "scripts/sync-ecosystem-metadata.ts",
+    "provenance": {
+        "cargo_command": "cargo metadata --no-deps --format-version 1",
+        "source_mode": "committed",
+        "manifest": {
+            "schema": "axvora-migration-manifest/v1",
+            "path": "ecosystem.json",
+            "sha256": "89a3a659f7ea0960323ce13a905ebf0c85b7c2b95aa3b033c43f521c6943c76b",
+            "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+            "target_org": "axvora-rs"
+        },
+        "website_package": {
+            "name": "axvora-website",
+            "version": "0.2.0"
+        },
+        "revisions": [
+            {
+                "name": "axvora",
+                "revision": "82775849383f1adf7566e3bb0957bb2aeba3a918"
+            },
+            {
+                "name": "foundation",
+                "revision": "5cd1d413c697a669075f0461ce46e2abb640ce8c"
+            },
+            {
+                "name": "runtime",
+                "revision": "1ccad34262b84e9948ab53a65c02ef13c13afa5f"
+            },
+            {
+                "name": "data",
+                "revision": "439a6e0dd9bb9d3f99e1deeb5e1e445eae2217aa"
+            },
+            {
+                "name": "ai",
+                "revision": "bc96aff4cf6e4074d264d51ee0772ec58fb04d05"
+            },
+            {
+                "name": "crypto",
+                "revision": "0c3c2026662e5a6d958f60879e532219f417cb1d"
+            },
+            {
+                "name": "identity",
+                "revision": "51179a2ada2c8ed1b9ddc0b44e79778978840d29"
+            },
+            {
+                "name": "messaging",
+                "revision": "04c63944c846335e73527961a323a70cae9c72d0"
+            },
+            {
+                "name": "storage",
+                "revision": "e4305babb26390a30f3824735b898a3e76cc419e"
+            },
+            {
+                "name": "enterprise",
+                "revision": "e79aa59e40e9c1bd2227fb81bcfb77ee6946ffe4"
+            },
+            {
+                "name": "harness",
+                "revision": "0ec9a8343c6b87e6517ccceec599643b224be7e9"
+            },
+            {
+                "name": "studio",
+                "revision": "6b60210c14f626b57ea78cebcbbf4687344eb9cb"
+            },
+            {
+                "name": "integration",
+                "revision": "0a97f34fc956e625b86399d2064010e823b24a17"
+            }
+        ]
+    },
+    "framework": {
+        "package": "axvora",
+        "version": "0.0.1"
+    },
+    "docs": {
+        "version": "0.2.0"
+    },
+    "repositories": [
+        {
+            "name": "axvora",
+            "responsibility": "Framework facade, CLI, developer experience",
+            "url": "https://github.com/axvora-rs/axvora",
+            "default_branch": "master",
+            "packages": [
+                {
+                    "name": "axvora",
+                    "version": "0.0.1",
+                    "features": [
+                        "ai",
+                        "ai-a2a",
+                        "ai-a2a-client",
+                        "ai-a2a-server",
+                        "ai-agents",
+                        "ai-embeddings",
+                        "ai-evaluation",
+                        "ai-mcp",
+                        "ai-mcp-stdio",
+                        "ai-mcp-streamable-http",
+                        "ai-memory",
+                        "ai-memory-postgres",
+                        "ai-memory-sqlite",
+                        "ai-multi-agent",
+                        "ai-prompts",
+                        "ai-provider-ollama",
+                        "ai-provider-openai",
+                        "ai-provider-unsloth",
+                        "ai-retrieval",
+                        "ai-structured-output",
+                        "ai-telemetry",
+                        "ai-tools",
+                        "ai-tools-mcp",
+                        "ai-vector",
+                        "ai-workflows",
+                        "api",
+                        "audit",
+                        "audit-mysql",
+                        "audit-postgres",
+                        "audit-sqlite",
+                        "auth",
+                        "auth-jwt",
+                        "auth-ldap",
+                        "auth-oidc-http",
+                        "authz",
+                        "calendar",
+                        "crypto",
+                        "crypto-envelope-age",
+                        "crypto-key-reference-postgres",
+                        "crypto-key-reference-sqlite",
+                        "crypto-ml-dsa",
+                        "crypto-openbao-transit",
+                        "crypto-rustls-aws-lc",
+                        "csrf",
+                        "database",
+                        "default",
+                        "documents",
+                        "flags",
+                        "full",
+                        "i18n",
+                        "integration",
+                        "jobs",
+                        "jobs-mysql",
+                        "jobs-postgres",
+                        "jobs-sqlite",
+                        "messaging",
+                        "messaging-mysql",
+                        "messaging-postgres",
+                        "messaging-redis",
+                        "messaging-sqlite",
+                        "mysql",
+                        "mysql-migrations",
+                        "notifications",
+                        "notifications-smtp",
+                        "observability",
+                        "observability-logging",
+                        "observability-otlp",
+                        "postgres",
+                        "postgres-migrations",
+                        "query",
+                        "resilience",
+                        "security",
+                        "service-communication",
+                        "service-http",
+                        "session",
+                        "sqlite",
+                        "sqlite-migrations",
+                        "storage",
+                        "storage-azure",
+                        "storage-s3",
+                        "tenancy",
+                        "transfer",
+                        "transfer-xlsx",
+                        "workflow"
+                    ],
+                    "dependencies": [
+                        "axvora-ai",
+                        "axvora-api",
+                        "axvora-audit",
+                        "axvora-auth",
+                        "axvora-authz",
+                        "axvora-calendar",
+                        "axvora-communication",
+                        "axvora-core",
+                        "axvora-crypto",
+                        "axvora-db",
+                        "axvora-documents",
+                        "axvora-flags",
+                        "axvora-host",
+                        "axvora-i18n",
+                        "axvora-integration",
+                        "axvora-jobs",
+                        "axvora-messaging",
+                        "axvora-notifications",
+                        "axvora-observability",
+                        "axvora-query",
+                        "axvora-resilience",
+                        "axvora-storage",
+                        "axvora-tenancy",
+                        "axvora-transfer",
+                        "axvora-workflow"
+                    ]
+                },
+                {
+                    "name": "axvora-cli",
+                    "version": "0.0.1",
+                    "features": [
+                        "ai-config",
+                        "default",
+                        "migrations",
+                        "mysql",
+                        "mysql-migrations",
+                        "postgres",
+                        "postgres-migrations",
+                        "sqlite",
+                        "sqlite-migrations",
+                        "sqlx"
+                    ],
+                    "dependencies": [
+                        "axvora-core",
+                        "axvora-db",
+                        "axvora-host"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "foundation",
+            "responsibility": "Infrastructure-independent shared contracts",
+            "url": "https://github.com/axvora-rs/foundation",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-core",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                }
+            ]
+        },
+        {
+            "name": "runtime",
+            "responsibility": "Application host, lifecycle, HTTP primitives, observability and resilience",
+            "url": "https://github.com/axvora-rs/runtime",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-api",
+                    "version": "0.0.1",
+                    "features": [
+                        "default"
+                    ],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-communication",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "http"
+                    ],
+                    "dependencies": [
+                        "axvora-core"
+                    ]
+                },
+                {
+                    "name": "axvora-host",
+                    "version": "0.0.1",
+                    "features": [
+                        "ai-config",
+                        "crypto",
+                        "csrf",
+                        "default",
+                        "health",
+                        "request-debug",
+                        "security",
+                        "service-communication",
+                        "service-http",
+                        "session"
+                    ],
+                    "dependencies": [
+                        "axvora-api",
+                        "axvora-auth",
+                        "axvora-authz",
+                        "axvora-communication",
+                        "axvora-core",
+                        "axvora-crypto",
+                        "axvora-db",
+                        "axvora-observability",
+                        "axvora-tenancy"
+                    ]
+                },
+                {
+                    "name": "axvora-observability",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "logging",
+                        "otlp-http",
+                        "request-debug"
+                    ],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-resilience",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                }
+            ]
+        },
+        {
+            "name": "data",
+            "responsibility": "Database contracts, providers and typed queries",
+            "url": "https://github.com/axvora-rs/data",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-db",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "migrations",
+                        "mysql",
+                        "postgres",
+                        "sqlite"
+                    ],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-query",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": [
+                        "axvora-tenancy"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ai",
+            "responsibility": "AI models, providers, MCP, agents, RAG and memory",
+            "url": "https://github.com/axvora-rs/ai",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-ai",
+                    "version": "0.0.1",
+                    "features": [
+                        "a2a",
+                        "a2a-client",
+                        "a2a-server",
+                        "agents",
+                        "default",
+                        "embeddings",
+                        "evaluation",
+                        "mcp",
+                        "mcp-stdio",
+                        "mcp-streamable-http",
+                        "memory",
+                        "memory-postgres",
+                        "memory-sqlite",
+                        "multi-agent",
+                        "prompts",
+                        "provider-ollama",
+                        "provider-openai",
+                        "provider-unsloth",
+                        "retrieval",
+                        "structured-output",
+                        "telemetry",
+                        "tools",
+                        "tools-mcp",
+                        "vector",
+                        "workflows"
+                    ],
+                    "dependencies": [
+                        "axvora-jobs",
+                        "axvora-workflow"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "crypto",
+            "responsibility": "Encryption, cryptographic providers, signatures and key management",
+            "url": "https://github.com/axvora-rs/crypto",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-crypto",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "envelope-age",
+                        "key-reference-postgres",
+                        "key-reference-sqlite",
+                        "ml-dsa",
+                        "openbao-transit",
+                        "rustls-aws-lc"
+                    ],
+                    "dependencies": [
+                        "axvora-age",
+                        "axvora-db"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "identity",
+            "responsibility": "Authentication, authorization and tenancy",
+            "url": "https://github.com/axvora-rs/identity",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-auth",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "jwt",
+                        "ldap",
+                        "oidc-http"
+                    ],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-authz",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-tenancy",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                }
+            ]
+        },
+        {
+            "name": "messaging",
+            "responsibility": "Messaging, background jobs and workers",
+            "url": "https://github.com/axvora-rs/messaging",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-jobs",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "mysql",
+                        "postgres",
+                        "sqlite"
+                    ],
+                    "dependencies": [
+                        "axvora-tenancy"
+                    ]
+                },
+                {
+                    "name": "axvora-messaging",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "mysql",
+                        "postgres",
+                        "redis",
+                        "sqlite"
+                    ],
+                    "dependencies": [
+                        "axvora-tenancy"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "storage",
+            "responsibility": "Object storage, filesystem, provider integrations and request signing",
+            "url": "https://github.com/axvora-rs/storage",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-integration",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-storage",
+                    "version": "0.0.1",
+                    "features": [
+                        "azure",
+                        "default",
+                        "s3"
+                    ],
+                    "dependencies": [
+                        "axvora-integration",
+                        "axvora-tenancy"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "enterprise",
+            "responsibility": "Documents, audit, notifications, workflow, calendar, transfer, flags and i18n",
+            "url": "https://github.com/axvora-rs/enterprise",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-audit",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "mysql",
+                        "postgres",
+                        "sqlite"
+                    ],
+                    "dependencies": [
+                        "axvora-tenancy"
+                    ]
+                },
+                {
+                    "name": "axvora-calendar",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "tzdb"
+                    ],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-documents",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-flags",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-i18n",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-notifications",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "smtp"
+                    ],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-transfer",
+                    "version": "0.0.1",
+                    "features": [
+                        "default",
+                        "xlsx"
+                    ],
+                    "dependencies": []
+                },
+                {
+                    "name": "axvora-workflow",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": []
+                }
+            ]
+        },
+        {
+            "name": "harness",
+            "responsibility": "Agentic engineering, context engineering and quality automation",
+            "url": "https://github.com/axvora-rs/harness",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-harness",
+                    "version": "0.0.1",
+                    "features": [
+                        "acp",
+                        "default",
+                        "mcp",
+                        "mcp-http",
+                        "ollama",
+                        "sandbox-landlock",
+                        "unsloth"
+                    ],
+                    "dependencies": []
+                }
+            ]
+        },
+        {
+            "name": "studio",
+            "responsibility": "Optional graphical developer experience",
+            "url": "https://github.com/axvora-rs/studio",
+            "default_branch": null,
+            "packages": []
+        },
+        {
+            "name": "integration",
+            "responsibility": "Cross-repository examples and integration verification",
+            "url": "https://github.com/axvora-rs/integration",
+            "default_branch": null,
+            "packages": [
+                {
+                    "name": "axvora-benchmarks",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": [
+                        "axvora",
+                        "axvora-crypto",
+                        "axvora-db",
+                        "axvora-jobs",
+                        "axvora-messaging",
+                        "axvora-resilience"
+                    ]
+                },
+                {
+                    "name": "axvora-service-catalog",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": [
+                        "axvora"
+                    ]
+                },
+                {
+                    "name": "example-contracts",
+                    "version": "0.0.1",
+                    "features": [
+                        "ai-reference",
+                        "ai-reference-ollama",
+                        "ai-reference-openai",
+                        "ai-reference-unsloth",
+                        "default"
+                    ],
+                    "dependencies": [
+                        "axvora"
+                    ]
+                },
+                {
+                    "name": "example-enterprise-app",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": [
+                        "axvora-audit",
+                        "axvora-authz",
+                        "axvora-db",
+                        "axvora-documents",
+                        "axvora-notifications",
+                        "axvora-workflow"
+                    ]
+                },
+                {
+                    "name": "example-hybrid",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": [
+                        "axvora"
+                    ]
+                },
+                {
+                    "name": "example-minimal",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": [
+                        "axvora"
+                    ]
+                },
+                {
+                    "name": "example-modular-monolith",
+                    "version": "0.0.1",
+                    "features": [],
+                    "dependencies": [
+                        "axvora"
+                    ]
+                }
+            ]
+        }
+    ],
+    "cli": {
+        "source": "axvora/apps/cli/tests/fixtures/cli-help.txt",
+        "source_mode": "worktree",
+        "revision": "82775849383f1adf7566e3bb0957bb2aeba3a918",
+        "worktree_dirty": true,
+        "commands": [
+            {
+                "path": "add",
+                "summary": "Add a capability to the current AXVORA application",
+                "usage": "axvora add <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "auth",
+                    "database",
+                    "help"
+                ]
+            },
+            {
+                "path": "add auth",
+                "summary": "Configure authentication and authorization for the application",
+                "usage": "axvora add auth [OPTIONS]",
+                "options": [
+                    "--csrf",
+                    "--file",
+                    "--help",
+                    "--jwt",
+                    "--manifest",
+                    "--oidc",
+                    "--remove",
+                    "--session"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "add database",
+                "summary": "Configure a database and enable its facade feature",
+                "usage": "axvora add database [OPTIONS]",
+                "options": [
+                    "--file",
+                    "--help",
+                    "--manifest",
+                    "--name",
+                    "--provider",
+                    "--service",
+                    "--url"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "ai",
+                "summary": "Inspect optional AI configuration without activating providers",
+                "usage": "axvora ai <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "status",
+                    "help"
+                ]
+            },
+            {
+                "path": "ai status",
+                "summary": "Report effective AI configuration and diagnostics as JSON or text",
+                "usage": "axvora ai status [OPTIONS]",
+                "options": [
+                    "--file",
+                    "--help",
+                    "--json",
+                    "--profile"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api",
+                "summary": "Discover and exercise local development API routes",
+                "usage": "axvora api <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "routes",
+                    "openapi",
+                    "sdk",
+                    "request",
+                    "history",
+                    "inspect",
+                    "test-draft",
+                    "replay",
+                    "curl",
+                    "help"
+                ]
+            },
+            {
+                "path": "api curl",
+                "summary": "Print a shell-quoted cURL command for a saved request",
+                "usage": "axvora api curl [OPTIONS] <ID>",
+                "options": [
+                    "--body-file",
+                    "--help",
+                    "--url"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api history",
+                "summary": "Show saved request metadata without response bodies or unredacted secrets",
+                "usage": "axvora api history",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api inspect",
+                "summary": "Inspect one request without printing saved URLs or bodies",
+                "usage": "axvora api inspect [OPTIONS] <ID>",
+                "options": [
+                    "--help",
+                    "--json"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api openapi",
+                "summary": "Export discovered route contracts as an OpenAPI 3.1 document",
+                "usage": "axvora api openapi [OPTIONS]",
+                "options": [
+                    "--help",
+                    "--output"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api replay",
+                "summary": "Replay an explicitly saved raw request, including any saved body",
+                "usage": "axvora api replay [OPTIONS] --confirm <ID>",
+                "options": [
+                    "--body-file",
+                    "--confirm",
+                    "--help",
+                    "--url"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api request",
+                "summary": "Send a bounded HTTP request to an IPv4 or IPv6 loopback development server",
+                "usage": "axvora api request [OPTIONS] <METHOD> <URL>",
+                "options": [
+                    "--body-file",
+                    "--debug",
+                    "--help",
+                    "--save-request"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api routes",
+                "summary": "Discover routes declared in service manifests",
+                "usage": "axvora api routes [OPTIONS]",
+                "options": [
+                    "--help",
+                    "--json"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api sdk",
+                "summary": "Write a typed fetch client for declared named-resource-v1 services",
+                "usage": "axvora api sdk --output <OUTPUT>",
+                "options": [
+                    "--help",
+                    "--output"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "api test-draft",
+                "summary": "Generate and compile-verify an in-process test from saved request metadata",
+                "usage": "axvora api test-draft [OPTIONS] --path <PATH> --expect-status <EXPECT_STATUS> <ID>",
+                "options": [
+                    "--compile-only",
+                    "--confirm",
+                    "--dry-run",
+                    "--expect-json-file",
+                    "--expect-status",
+                    "--fixture-file",
+                    "--help",
+                    "--name",
+                    "--path",
+                    "--sqlite"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "build",
+                "summary": "Build the selected application binary",
+                "usage": "axvora build [OPTIONS]",
+                "options": [
+                    "--bin",
+                    "--help",
+                    "--package",
+                    "--release"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "config",
+                "summary": "Validate the application configuration file",
+                "usage": "axvora config <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "check",
+                    "help"
+                ]
+            },
+            {
+                "path": "config check",
+                "summary": "Parse axvora.toml and validate its settings and environment references",
+                "usage": "axvora config check [OPTIONS]",
+                "options": [
+                    "--file",
+                    "--help",
+                    "--profile"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db",
+                "summary": "Inspect and check configured databases",
+                "usage": "axvora db <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "list",
+                    "inspect",
+                    "schema",
+                    "rows",
+                    "snapshot",
+                    "health",
+                    "migrate",
+                    "migration",
+                    "help"
+                ]
+            },
+            {
+                "path": "db health",
+                "summary": "Connect to configured database(s) and run a health check",
+                "usage": "axvora db health [OPTIONS] [NAME]",
+                "options": [
+                    "--file",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db inspect",
+                "summary": "Show non-secret settings for one configured database",
+                "usage": "axvora db inspect [OPTIONS] <NAME>",
+                "options": [
+                    "--file",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db list",
+                "summary": "List configured database names and providers",
+                "usage": "axvora db list [OPTIONS]",
+                "options": [
+                    "--file",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db migrate",
+                "summary": "Apply pending migrations owned by one configured service",
+                "usage": "axvora db migrate [OPTIONS] --service <SERVICE>",
+                "options": [
+                    "--database",
+                    "--directory",
+                    "--file",
+                    "--help",
+                    "--service"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db migration",
+                "summary": "Create service-owned reversible SQL migration files",
+                "usage": "axvora db migration <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "create",
+                    "status",
+                    "plan",
+                    "rollback",
+                    "help"
+                ]
+            },
+            {
+                "path": "db migration create",
+                "summary": "Create a new migration file without applying it",
+                "usage": "axvora db migration create [OPTIONS] --service <SERVICE> <NAME>",
+                "options": [
+                    "--directory",
+                    "--file",
+                    "--help",
+                    "--service",
+                    "--simple"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db migration plan",
+                "summary": "Preview migrations that would be applied; does not change the database",
+                "usage": "axvora db migration plan [OPTIONS] --service <SERVICE>",
+                "options": [
+                    "--database",
+                    "--directory",
+                    "--file",
+                    "--help",
+                    "--service"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db migration rollback",
+                "summary": "Preview a rollback by default; execute down migrations only with `--confirm`",
+                "usage": "axvora db migration rollback [OPTIONS] --service <SERVICE> --to <TO>",
+                "options": [
+                    "--confirm",
+                    "--database",
+                    "--directory",
+                    "--file",
+                    "--help",
+                    "--service",
+                    "--to"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db migration status",
+                "summary": "Show applied, pending, drifted, and missing migration files",
+                "usage": "axvora db migration status [OPTIONS] --service <SERVICE>",
+                "options": [
+                    "--database",
+                    "--directory",
+                    "--file",
+                    "--help",
+                    "--service"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db rows",
+                "summary": "Read a bounded, read-only page of rows from one configured database table",
+                "usage": "axvora db rows [OPTIONS] --table <TABLE> <NAME>",
+                "options": [
+                    "--file",
+                    "--filter",
+                    "--help",
+                    "--json",
+                    "--limit",
+                    "--offset",
+                    "--table"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db schema",
+                "summary": "Inspect the schema of a supported configured database without reading table data",
+                "usage": "axvora db schema [OPTIONS] <NAME>",
+                "options": [
+                    "--file",
+                    "--help",
+                    "--json"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "db snapshot",
+                "summary": "Export a private SQLite snapshot into a new directory",
+                "usage": "axvora db snapshot [OPTIONS] --directory <DIRECTORY> --confirm <NAME>",
+                "options": [
+                    "--confirm",
+                    "--directory",
+                    "--file",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "deploy",
+                "summary": "Generate deployment artifacts",
+                "usage": "axvora deploy <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "dockerfile",
+                    "help"
+                ]
+            },
+            {
+                "path": "deploy dockerfile",
+                "summary": "Generate a Dockerfile for container deployment (no overwrite)",
+                "usage": "axvora deploy dockerfile [OPTIONS]",
+                "options": [
+                    "--bin",
+                    "--help",
+                    "--output",
+                    "--port"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "dev",
+                "summary": "Run the current application with watched rebuilds, tests, and readiness checks",
+                "usage": "axvora dev [OPTIONS]",
+                "options": [
+                    "--bin",
+                    "--debounce-ms",
+                    "--help",
+                    "--ignore",
+                    "--interval-ms",
+                    "--package"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "doctor",
+                "summary": "Check the current application manifest, configuration, and service graph",
+                "usage": "axvora doctor [OPTIONS]",
+                "options": [
+                    "--file",
+                    "--help",
+                    "--json"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "new",
+                "summary": "Create a standalone AXVORA application project",
+                "usage": "axvora new [OPTIONS] <NAME>",
+                "options": [
+                    "--directory",
+                    "--help",
+                    "--runtime-path",
+                    "--sqlite"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "resource",
+                "summary": "Generate framework-aware application resources",
+                "usage": "axvora resource <COMMAND>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": [
+                    "scaffold",
+                    "help"
+                ]
+            },
+            {
+                "path": "resource scaffold",
+                "summary": "Generate a CRUD resource and run project tests",
+                "usage": "axvora resource scaffold [OPTIONS] <NAME>",
+                "options": [
+                    "--database",
+                    "--dry-run",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service",
+                "summary": "Manage project services",
+                "usage": "axvora service <COMMAND>",
+                "options": [
+                    "--help",
+                    "--output"
+                ],
+                "subcommands": [
+                    "scaffold",
+                    "extract",
+                    "list",
+                    "compose",
+                    "graph",
+                    "inspect",
+                    "disable",
+                    "enable",
+                    "remove",
+                    "help"
+                ]
+            },
+            {
+                "path": "service compose",
+                "summary": "Render Docker Compose fragments for local development providers (postgres, mysql, redis, mailpit, rustfs). Prints to stdout unless --output names a new file. Secrets come from the environment",
+                "usage": "axvora service compose [OPTIONS] [SERVICES]...",
+                "options": [
+                    "--help",
+                    "--output"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service disable",
+                "summary": "Disable a service while preserving its files and data",
+                "usage": "axvora service disable [OPTIONS] <NAME>",
+                "options": [
+                    "--file",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service enable",
+                "summary": "Enable a service after validating the active service graph",
+                "usage": "axvora service enable [OPTIONS] <NAME>",
+                "options": [
+                    "--file",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service extract",
+                "summary": "Preview or extract an independent HTTP service project",
+                "usage": "axvora service extract [OPTIONS] --output <OUTPUT> <NAME>",
+                "options": [
+                    "--confirm",
+                    "--dry-run",
+                    "--help",
+                    "--output"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service graph",
+                "summary": "Validate dependencies and print a dependency graph",
+                "usage": "axvora service graph [OPTIONS]",
+                "options": [
+                    "--format",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service inspect",
+                "summary": "Print one service manifest",
+                "usage": "axvora service inspect <NAME>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service list",
+                "summary": "List service manifests under services/",
+                "usage": "axvora service list",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service remove",
+                "summary": "Archive a service without deleting its files or persistent data",
+                "usage": "axvora service remove [OPTIONS] <NAME>",
+                "options": [
+                    "--confirm",
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "service scaffold",
+                "summary": "Create a service crate, manifest, and application registration",
+                "usage": "axvora service scaffold <NAME>",
+                "options": [
+                    "--help"
+                ],
+                "subcommands": []
+            },
+            {
+                "path": "test",
+                "summary": "Run workspace tests with bounded Cargo output",
+                "usage": "axvora test [OPTIONS]",
+                "options": [
+                    "--help",
+                    "--package"
+                ],
+                "subcommands": []
+            }
+        ]
+    },
+    "totals": {
+        "repositories": 13,
+        "workspaces": 12,
+        "packages": 35
+    }
+}

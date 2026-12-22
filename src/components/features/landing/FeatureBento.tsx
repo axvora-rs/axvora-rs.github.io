@@ -1,7 +1,8 @@
 import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
+import { ORG_URL } from "@/config/site"
 import { Link } from "@/i18n/navigation"
-import { ORG_URL } from "@/lib/constants"
+import { REPOSITORY_COUNT } from "@/lib/generated/facts"
 import { cn } from "@/lib/utils"
 import CapabilityComposer from "./CapabilityComposer"
 import CargoFeatureLab from "./CargoFeatureLab"
@@ -161,7 +162,7 @@ export default function FeatureBento() {
             <BentoCell
                 className="lg:col-span-4"
                 label="workspace"
-                meta="13 repositories"
+                meta={`${REPOSITORY_COUNT} repositories`}
                 footer={{ href: ORG_URL, label: "axvora-rs on GitHub", external: true }}
             >
                 <RepositoryExplorer />

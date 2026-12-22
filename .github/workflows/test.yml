@@ -5,6 +5,10 @@ on:
         branches: [master]
     pull_request:
         branches: [master]
+    # Weekly freshness run: detects drift between the committed metadata
+    # snapshot and the pinned ecosystem revisions.
+    schedule:
+        - cron: "0 6 * * 1"
     workflow_dispatch:
 
 concurrency:
@@ -52,6 +56,10 @@ jobs:
               run: bun run test:all
             - name: Architecture negative tests
               run: bun run arch:test
+            - name: Hardcoded metadata guard
+              run: bun run hardcoded:check
+            - name: Hardcoded metadata guard negative tests
+              run: bun run hardcoded:test
             - name: Documentation integrity
               run: bun run docs:check
             - name: CI configuration validation
@@ -81,7 +89,7 @@ jobs:
               run: bun run budget:check
 
     metadata:
-        name: Cargo metadata integrity (strict)
+        name: Ecosystem metadata integrity (strict)
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
@@ -92,6 +100,14 @@ jobs:
                   bun-version: ${{ env.BUN_VERSION }}
             - name: Install (frozen lockfile)
               run: bun install --frozen-lockfile --ignore-scripts
+            - name: Show snapshot provenance
+              run: |
+                  bun -e '
+                    const a = await Bun.file("src/lib/generated/ecosystem.json").json()
+                    console.log(`manifest ${a.provenance.manifest.schema} sha256=${a.provenance.manifest.sha256}`)
+                    console.log(`source revision ${a.provenance.manifest.source_revision}`)
+                    for (const r of a.provenance.revisions) console.log(`${r.name} ${r.revision}`)
+                  '
             - name: Check out ecosystem at pinned revisions
               run: |
                   cargo --version

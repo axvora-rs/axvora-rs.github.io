@@ -8,7 +8,7 @@ import {
     SidebarRail,
     SidebarTrigger,
 } from "@/components/ui/Sidebar"
-import { BRAND } from "@/lib/constants"
+import { BRAND } from "@/config/site"
 import { DOCS_VERSION } from "@/lib/versions"
 import type { DocTree } from "@/types/docs"
 import SideBarContent, { type SideBarTool } from "./SideBarContent"

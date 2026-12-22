@@ -2,8 +2,8 @@
 
 import { Check, Copy } from "lucide-react"
 import { useMemo, useState } from "react"
+import { CAPABILITY_GROUPS } from "@/config/capabilities"
 import { useCopy } from "@/hooks/use-copy"
-import { CAPABILITY_GROUPS } from "@/lib/capabilities"
 import { cn } from "@/lib/utils"
 import { FRAMEWORK_VERSION } from "@/lib/versions"
 
