@@ -32,7 +32,7 @@ versions come from Cargo metadata (`src/lib/generated/ecosystem.json`).
 
 - Installation and guide dependency snippets used a bare crates.io version
   (`axvora = "0.0.1"`) that does not resolve: the workspace `0.0.1` line is
-  not published to crates.io (published line: `0.2.0`). Snippets now use the
+  not published to crates.io (published line: `0.0.1`). Snippets now use the
   git+rev table form pinned to the facade revision, matching the integration
   workspace and CI. `docs:check` now rejects the bare form.
 - Quickstart/Installation described the uncommitted local `example-minimal`
@@ -43,7 +43,7 @@ versions come from Cargo metadata (`src/lib/generated/ecosystem.json`).
   outdated page count; they now describe the canonical repository and the
   verified static export.
 
-## [0.2.0] — 2026-12-21
+## [0.0.1] — 2026-12-21
 
 ### Added
 
@@ -59,5 +59,5 @@ versions come from Cargo metadata (`src/lib/generated/ecosystem.json`).
 - Generated version constants and Cargo metadata diagram from
   `scripts/sync-cargo-metadata.ts`.
 
-[Unreleased]: https://github.com/axvora-rs/axvora-rs.github.io/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/axvora-rs/axvora-rs.github.io/releases/tag/v0.2.0
+[Unreleased]: https://github.com/axvora-rs/axvora-rs.github.io/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/axvora-rs/axvora-rs.github.io/releases/tag/v0.0.1
