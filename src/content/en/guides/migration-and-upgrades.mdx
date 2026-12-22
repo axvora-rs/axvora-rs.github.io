@@ -8,21 +8,32 @@ createdAt: "2026-12-21"
 updatedAt: "2026-12-21"
 ---
 
+import { CRATE_PUBLICATIONS } from "@/config/publications"
+import {
+    DOCS_VERSION,
+    FRAMEWORK_VERSION,
+    PUBLISHED_FRAMEWORK_VERSION,
+    WORKSPACE_RELEASE_TAG,
+} from "@/lib/versions"
+
 Axvora is pre-1.0: APIs may change between minor releases. This page describes
 how versions are identified today and the safe way to move between them.
 
 ## Version identities
 
-There are two independent version lines:
+There are independent version lines:
 
 | Line | Current value | Source of truth |
 | :--- | :--- | :--- |
-| Framework crates (workspace) | `0.0.1` | Cargo package metadata in each repository |
-| Published crates.io line | `0.0.1` | [crates.io](https://crates.io/crates/axvora) |
-| Documentation site | `0.0.1` | `package.json` of the website repository |
+| Workspace crates | {FRAMEWORK_VERSION} | Cargo package metadata in each repository |
+| Workspace release tag | {WORKSPACE_RELEASE_TAG} | GitHub releases |
+| Published crates.io line | {PUBLISHED_FRAMEWORK_VERSION} | [crates.io](https://crates.io/crates/axvora) |
+| Documentation site | {DOCS_VERSION} | `package.json` of the website repository |
 
-The workspace line is not yet published to crates.io under `0.0.1`, so a bare
-crates.io version requirement for it does not resolve. Depend on the pinned git
+Published `axvora` versions on crates.io: {(CRATE_PUBLICATIONS.find((crate) => crate.name === "axvora")?.versions ?? []).map((version) => version.version).join(", ")}.
+
+The workspace line is not yet published to crates.io under {FRAMEWORK_VERSION}, so a
+bare crates.io version requirement for it does not resolve. Depend on the pinned git
 revision (see [Installation](/docs/getting-started/installation)) or on the
 published crates.io line, and treat the two as different builds.
 

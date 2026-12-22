@@ -6,14 +6,18 @@ design changes or speculative optimization were performed.
 
 ## Release metadata identity
 
-| Identity           | Value   | Authoritative source                     |
-| ------------------ | ------- | ---------------------------------------- |
-| Framework packages | `0.0.1` | Cargo package metadata (`axvora` facade) |
-| Documentation site | `0.0.1` | `package.json`, released independently   |
+| Identity            | Value    | Authoritative source                     |
+| ------------------- | -------- | ---------------------------------------- |
+| Workspace packages  | `0.0.1`  | Cargo package metadata (`axvora` facade) |
+| Workspace release   | `v0.0.1` | GitHub releases in `axvora-rs/*`         |
+| Published crates.io | `0.2.0`  | crates.io API (`axvora`, also `0.1.0`)   |
+| Documentation site  | `0.0.1`  | `package.json`, released independently   |
 
-Both are generated into `src/lib/generated/ecosystem.json` (with the client
-projection in `facts.ts`) by `scripts/sync-ecosystem-metadata.ts`; the files are
-never edited by hand.
+The workspace and documentation values are generated into
+`src/lib/generated/ecosystem.json` (with the client projection in `facts.ts`) by
+`scripts/sync-ecosystem-metadata.ts`. The published and remote values are
+captured into `src/lib/generated/publications.json` by
+`scripts/sync-publication-metadata.ts`. The files are never edited by hand.
 
 - Pinned-revision verification (2026-12-21 03:01): `metadata:check:strict`
   passed against the ecosystem checkouts at the pinned commits in

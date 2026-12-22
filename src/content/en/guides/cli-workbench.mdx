@@ -15,8 +15,6 @@ stay in the host; the CLI composes Cargo, service manifests and database capabil
 
 ```bash
 axvora new <name>                  # runnable standalone project (--sqlite, --runtime-path)
-axvora test                        # workspace tests with bounded Cargo output
-axvora build --package app --bin server --release
 axvora service list
 axvora service inspect <name>
 axvora service graph               # Mermaid or JSON via the host validator
@@ -48,14 +46,8 @@ axvora doctor --json
 
 ## Capability wiring
 
-```bash
-axvora add auth --jwt --session --csrf   # enables `security` and generated wiring
-axvora add auth --remove                # reverts managed features and files
-axvora add database --provider sqlite --url '${APP_DB_URL}' --service users
-```
-
-Both commands validate first, preserve existing TOML formatting, write atomically and
-restore the configuration if a later write fails.
+Capability-wiring commands are not part of the v0.0.1 release. Add facade features to
+`Cargo.toml` and configure services in `axvora.toml` as shown in the capability guides.
 
 ## Development loop
 
@@ -126,11 +118,9 @@ generated changes if verification fails.
 ## Deployment and optional diagnostics
 
 ```bash
-axvora deploy dockerfile --port 3000      # reviewable multi-stage Dockerfile, no overwrite
 axvora ai status --json                  # requires the `ai-config` feature
-axvora crypto status --json              # requires the `crypto-config` feature
 ```
 
-`deploy dockerfile` only writes the file. The CLI never builds, pushes or deploys an image.
+The Dockerfile generator and crypto diagnostics are not part of the v0.0.1 release.
 `ai status` and `crypto status` are read-only: they validate configuration and redact
 credentials or key material.

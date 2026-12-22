@@ -13,11 +13,11 @@ import { gzipSync } from "node:zlib"
  */
 
 const KB = 1024
-// Measured 2026-12 after the server-first pass: /en 232.0 KB, docs 247.7 KB
-// (per-asset gzip sum). The browser reports 197.4 KB and 213.5 KB transferred
-// with Brotli, which the Playwright network test enforces at 220 KB. This
-// static gate stays at the 250 KB target: 247.7 leaves only 2.3 KB, so a lower
-// ceiling would be brittle rather than meaningful.
+// Measured 2026-12-22: /en 194.1 KB, docs 209.2 KB (module scripts, per-asset
+// gzip). The excluded `noModule` polyfill chunk is ~39 KB and is never fetched
+// by the declared browser targets (all support ES modules); the Playwright
+// network test still enforces real transferred bytes at 220 KB. This static
+// gate keeps the 250 KB target, leaving 16% headroom rather than 1%.
 const DEFAULT_JS_BUDGET_KB = 250
 const DEFAULT_CSS_BUDGET_KB = 30
 const ROUTE_BUDGETS_KB: Record<string, { js: number; css: number }> = {}
@@ -47,15 +47,37 @@ function assetSize(url: string): number {
     return gzipSync(readFileSync(file)).byteLength
 }
 
-function sumAssets(html: string, pattern: RegExp): number {
-    const urls = new Set<string>()
-    for (const match of html.matchAll(pattern)) {
-        const url = match[1]
-        if (url?.startsWith("/_next/")) urls.add(url)
-    }
+function sumAssets(urls: Iterable<string>): number {
     let bytes = 0
-    for (const url of urls) bytes += assetSize(url)
+    for (const url of new Set(urls)) bytes += assetSize(url)
     return bytes
+}
+
+/**
+ * Scripts marked `noModule` are only fetched by browsers without ES module
+ * support. Every declared browser target supports modules (Chrome/Edge/Firefox
+ * 111+, Safari 16.4+), so counting Next's legacy polyfill chunk would measure an
+ * asset those browsers never request. The Playwright network test still
+ * enforces real transferred bytes.
+ */
+function moduleScriptUrls(html: string): string[] {
+    const urls: string[] = []
+    for (const match of html.matchAll(/<script[^>]*>/g)) {
+        const tag = match[0]
+        if (/\bnomodule\b/i.test(tag)) continue
+        const src = /src="([^"]+\.js)"/.exec(tag)?.[1]
+        if (src?.startsWith("/_next/")) urls.push(src)
+    }
+    return urls
+}
+
+function styleUrls(html: string): string[] {
+    const urls: string[] = []
+    for (const match of html.matchAll(/<link[^>]+href="([^"]+\.css)"/g)) {
+        const url = match[1]
+        if (url?.startsWith("/_next/")) urls.push(url)
+    }
+    return urls
 }
 
 const measurements: RouteMeasurement[] = []
@@ -71,8 +93,8 @@ for (const file of new Bun.Glob(".next/server/app/**/*.html").scanSync({ onlyFil
 
     measurements.push({
         route,
-        jsKb: sumAssets(html, /<script[^>]+src="([^"]+\.js)"/g) / KB,
-        cssKb: sumAssets(html, /<link[^>]+href="([^"]+\.css)"/g) / KB,
+        jsKb: sumAssets(moduleScriptUrls(html)) / KB,
+        cssKb: sumAssets(styleUrls(html)) / KB,
         jsBudgetKb: budget.js,
         cssBudgetKb: budget.css,
     })

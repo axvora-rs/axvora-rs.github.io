@@ -24,6 +24,8 @@
         "metadata:check:strict": "bun scripts/sync-ecosystem-metadata.ts --check --strict",
         "hardcoded:check": "bun scripts/check-hardcoded-metadata.ts",
         "hardcoded:test": "bun scripts/check-hardcoded-metadata.ts --self-test",
+        "publications:sync": "bun scripts/sync-publication-metadata.ts",
+        "publications:check:live": "bun scripts/sync-publication-metadata.ts --check",
         "budget:check": "bun scripts/bundle-budget.ts",
         "deadcode:check": "knip",
         "license:check": "bun scripts/license-report.ts",

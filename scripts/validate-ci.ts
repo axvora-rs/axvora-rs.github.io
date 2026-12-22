@@ -24,6 +24,9 @@ type Workflow = {
 }
 
 const workflow = Bun.YAML.parse(readFileSync(".github/workflows/test.yml", "utf8")) as Workflow
+const deployWorkflow = Bun.YAML.parse(
+    readFileSync(".github/workflows/deploy-pages.yml", "utf8"),
+) as Workflow
 const jobs = workflow.jobs ?? {}
 const problems: string[] = []
 const pinned = /@[0-9a-f]{40}$/
@@ -36,23 +39,43 @@ if (workflow.permissions?.contents !== "read") {
     problems.push("workflow permissions must default to contents: read")
 }
 
-for (const [jobName, job] of Object.entries(jobs)) {
-    for (const step of job.steps ?? []) {
-        if (step.uses && !pinned.test(step.uses)) {
-            problems.push(`${jobName}: action is not pinned to a commit SHA: ${step.uses}`)
-        }
-        if (step["continue-on-error"]) {
-            problems.push(`${jobName}: continue-on-error is forbidden on mandatory checks`)
-        }
-        if (step.run?.includes("bun install")) {
-            if (!step.run.includes("--frozen-lockfile")) {
-                problems.push(`${jobName}: install must use --frozen-lockfile`)
-            }
-            if (!step.run.includes("--ignore-scripts")) {
-                problems.push(`${jobName}: install must use --ignore-scripts`)
-            }
-        }
+function validateStep(name: string, jobName: string, step: Step): void {
+    if (step.uses && !pinned.test(step.uses)) {
+        problems.push(`${name}/${jobName}: action is not pinned to a commit SHA: ${step.uses}`)
     }
+    if (step["continue-on-error"]) {
+        problems.push(`${name}/${jobName}: continue-on-error is forbidden on mandatory checks`)
+    }
+    if (!step.run?.includes("bun install")) return
+    if (!step.run.includes("--frozen-lockfile")) {
+        problems.push(`${name}/${jobName}: install must use --frozen-lockfile`)
+    }
+    if (!step.run.includes("--ignore-scripts")) {
+        problems.push(`${name}/${jobName}: install must use --ignore-scripts`)
+    }
+}
+
+function validateSteps(name: string, target: Workflow): void {
+    for (const [jobName, job] of Object.entries(target.jobs ?? {})) {
+        for (const step of job.steps ?? []) validateStep(name, jobName, step)
+    }
+}
+
+validateSteps("test", workflow)
+validateSteps("deploy-pages", deployWorkflow)
+
+const deploy = deployWorkflow as Workflow & { env?: Record<string, string> }
+if (deploy.permissions?.contents !== "read") {
+    problems.push("deploy workflow permissions must include contents: read")
+}
+if (deploy.permissions?.pages !== "write" || deploy.permissions?.["id-token"] !== "write") {
+    problems.push("deploy workflow needs pages: write and id-token: write")
+}
+if (deploy.env?.AXVORA_STATIC_EXPORT !== "1") {
+    problems.push("deploy workflow must build the static export")
+}
+if (!deploy.env?.NEXT_PUBLIC_SITE_URL) {
+    problems.push("deploy workflow must set the public site URL")
 }
 
 const quality = JSON.stringify(jobs.quality ?? {})

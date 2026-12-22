@@ -6,7 +6,12 @@
  * tests; an invalid catalog throws instead of rendering a wrong claim.
  * ------------------------------------------------------------------------- */
 import { z } from "zod"
-import { CAPABILITY_INPUT, type CapabilityInput, TOPOLOGIES } from "./capabilities"
+import {
+    CAPABILITY_INPUT,
+    type CapabilityInput,
+    COMPOSITION_TRACKS,
+    TOPOLOGIES,
+} from "./capabilities"
 import { cargoPackage, FACADE_DEPENDENCIES, FACADE_FEATURES } from "./ecosystem"
 
 const providerSchema = z.strictObject({
@@ -134,6 +139,17 @@ export function assertCapabilityCatalog(): void {
         hasCrate: (name) => cargoPackage(name) !== undefined,
         isFacadeDependency: (name) => FACADE_DEPENDENCIES.includes(name),
     })
+    for (const track of COMPOSITION_TRACKS) {
+        for (const crate of track.contracts) {
+            if (!cargoPackage(crate))
+                problems.push(`composition track ${track.id}: unknown crate ${crate}`)
+        }
+        for (const feature of [track.feature, ...track.providerFeatures]) {
+            if (!FACADE_FEATURES.has(feature)) {
+                problems.push(`composition track ${track.id}: unknown facade feature ${feature}`)
+            }
+        }
+    }
     if (problems.length > 0) {
         throw new Error(`Invalid capability catalog:\n  - ${problems.join("\n  - ")}`)
     }

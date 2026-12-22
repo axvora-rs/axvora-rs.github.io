@@ -159,8 +159,8 @@ deprecated_after_unix_seconds = {}
 ```
 
 Policy sections: `transport`, `authentication`, `signatures`, `storage`, `providers` and
-`exceptions`. The post-quantum profile requires hybrid key exchange and TLS 1.3. Validate
-with `axvora crypto status` (feature `crypto-config`) before starting the host.
+`exceptions`. The post-quantum profile requires hybrid key exchange and TLS 1.3. The host
+validates the policy when it starts.
 
 ## `[profiles.<name>...]`
 

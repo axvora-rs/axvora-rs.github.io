@@ -38,10 +38,11 @@ const cliCommandSchema = z.strictObject({
 
 const cliSchema = z.strictObject({
     source: z.string().min(1),
-    source_mode: z.literal("worktree"),
-    revision: z.string().min(1).nullable(),
+    released_revision: z.string().min(1).nullable(),
+    worktree_revision: z.string().min(1).nullable(),
     worktree_dirty: z.boolean(),
     commands: z.array(cliCommandSchema).min(1),
+    unreleased_commands: z.array(z.string().min(1)),
 })
 
 const artifactSchema = z.strictObject({
@@ -167,3 +168,4 @@ export const FACADE_FEATURES: ReadonlySet<string> = new Set(cargoPackage("axvora
 export const FACADE_DEPENDENCIES = cargoPackage("axvora")?.dependencies ?? []
 export const HOST_DEPENDENCIES = cargoPackage("axvora-host")?.dependencies ?? []
 export const CLI_COMMANDS = ECOSYSTEM.cli?.commands ?? []
+export const UNRELEASED_CLI_COMMANDS = ECOSYSTEM.cli?.unreleased_commands ?? []

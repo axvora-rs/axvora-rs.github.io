@@ -682,54 +682,10 @@
     ],
     "cli": {
         "source": "axvora/apps/cli/tests/fixtures/cli-help.txt",
-        "source_mode": "worktree",
-        "revision": "82775849383f1adf7566e3bb0957bb2aeba3a918",
+        "released_revision": "82775849383f1adf7566e3bb0957bb2aeba3a918",
+        "worktree_revision": "82775849383f1adf7566e3bb0957bb2aeba3a918",
         "worktree_dirty": true,
         "commands": [
-            {
-                "path": "add",
-                "summary": "Add a capability to the current AXVORA application",
-                "usage": "axvora add <COMMAND>",
-                "options": [
-                    "--help"
-                ],
-                "subcommands": [
-                    "auth",
-                    "database",
-                    "help"
-                ]
-            },
-            {
-                "path": "add auth",
-                "summary": "Configure authentication and authorization for the application",
-                "usage": "axvora add auth [OPTIONS]",
-                "options": [
-                    "--csrf",
-                    "--file",
-                    "--help",
-                    "--jwt",
-                    "--manifest",
-                    "--oidc",
-                    "--remove",
-                    "--session"
-                ],
-                "subcommands": []
-            },
-            {
-                "path": "add database",
-                "summary": "Configure a database and enable its facade feature",
-                "usage": "axvora add database [OPTIONS]",
-                "options": [
-                    "--file",
-                    "--help",
-                    "--manifest",
-                    "--name",
-                    "--provider",
-                    "--service",
-                    "--url"
-                ],
-                "subcommands": []
-            },
             {
                 "path": "ai",
                 "summary": "Inspect optional AI configuration without activating providers",
@@ -873,18 +829,6 @@
                     "--name",
                     "--path",
                     "--sqlite"
-                ],
-                "subcommands": []
-            },
-            {
-                "path": "build",
-                "summary": "Build the selected application binary",
-                "usage": "axvora build [OPTIONS]",
-                "options": [
-                    "--bin",
-                    "--help",
-                    "--package",
-                    "--release"
                 ],
                 "subcommands": []
             },
@@ -1081,30 +1025,6 @@
                 "subcommands": []
             },
             {
-                "path": "deploy",
-                "summary": "Generate deployment artifacts",
-                "usage": "axvora deploy <COMMAND>",
-                "options": [
-                    "--help"
-                ],
-                "subcommands": [
-                    "dockerfile",
-                    "help"
-                ]
-            },
-            {
-                "path": "deploy dockerfile",
-                "summary": "Generate a Dockerfile for container deployment (no overwrite)",
-                "usage": "axvora deploy dockerfile [OPTIONS]",
-                "options": [
-                    "--bin",
-                    "--help",
-                    "--output",
-                    "--port"
-                ],
-                "subcommands": []
-            },
-            {
                 "path": "dev",
                 "summary": "Run the current application with watched rebuilds, tests, and readiness checks",
                 "usage": "axvora dev [OPTIONS]",
@@ -1273,17 +1193,16 @@
                     "--help"
                 ],
                 "subcommands": []
-            },
-            {
-                "path": "test",
-                "summary": "Run workspace tests with bounded Cargo output",
-                "usage": "axvora test [OPTIONS]",
-                "options": [
-                    "--help",
-                    "--package"
-                ],
-                "subcommands": []
             }
+        ],
+        "unreleased_commands": [
+            "add",
+            "add auth",
+            "add database",
+            "build",
+            "deploy",
+            "deploy dockerfile",
+            "test"
         ]
     },
     "totals": {

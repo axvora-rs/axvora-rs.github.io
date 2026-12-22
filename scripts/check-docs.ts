@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import matter from "gray-matter"
-import { FRAMEWORK_VERSION } from "../src/lib/versions"
+import { FACADE_FEATURES } from "../src/config/ecosystem"
+import { FRAMEWORK_REVISION, FRAMEWORK_VERSION } from "../src/lib/versions"
 
 /**
  * Documentation integrity: required frontmatter, resolvable internal links and
@@ -15,28 +16,42 @@ const metadataPath = path.join("src", "lib", "generated", "ecosystem.json")
  * organization and the archived-services directory written by the CLI.
  */
 const CRATE_REFERENCE_ALLOWLIST = new Set(["axvora-rs", "axvora-removed-services"])
-/**
- * Feature-gated commands that the default `axvora --help` transcript cannot
- * list (for example `crypto status` behind the `crypto-config` feature).
- */
-const CLI_REFERENCE_ALLOWLIST = new Set(["crypto status"])
 const failures: string[] = []
 const knownCrates = new Set<string>()
 const knownCliCommands = new Set<string>()
-if (existsSync(metadataPath)) {
+const unreleasedCliCommands = new Set<string>()
+if (!existsSync(metadataPath)) {
+    console.error(
+        `Missing ${metadataPath}. Run \`bun run metadata:sync:committed\` before checking documentation.`,
+    )
+    process.exit(1)
+}
+{
     const metadata = JSON.parse(readFileSync(metadataPath, "utf8")) as {
         repositories: { packages: { name: string }[] }[]
-        cli: { commands: { path: string }[] } | null
+        cli: {
+            commands: { path: string }[]
+            unreleased_commands: string[]
+        } | null
     }
     for (const repository of metadata.repositories) {
         for (const pkg of repository.packages) knownCrates.add(pkg.name)
     }
-    for (const command of metadata.cli?.commands ?? []) knownCliCommands.add(command.path)
+    if (!metadata.cli) {
+        console.error(
+            "The metadata snapshot has no CLI inventory; regenerate it with the ecosystem.",
+        )
+        process.exit(1)
+    }
+    for (const command of metadata.cli.commands) knownCliCommands.add(command.path)
+    for (const command of metadata.cli.unreleased_commands) unreleasedCliCommands.add(command)
 }
 let files = 0
 let links = 0
 let imports = 0
 let versions = 0
+let revisions = 0
+let featureReferences = 0
 let crates = 0
 let cliReferences = 0
 
@@ -131,6 +146,29 @@ for (const rawFile of new Bun.Glob("src/content/en/**/*.mdx").scanSync({ onlyFil
         }
     }
 
+    if (FRAMEWORK_REVISION) {
+        for (const match of content.matchAll(/\brev\s*=\s*"([0-9a-f]{40})"/g)) {
+            revisions += 1
+            if (match[1] !== FRAMEWORK_REVISION) {
+                fail(
+                    file,
+                    `pinned rev ${match[1]} does not match the framework revision ${FRAMEWORK_REVISION} from Cargo metadata`,
+                )
+            }
+        }
+    }
+
+    if (file === path.join("src", "content", "en", "reference", "feature-flags.mdx")) {
+        for (const match of content.matchAll(/`([a-z][a-z0-9-]+)`/g)) {
+            const name = match[1]
+            if (!name || name === "axvora") continue
+            featureReferences += 1
+            if (!FACADE_FEATURES.has(name)) {
+                fail(file, `feature not in facade Cargo metadata: ${name}`)
+            }
+        }
+    }
+
     for (const match of content.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
         if (match.index !== undefined && content[match.index - 1] === "!") continue
         const href = match[1]
@@ -192,8 +230,15 @@ for (const rawFile of new Bun.Glob("src/content/en/**/*.mdx").scanSync({ onlyFil
                 break
             }
         }
-        if (knownCliCommands.size > 0 && !known && !CLI_REFERENCE_ALLOWLIST.has(words.join(" "))) {
-            fail(file, `CLI command not in axvora --help inventory: axvora ${words.join(" ")}`)
+        if (knownCliCommands.size > 0 && !known) {
+            if (unreleasedCliCommands.has(words.join(" "))) {
+                fail(
+                    file,
+                    `unreleased CLI command (present in the working tree, not in the release): axvora ${words.join(" ")}`,
+                )
+            } else {
+                fail(file, `CLI command not in axvora --help inventory: axvora ${words.join(" ")}`)
+            }
         }
         cliReferences += 1
     }
@@ -215,5 +260,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-    `Documentation integrity passed: ${files} files, ${links} links, ${imports} imports, ${versions} dependency versions, ${crates} crate references, ${cliReferences} CLI references.`,
+    `Documentation integrity passed: ${files} files, ${links} links, ${imports} imports, ${versions} dependency versions, ${revisions} pinned revisions, ${featureReferences} feature references, ${crates} crate references, ${cliReferences} CLI references.`,
 )

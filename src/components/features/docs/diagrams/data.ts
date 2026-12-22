@@ -77,44 +77,7 @@ export type CapabilityGroup = {
 
 export const CAPABILITY_GROUPS: CapabilityGroup[] = DIAGRAM_CAPABILITY_GROUPS
 
-/** One composition track per row: facade feature -> contract -> provider -> adapter. */
-export type CompositionTrack = {
-    id: string
-    label: string
-    feature: string
-    contracts: string[]
-    providerFeatures: string[]
-    adapter: string
-    focal?: boolean
-}
-
-export const COMPOSITION_TRACKS: CompositionTrack[] = [
-    {
-        id: "security",
-        label: "identity",
-        feature: "security",
-        contracts: ["axvora-auth", "axvora-authz", "axvora-tenancy"],
-        providerFeatures: ["auth-jwt", "auth-oidc-http"],
-        adapter: "bearer guard · policy chain",
-        focal: true,
-    },
-    {
-        id: "jobs",
-        label: "messaging",
-        feature: "jobs-sqlite",
-        contracts: ["axvora-jobs"],
-        providerFeatures: ["jobs-sqlite"],
-        adapter: "SQL queue · worker loop",
-    },
-    {
-        id: "storage",
-        label: "storage",
-        feature: "storage-s3",
-        contracts: ["axvora-storage"],
-        providerFeatures: ["storage-s3"],
-        adapter: "S3-compatible adapter",
-    },
-]
+export { COMPOSITION_TRACKS } from "@/config/capabilities"
 
 export type SequenceStepData = {
     title: string

@@ -11,6 +11,7 @@ import {
     PACKAGE_COUNT,
     REPOSITORIES,
     TARGET_ORG,
+    UNRELEASED_CLI_COMMANDS,
 } from "@/config/ecosystem"
 import { ECOSYSTEM_REPOSITORIES, REPOSITORY_GROUPS } from "@/config/repositories"
 import { DOCS_VERSION, FRAMEWORK_VERSION } from "@/lib/versions"
@@ -57,6 +58,14 @@ describe("generated ecosystem metadata", () => {
         for (const command of CLI_COMMANDS) {
             expect(command.usage).toContain("axvora")
             expect(command.options).toEqual([...command.options].sort())
+        }
+    })
+
+    it("keeps unreleased commands out of the released inventory", () => {
+        expect(UNRELEASED_CLI_COMMANDS.length).toBeGreaterThan(0)
+        const released = new Set(CLI_COMMANDS.map((command) => command.path))
+        for (const command of UNRELEASED_CLI_COMMANDS) {
+            expect(released.has(command), command).toBe(false)
         }
     })
 })

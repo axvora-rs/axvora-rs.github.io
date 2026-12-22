@@ -12,25 +12,21 @@ Run `axvora --help` or `axvora <command> --help` for the flags installed in your
 The source is `apps/cli/src/cli.rs` in the `axvora` repository; the
 [CLI source map](/docs/reference/cli-source-map) documents every module.
 
+This page documents the workspace CLI (`v0.0.1`). The published `0.2.0` CLI is a
+different build: its `axvora new` resolves the facade from the build-time
+checkout path and fails when installed from crates.io (verified 2026-12-22).
+Use the pinned workspace revision for scaffolding until the next publication.
+
 ## Project
 
 | Command | Description |
 | :--- | :--- |
 | `axvora new <name>` | Create a runnable standalone project. Options: `--directory`, `--sqlite`, `--runtime-path`. |
 | `axvora dev` | Test, build, start, watch and rebuild the application. |
-| `axvora test [--package <name>]` | Run workspace tests with bounded Cargo output. |
-| `axvora build [--package <name>] [--bin <name>] [--release]` | Build the selected application binary. |
 | `axvora doctor [--json]` | Validate Cargo, configuration and service manifests. |
 
 `dev` options include `--interval-ms`, `--debounce-ms`, `--package`, `--bin` and repeated
 `--ignore`.
-
-## Capabilities
-
-| Command | Description |
-| :--- | :--- |
-| `axvora add auth [--jwt] [--oidc] [--session] [--csrf]` | Enable the `security` facade feature and generate deny-by-default auth wiring. `--remove` reverts managed features and generated files. |
-| `axvora add database [--provider <p>] [--url <url>] [--service <name>]` | Configure a database, attach it to a service and enable the matching facade feature. |
 
 ## Configuration
 
@@ -101,12 +97,6 @@ Migration subcommands:
 | `axvora db migration plan --service <name>` | Preview migrations that would be applied. |
 | `axvora db migration rollback --service <name> --to <version>` | Preview a rollback; `--confirm` executes the down migrations. |
 
-## Deployment
-
-| Command | Description |
-| :--- | :--- |
-| `axvora deploy dockerfile [--output <path>] [--bin <name>] [--port <port>]` | Generate a multi-stage Dockerfile without overwriting an existing file. |
-
 ## Optional commands
 
 These exist only when the CLI is built with the matching feature:
@@ -114,7 +104,6 @@ These exist only when the CLI is built with the matching feature:
 | Command | Feature | Description |
 | :--- | :--- | :--- |
 | `axvora ai status [--profile <name>] [--json]` | `ai-config` | Report effective AI configuration with credentials redacted. |
-| `axvora crypto status [--profile <name>] [--inventory <json>] [--json]` | `crypto-config` | Validate the crypto policy and an optional inventory file. |
 
 ## Notes
 

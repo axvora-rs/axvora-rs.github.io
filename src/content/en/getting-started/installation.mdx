@@ -8,7 +8,12 @@ createdAt: "2026-12-19"
 updatedAt: "2026-12-21"
 ---
 
-import { DOCS_VERSION, FRAMEWORK_VERSION } from "@/lib/versions"
+import {
+    DOCS_VERSION,
+    FRAMEWORK_VERSION,
+    PUBLISHED_FRAMEWORK_VERSION,
+    WORKSPACE_RELEASE_TAG,
+} from "@/lib/versions"
 
 ## Requirements
 
@@ -31,9 +36,11 @@ version is **{FRAMEWORK_VERSION}**; it is not yet published to crates.io under t
 number, so a bare crates.io version requirement cannot resolve it. Pin the framework
 by git revision as shown above (the same revision the integration workspace and this
 site's CI use), or depend on the published crates.io line
-([`axvora` on crates.io](https://crates.io/crates/axvora), currently `0.0.1`) and
-expect API differences from the workspace revision. There is no GitHub release or tag
-yet for the workspace line.
+([`axvora` on crates.io](https://crates.io/crates/axvora), currently
+**{PUBLISHED_FRAMEWORK_VERSION}**) and expect API differences from the workspace
+revision. The workspace line is tagged and released as **{WORKSPACE_RELEASE_TAG}**
+in the `axvora` repository; that GitHub release and the crates.io line are different
+builds.
 
 This documentation site is released independently as **{DOCS_VERSION}**, so the
 numbers can differ.

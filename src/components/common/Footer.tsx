@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server"
 import { GitHubIcon } from "@/components/ui/GitHubIcon"
 import { BRAND, REPO_URL } from "@/config/site"
 import { Link } from "@/i18n/navigation"
-import { DOCS_VERSION, FRAMEWORK_VERSION } from "@/lib/versions"
+import { DOCS_VERSION, FRAMEWORK_VERSION, PUBLISHED_FRAMEWORK_VERSION } from "@/lib/versions"
 import Brand from "./Brand"
 import ThemeToggle from "./ThemeToggle"
 
@@ -101,7 +101,11 @@ export default async function Footer() {
                         <span aria-hidden="true" className="text-border">
                             /
                         </span>
-                        <span>axvora v{FRAMEWORK_VERSION}</span>
+                        <span>workspace v{FRAMEWORK_VERSION}</span>
+                        <span aria-hidden="true" className="text-border">
+                            /
+                        </span>
+                        <span>crates.io v{PUBLISHED_FRAMEWORK_VERSION}</span>
                         <span aria-hidden="true" className="text-border">
                             /
                         </span>

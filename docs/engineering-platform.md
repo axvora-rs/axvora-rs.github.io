@@ -90,9 +90,9 @@ success without applying rules because the programmatic API defaults to
 | Metric                                     | Value                                                           |
 | ------------------------------------------ | --------------------------------------------------------------- |
 | Full gate (`bun run check`)                | ~2 s                                                            |
-| Unit tests                                 | 8 files / 75 tests                                              |
+| Unit tests                                 | 9 files / 89 tests                                              |
 | Production build                           | succeeds, 42 static routes                                      |
-| First-load JS (HTML-derived)               | 232.9–248.0 KB gzip                                             |
+| First-load JS (HTML-derived)               | 194.1–209.2 KB gzip                                             |
 | First-load JS (browser network)            | 197.4–213.5 KB transferred (Brotli)                             |
 | CSS (HTML-derived / browser)               | 20.8 / 22.6 KB                                                  |
 | Lighthouse (production server, mobile lab) | Performance 100, Accessibility 100, Best Practices 100, SEO 100 |

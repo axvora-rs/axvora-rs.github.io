@@ -1,0 +1,739 @@
+{
+    "format": 1,
+    "generated_by": "scripts/sync-publication-metadata.ts",
+    "captured_at": "2026-12-22T00:54:25.694Z",
+    "sources": {
+        "crates_io": "https://crates.io/api/v1/crates/{crate}/versions",
+        "github": "https://api.github.com/repos/{org}/{repository}"
+    },
+    "crates": [
+        {
+            "name": "axvora",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T23:30:56.382358Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-17T00:07:53.582608Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-ai",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T22:57:18.634511Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:34:21.142479Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-api",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:14:57.787866Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:44:53.677621Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-audit",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T20:58:16.918206Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:16.132213Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-auth",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:38:42.173162Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:12:01.553332Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-authz",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:33:48.647357Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:14:17.78895Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-benchmarks",
+            "found": false,
+            "max_version": null,
+            "versions": []
+        },
+        {
+            "name": "axvora-calendar",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T20:43:52.549837Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:22:46.173088Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-cli",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T23:42:10.070831Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-17T00:34:03.257438Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-communication",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T22:34:52.800326Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:45:14.652158Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-core",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:08:29.873313Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:10:07.753519Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-crypto",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T21:41:32.268191Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:37:23.44062Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-db",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T21:28:25.735252Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:24.609052Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-documents",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T20:30:39.784925Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:30.260719Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-flags",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T20:18:58.729342Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:54.116534Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-harness",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T23:19:39.706172Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:11:46.887011Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-host",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T23:08:28.515291Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:52:46.591588Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-i18n",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T20:08:53.491115Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:53.296561Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-integration",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:12:32.38288Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:22:40.854657Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-jobs",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T21:54:59.163354Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:24:16.448169Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-messaging",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T22:46:02.12075Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:06.206791Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-notifications",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:58:46.699623Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:08.191282Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-observability",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:14:38.345386Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:46:08.914573Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-query",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T21:13:59.508846Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:17.734887Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-resilience",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:13:45.232406Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:45:14.914844Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-service-catalog",
+            "found": false,
+            "max_version": null,
+            "versions": []
+        },
+        {
+            "name": "axvora-storage",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T22:23:42.223945Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:30:56.964675Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-tenancy",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:18:35.459505Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:13:24.895353Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-transfer",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T19:48:47.914707Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:23:06.612658Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "axvora-workflow",
+            "found": true,
+            "max_version": "0.2.0",
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "created_at": "2026-12-06T22:12:34.0538Z",
+                    "yanked": false
+                },
+                {
+                    "version": "0.2.0",
+                    "created_at": "2026-12-16T23:22:59.532896Z",
+                    "yanked": false
+                }
+            ]
+        },
+        {
+            "name": "example-contracts",
+            "found": false,
+            "max_version": null,
+            "versions": []
+        },
+        {
+            "name": "example-enterprise-app",
+            "found": false,
+            "max_version": null,
+            "versions": []
+        },
+        {
+            "name": "example-hybrid",
+            "found": false,
+            "max_version": null,
+            "versions": []
+        },
+        {
+            "name": "example-minimal",
+            "found": false,
+            "max_version": null,
+            "versions": []
+        },
+        {
+            "name": "example-modular-monolith",
+            "found": false,
+            "max_version": null,
+            "versions": []
+        }
+    ],
+    "repositories": [
+        {
+            "name": "ai",
+            "url": "https://github.com/axvora-rs/ai",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "bc96aff4cf6e4074d264d51ee0772ec58fb04d05",
+            "pushed_at": "2026-12-19T20:22:27Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:33Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "axvora",
+            "url": "https://github.com/axvora-rs/axvora",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "82775849383f1adf7566e3bb0957bb2aeba3a918",
+            "pushed_at": "2026-12-19T14:01:19Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:20Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "crypto",
+            "url": "https://github.com/axvora-rs/crypto",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "0c3c2026662e5a6d958f60879e532219f417cb1d",
+            "pushed_at": "2026-12-19T14:01:35Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:36Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "data",
+            "url": "https://github.com/axvora-rs/data",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "439a6e0dd9bb9d3f99e1deeb5e1e445eae2217aa",
+            "pushed_at": "2026-12-19T14:01:29Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:30Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "enterprise",
+            "url": "https://github.com/axvora-rs/enterprise",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "e79aa59e40e9c1bd2227fb81bcfb77ee6946ffe4",
+            "pushed_at": "2026-12-19T14:01:48Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:49Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "foundation",
+            "url": "https://github.com/axvora-rs/foundation",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "5cd1d413c697a669075f0461ce46e2abb640ce8c",
+            "pushed_at": "2026-12-19T14:01:22Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:23Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "harness",
+            "url": "https://github.com/axvora-rs/harness",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "0ec9a8343c6b87e6517ccceec599643b224be7e9",
+            "pushed_at": "2026-12-19T16:12:41Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:53Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "identity",
+            "url": "https://github.com/axvora-rs/identity",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "51179a2ada2c8ed1b9ddc0b44e79778978840d29",
+            "pushed_at": "2026-12-19T14:01:38Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:40Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "integration",
+            "url": "https://github.com/axvora-rs/integration",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "0a97f34fc956e625b86399d2064010e823b24a17",
+            "pushed_at": "2026-12-19T14:01:58Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:59Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "messaging",
+            "url": "https://github.com/axvora-rs/messaging",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "04c63944c846335e73527961a323a70cae9c72d0",
+            "pushed_at": "2026-12-19T14:01:42Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:43Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "runtime",
+            "url": "https://github.com/axvora-rs/runtime",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "1ccad34262b84e9948ab53a65c02ef13c13afa5f",
+            "pushed_at": "2026-12-19T14:01:26Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:27Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "storage",
+            "url": "https://github.com/axvora-rs/storage",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "e4305babb26390a30f3824735b898a3e76cc419e",
+            "pushed_at": "2026-12-19T14:01:45Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:46Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        },
+        {
+            "name": "studio",
+            "url": "https://github.com/axvora-rs/studio",
+            "visibility": "public",
+            "default_branch": "master",
+            "remote_head": "6b60210c14f626b57ea78cebcbbf4687344eb9cb",
+            "pushed_at": "2026-12-19T14:01:55Z",
+            "releases": [
+                {
+                    "tag": "v0.0.1",
+                    "published_at": "2026-12-19T14:01:56Z",
+                    "draft": false,
+                    "prerelease": false
+                }
+            ]
+        }
+    ]
+}

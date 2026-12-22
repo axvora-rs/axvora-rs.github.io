@@ -26,25 +26,34 @@ owns a copy of them.
 | Repository list, responsibility, URL, target org | Coordinator `ecosystem.json` (`axvora-migration-manifest/v1`) | `ecosystem.json`               |
 | Documentation release                            | `package.json` version                                        | `ecosystem.json`, `facts.ts`   |
 | Checkout revision per repository                 | `git rev-parse HEAD`                                          | `ecosystem.json` provenance    |
-| CLI commands and options                         | `axvora/apps/cli/tests/fixtures/cli-help.txt`                 | `ecosystem.json` `cli`, docs   |
+| CLI commands and options                         | `axvora/apps/cli/tests/fixtures/cli-help.txt` at HEAD         | `ecosystem.json` `cli`, docs   |
+| Published crate versions                         | crates.io API                                                 | `publications.json`            |
+| GitHub releases, visibility, default branch      | GitHub API + `git ls-remote`                                  | `publications.json`            |
 | Capability grouping, maturity, provider labels   | `src/config/capabilities.ts` (editorial)                      | Landing page, diagrams         |
 | Repository presentation group and short role     | `src/config/repositories.ts` (editorial)                      | Diagrams, explorer             |
 | Brand copy, locale, fallback URL                 | `src/config/site.ts` (editorial)                              | Metadata, manifest, navigation |
 
 ## Generated artifacts
 
-Both files are produced from the same run; neither is edited by hand.
+Each pair is produced from one run; none is edited by hand.
 
 - `src/lib/generated/ecosystem.json` - the full snapshot: provenance
   (manifest schema/sha256/source revision, Cargo command, checkout revisions),
-  framework and docs versions, every repository with its packages, and totals.
+  framework and docs versions, every repository with its packages, the released
+  CLI inventory (plus unreleased working-tree commands), and totals.
 - `src/lib/generated/facts.ts` - a scalar projection (versions, org/repo URLs,
   counts) for client components. Importing the full snapshot into a client
   bundle would ship every package and feature, so the projection is deliberate.
+- `src/lib/generated/publications.json` - captured crates.io versions, GitHub
+  releases, repository visibility and remote HEADs, with a capture timestamp.
+- `src/lib/generated/publication-facts.ts` - published framework version and
+  workspace release tag for client components.
 
-`src/config/ecosystem.ts` validates the snapshot and exposes typed lookups
-(`cargoPackage`, `repositoryOf`, facade features and dependencies). Components
-read from that adapter or from editorial config - never from Cargo files.
+`src/config/ecosystem.ts` validates the ecosystem snapshot and exposes typed
+lookups (`cargoPackage`, `repositoryOf`, facade features and dependencies).
+`src/config/publications.ts` validates the publication snapshot and exposes the
+three version lines. Components read from those adapters or from editorial
+config - never from Cargo files or prose.
 
 ## Layering
 
@@ -72,6 +81,8 @@ bun run metadata:sync:committed    # regenerate from committed HEAD trees (repro
 bun run metadata:check:local       # compare with the working tree
 bun run metadata:check:reproducible# compare with committed HEAD trees
 bun run metadata:check:strict      # CI: a missing checkout is an error
+bun run publications:sync         # refresh crates.io and GitHub release evidence
+bun run publications:check:live   # compare live publication state, fail on drift
 bun run hardcoded:check            # no ecosystem facts outside approved sources
 bun run hardcoded:test             # negative fixtures prove each guard rule fires
 ```
@@ -116,13 +127,23 @@ and commit the artifact with the change that caused it.
   repository count were literals in components.
 - The docs release version was generated into a second file instead of the
   single snapshot.
+- "Remotes are empty" and "no GitHub release" claims were false: every
+  repository is public on `master`, the pins equal the remote HEADs, and
+  `v0.0.1` releases exist. A concurrent edit had also changed the published
+  crates.io line to `0.0.1`; crates.io actually serves `0.2.0` (and `0.1.0`).
 
 ## Known limitations
 
-- **Strict CI is blocked on publication.** The twelve extracted repositories
-  are local-only and their public remotes are empty, so the pinned checkout
-  step cannot succeed until the approved revisions are pushed. The
-  reproducible check was verified locally (`metadata:check:reproducible`).
+- **Remote verification (2026-12-22).** All thirteen `axvora-rs` repositories
+  are public, their default branch is `master`, each remote HEAD equals the
+  pinned revision, and each has a published `v0.0.1` GitHub release. Earlier
+  "local-only / empty remote" reports are outdated and were contradicted by
+  `git ls-remote`, the GitHub API and the crates.io API. The strict metadata job
+  can clone the pins.
+- The crates.io line is a different build from the workspace line: crates.io
+  currently serves `0.1.0` and `0.2.0` of the Axvora crate family, while the
+  repositories are at workspace `0.0.1` with release tag `v0.0.1`. The site
+  labels both and never presents one as the other.
 - Working-tree mode sees uncommitted ecosystem edits, so
   `metadata:check:local` legitimately reports stale while a checkout is dirty.
   Use committed mode for the reproducible view.

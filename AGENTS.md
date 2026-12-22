@@ -16,6 +16,7 @@ bun run format:fix    # biome format --write
 bun run typecheck     # tsc --noEmit
 bun run test:all      # vitest run
 bun run metadata:sync # regenerate the ecosystem metadata snapshot
+bun run publications:sync # refresh crates.io/GitHub release evidence
 bun run hardcoded:check # no ecosystem facts outside approved sources
 bun run check         # lint + format + typecheck + architecture + dead code + tests
 ```

@@ -11,7 +11,7 @@ import { useSidebar } from "@/components/ui/sidebar-context"
 import { REPO_URL } from "@/config/site"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
-import { FRAMEWORK_VERSION } from "@/lib/versions"
+import { FRAMEWORK_VERSION, PUBLISHED_FRAMEWORK_VERSION } from "@/lib/versions"
 
 const NAV_LINKS = [{ href: "/docs", labelKey: "docs" }] as const
 
@@ -174,9 +174,9 @@ export default function MainNav({ className, showMenu = false, anchors = [] }: M
 
                 <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
                     <div className="hidden items-center gap-2 border-r pr-3 mr-1 lg:flex">
-                        <span className="mono-label !text-[10px]">axvora</span>
+                        <span className="mono-label !text-[10px]">workspace</span>
                         <span
-                            title={`Framework package version ${FRAMEWORK_VERSION}`}
+                            title={`Workspace package version ${FRAMEWORK_VERSION}; crates.io publication ${PUBLISHED_FRAMEWORK_VERSION}`}
                             className="border bg-muted/40 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
                         >
                             v{FRAMEWORK_VERSION}

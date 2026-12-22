@@ -64,7 +64,9 @@ module.exports = {
     options: {
         doNotFollow: { path: "node_modules" },
         exclude: {
-            path: "(\\.next|graphify-out|test-results|playwright-report|public|src/content)",
+            // Anchored segments: an unanchored `public` also matched
+            // `src/config/publications.ts` and silently dropped it from the cruise.
+            path: "(^|/)(\\.next|graphify-out|test-results|playwright-report|public)(/|$)|^src/content/",
         },
         tsPreCompilationDeps: true,
         tsConfig: { fileName: "tsconfig.json" },

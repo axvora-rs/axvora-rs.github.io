@@ -133,6 +133,11 @@ jobs:
               env:
                   AXVORA_ECOSYSTEM_ROOT: .ecosystem
               run: bun run metadata:check:strict
+            - name: Publication snapshot freshness
+              if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: bun run publications:check:live
 
     e2e:
         name: Browser, accessibility and network budgets
