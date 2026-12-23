@@ -1,0 +1,54 @@
+# Approved public roots. New root paths require explicit review.
+.agents/**
+.dependency-cruiser.cjs
+.githooks/**
+.github/**
+.gitignore
+.publication-allowlist
+.vscode/**
+.zed/**
+AGENTS.md
+CHANGELOG.md
+LICENSE.md
+README.md
+biome.json
+bun.lock
+components.json
+design-review/**
+docs/**
+knip.json
+lefthook.yml
+lighthouserc.json
+mdx-components.tsx
+next.config.ts
+package.json
+playwright.config.ts
+postcss.config.mjs
+public/**
+renovate.json
+scripts/**
+skills-lock.json
+src/**
+tests/**
+tools/confidentiality/**
+tsconfig.json
+vitest.config.mts
+
+# Hard-deny local/private data even under approved roots.
+deny **/.harness/learning/**
+deny **/.harness/context/tasks/**
+deny **/.harness/private/**
+deny **/.harness/evidence/**
+deny **/*.bak
+deny **/.codex/**
+deny **/.claude/**
+deny **/.cursor/**
+deny **/.env
+deny **/.env.*
+deny **/private-keys/**
+deny **/dumps/**
+deny **/backups/**
+deny **/logs/**
+deny note.md
+deny s.md
+deny docs/release-plan.md

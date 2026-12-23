@@ -70,3 +70,8 @@ packages/cli-tool/test-project/src/components/*
 
 # ProjectAtlas local repository-intelligence index (generated; do not commit)
 .projectatlas/
+
+# Local private agent notes — never publish
+note.md
+s.md
+docs/release-plan.md
