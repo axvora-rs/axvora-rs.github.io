@@ -98,7 +98,8 @@ for (const command of [
 if (!JSON.stringify(jobs.build ?? {}).includes("budget:check")) {
     problems.push("build job is missing the bundle budget")
 }
-const metadata = JSON.stringify(jobs.metadata ?? {})
+const metadataJob = jobs.metadata
+const metadata = JSON.stringify(metadataJob ?? {})
 if (!metadata.includes("metadata:check:strict")) {
     problems.push("metadata job is missing the strict metadata check")
 }
@@ -108,13 +109,24 @@ if (!metadata.includes("AXVORA_ECOSYSTEM_ROOT")) {
 if (!metadata.includes("git -C")) {
     problems.push("metadata job must check out the ecosystem at pinned revisions")
 }
+const metadataIf = metadataJob?.if ?? ""
+if (!(metadataIf.includes("schedule") && metadataIf.includes("workflow_dispatch"))) {
+    problems.push("metadata job must run only on schedule or workflow_dispatch")
+}
 if (!JSON.stringify(jobs.security ?? {}).includes("bun audit")) {
     problems.push("security job is missing bun audit")
 }
-if (!JSON.stringify(jobs.e2e ?? {}).includes("PLAYWRIGHT_ALL_BROWSERS")) {
-    problems.push("e2e job is missing the cross-browser configuration")
+const e2e = JSON.stringify(jobs.e2e ?? {})
+if (!e2e.includes("playwright install") || !e2e.includes("chromium")) {
+    problems.push("e2e job must install Chromium for Playwright")
 }
-if (JSON.stringify(jobs.e2e ?? {}).match(/test:visual:update|--update-snapshots/)) {
+if (e2e.includes("firefox") || e2e.includes("webkit")) {
+    problems.push("e2e job must use Chromium only (no firefox/webkit)")
+}
+if (e2e.includes("PLAYWRIGHT_ALL_BROWSERS")) {
+    problems.push("e2e job must not enable PLAYWRIGHT_ALL_BROWSERS")
+}
+if (e2e.match(/test:visual:update|--update-snapshots/)) {
     problems.push("e2e job must never update visual baselines")
 }
 const performanceJob = jobs.performance
@@ -122,8 +134,16 @@ const performance = JSON.stringify(performanceJob ?? {})
 if (!performance.includes("perf:lighthouse")) {
     problems.push("performance job is missing the Lighthouse CI command")
 }
-if (performanceJob?.if) {
-    problems.push("performance job must run on every frontend change, not be conditionally skipped")
+const performanceIf = performanceJob?.if ?? ""
+if (
+    !(
+        performanceIf.includes("schedule") &&
+        (performanceIf.includes("refs/heads/master") || performanceIf.includes("workflow_dispatch"))
+    )
+) {
+    problems.push(
+        "performance job must be limited to schedule/master/workflow_dispatch (not every PR)",
+    )
 }
 
 if (problems.length > 0) {

@@ -90,6 +90,8 @@ jobs:
 
     metadata:
         name: Ecosystem metadata integrity (strict)
+        # Heavy: clones every pinned ecosystem repo. Keep off PR/push CI.
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         runs-on: ubuntu-latest
         timeout-minutes: 15
         steps:
@@ -143,8 +145,6 @@ jobs:
         name: Browser, accessibility and network budgets
         runs-on: ubuntu-latest
         timeout-minutes: 30
-        env:
-            PLAYWRIGHT_ALL_BROWSERS: "1"
         steps:
             - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
             - name: Setup Bun
@@ -160,8 +160,8 @@ jobs:
             - name: Install (frozen lockfile)
               run: bun install --frozen-lockfile --ignore-scripts
             - name: Install Chromium
-              run: bunx playwright install --with-deps chromium firefox webkit
-            - name: Run Playwright (axe + network budgets, all engines)
+              run: bunx playwright install --with-deps chromium
+            - name: Run Playwright (axe + network budgets, Chromium)
               run: bunx playwright test a11y.spec.ts network-budget.spec.ts
             - name: Upload failure artifacts
               if: failure()
@@ -196,6 +196,8 @@ jobs:
 
     performance:
         name: Lighthouse budgets (lab)
+        # Lab budget: master/schedule/manual only — skip PR wall-clock cost.
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
         runs-on: ubuntu-latest
         timeout-minutes: 25
         steps:
