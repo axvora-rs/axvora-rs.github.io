@@ -41,9 +41,7 @@ export default function PageLanding() {
                 {/* Experience A — Birth of an Idea / Act I */}
                 <HeroStage>
                     <div>
-                        <p className="scene-kicker mono-label text-signal">
-                            {FUNCTIONAL_CATEGORY}
-                        </p>
+                        <p className="scene-kicker mono-label text-signal">{FUNCTIONAL_CATEGORY}</p>
                         <h1
                             id="hero-heading"
                             className="mt-5 font-display text-[clamp(2rem,3.8vw,4.6rem)] leading-[1.04] tracking-[-0.045em] font-bold"
@@ -72,7 +70,10 @@ export default function PageLanding() {
                         >
                             AI Builders guide <ArrowRight size={14} aria-hidden="true" />
                         </Link>
-                        <a href="#playground" className="ml-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-signal">
+                        <a
+                            href="#playground"
+                            className="ml-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-signal"
+                        >
                             Try a booking ↓
                         </a>
                     </div>
@@ -107,7 +108,6 @@ export default function PageLanding() {
                     </div>
                 </section>
 
-
                 {/* Experience C + F / Act III — Reveal + many applications */}
                 <section
                     id="inside"
@@ -122,17 +122,23 @@ export default function PageLanding() {
                             <em className="text-signal">{PRIMARY_STATEMENTS.value.line2}</em>
                         </h2>
                         <Reuse />
-                        <div id="act-engineering" data-experience="living-architecture"
-                            className="mt-20 scroll-mt-nav-h border-t pt-12">
+                        <div
+                            id="act-engineering"
+                            data-experience="living-architecture"
+                            className="mt-20 scroll-mt-nav-h border-t pt-12"
+                        >
                             <h3 className="max-w-3xl font-display text-4xl leading-tight tracking-tight md:text-6xl">
                                 One idea. One foundation. Many possibilities.
                             </h3>
                             <p className="mt-5 mb-9 max-w-xl leading-relaxed text-muted-foreground">
-                                Pick a product. Inspect the rule you write and the capabilities you can reuse.
-                                Only the catalog has a runnable HTTP example here.
+                                Pick a product. Inspect the rule you write and the capabilities you
+                                can reuse. Only the catalog has a runnable HTTP example here.
                             </p>
                             <Ideas wiring={wiring} />
-                            <Link className="mt-8 inline-flex items-center gap-2 font-medium hover:underline" href="/foundation">
+                            <Link
+                                className="mt-8 inline-flex items-center gap-2 font-medium hover:underline"
+                                href="/foundation"
+                            >
                                 Explore the foundation labs <ArrowRight size={17} />
                             </Link>
                         </div>
@@ -157,9 +163,10 @@ export default function PageLanding() {
                                 <em>{PRIMARY_STATEMENTS.ai.line2}</em>
                             </h2>
                             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-                                How do you keep one company from seeing another’s contracts?
-                                Follow one requirement through Contract Hub with the Harness and a Codex or OpenCode adapter. You review the changes
-                                and decide whether the evidence is enough to ship.
+                                How do you keep one company from seeing another’s contracts? Follow
+                                one requirement through Contract Hub with the Harness and a Codex or
+                                OpenCode adapter. You review the changes and decide whether the
+                                evidence is enough to ship.
                             </p>
                         </div>
                         <div className="min-w-0 max-w-xl self-center">
@@ -176,14 +183,19 @@ export default function PageLanding() {
 
                     <section className="grid items-end gap-8 py-section lg:grid-cols-2">
                         <h2 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
-                            Your time is finite.<br />
-                            Your tokens have a cost.<br />
-                            <em className="text-signal">Your imagination shouldn’t pay for repetition.</em>
+                            Your time is finite.
+                            <br />
+                            Your tokens have a cost.
+                            <br />
+                            <em className="text-signal">
+                                Your imagination shouldn’t pay for repetition.
+                            </em>
                         </h2>
                         <p className="max-w-md leading-relaxed text-muted-foreground">
-                            For a change to the waitlist, give your agent the offer rule, the transaction
-                            contract and the race test. You still review the diff, configure the database
-                            and maintain the service. Context needs vary with the task.
+                            For a change to the waitlist, give your agent the offer rule, the
+                            transaction contract and the race test. You still review the diff,
+                            configure the database and maintain the service. Context needs vary with
+                            the task.
                         </p>
                     </section>
 
@@ -205,7 +217,8 @@ export default function PageLanding() {
                             </h2>
                             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
                                 Who can see the studio waitlist? Change the caller and follow the
-                                request. You define the policy and enforce it on every read and write.
+                                request. You define the policy and enforce it on every read and
+                                write.
                             </p>
                         </div>
                         <div className="min-w-0 max-w-xl self-center">
@@ -270,8 +283,8 @@ export default function PageLanding() {
                                 {PRIMARY_STATEMENTS.ownership}
                             </h2>
                             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-                                Choose providers with Cargo features. Check configuration with the CLI
-                                or open Studio as a local workbench. Your team owns migrations,
+                                Choose providers with Cargo features. Check configuration with the
+                                CLI or open Studio as a local workbench. Your team owns migrations,
                                 releases and recovery.
                             </p>
                         </div>
@@ -280,10 +293,22 @@ export default function PageLanding() {
                                 {RAW_ENERGY_HERO.join(" ")}
                             </p>
                             <dl className="ownership-ledger mt-5">
-                                <div><dt>Source</dt><dd>Your Rust repository</dd></div>
-                                <div><dt>Architecture</dt><dd>Your module boundaries</dd></div>
-                                <div><dt>Deployment</dt><dd>Your infrastructure</dd></div>
-                                <div><dt>Operations</dt><dd>Your upgrade and recovery plan</dd></div>
+                                <div>
+                                    <dt>Source</dt>
+                                    <dd>Your Rust repository</dd>
+                                </div>
+                                <div>
+                                    <dt>Architecture</dt>
+                                    <dd>Your module boundaries</dd>
+                                </div>
+                                <div>
+                                    <dt>Deployment</dt>
+                                    <dd>Your infrastructure</dd>
+                                </div>
+                                <div>
+                                    <dt>Operations</dt>
+                                    <dd>Your upgrade and recovery plan</dd>
+                                </div>
                             </dl>
                             <Link
                                 className="mt-6 inline-flex items-center gap-2 font-medium hover:underline"
@@ -308,9 +333,9 @@ export default function PageLanding() {
                                 {PRIMARY_STATEMENTS.proof}
                             </h2>
                             <p className="my-5 max-w-md leading-relaxed">
-                                The published framework is {PUBLISHED_FRAMEWORK_VERSION}. Check which providers
-                                were exercised against live services, which used mocks and which
-                                still need verification in your environment.
+                                The published framework is {PUBLISHED_FRAMEWORK_VERSION}. Check
+                                which providers were exercised against live services, which used
+                                mocks and which still need verification in your environment.
                             </p>
                             <Link
                                 className="underline underline-offset-4"
@@ -341,7 +366,10 @@ export default function PageLanding() {
                     className="shell border-b py-section"
                     aria-labelledby="invitation-heading"
                 >
-                    <h2 id="invitation-heading" className="font-display text-[clamp(2.6rem,7.5vw,8rem)] leading-none tracking-tight">
+                    <h2
+                        id="invitation-heading"
+                        className="font-display text-[clamp(2.6rem,7.5vw,8rem)] leading-none tracking-tight"
+                    >
                         {PRIMARY_STATEMENTS.invitation}
                     </h2>
                     <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">
@@ -356,10 +384,16 @@ export default function PageLanding() {
                         <Button size="lg" variant="outline" asChild>
                             <Link href="/docs">Read the documentation</Link>
                         </Button>
-                        <Link className="self-center px-3 py-3 underline underline-offset-4" href="/docs/guides/ai-builders">
+                        <Link
+                            className="self-center px-3 py-3 underline underline-offset-4"
+                            href="/docs/guides/ai-builders"
+                        >
                             AI-assisted onboarding
                         </Link>
-                        <a className="self-center py-3 underline underline-offset-4 sm:ml-auto" href="#manifesto">
+                        <a
+                            className="self-center py-3 underline underline-offset-4 sm:ml-auto"
+                            href="#manifesto"
+                        >
                             Read the manifesto ↓
                         </a>
                     </div>

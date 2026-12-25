@@ -235,15 +235,28 @@
     color: var(--signal);
 }
 @media (prefers-reduced-motion: no-preference) {
-    .kinetic-mask:nth-child(3) > span { animation-delay: calc(2 * var(--motion-stagger)); }
-    nav a, main a[href*="/docs"] svg, main pre, main button[aria-label*="Copy"] svg {
-        transition: translate var(--motion-fast) var(--ease-out), color var(--motion-fast);
+    .kinetic-mask:nth-child(3) > span {
+        animation-delay: calc(2 * var(--motion-stagger));
     }
-    nav a:is(:hover, :focus-visible), main pre:hover { translate: 0 -2px; }
-    main a[href*="/docs"]:is(:hover, :focus-visible) svg { translate: 3px 0; }
-    main button[aria-label*="Copy"]:active svg { translate: 0 2px; }
+    nav a,
+    main a[href*="/docs"] svg,
+    main pre,
+    main button[aria-label*="Copy"] svg {
+        transition:
+            translate var(--motion-fast) var(--ease-out),
+            color var(--motion-fast);
+    }
+    nav a:is(:hover, :focus-visible),
+    main pre:hover {
+        translate: 0 -2px;
+    }
+    main a[href*="/docs"]:is(:hover, :focus-visible) svg {
+        translate: 3px 0;
+    }
+    main button[aria-label*="Copy"]:active svg {
+        translate: 0 2px;
+    }
 }
-
 
 .booking-story {
     display: grid;
@@ -267,7 +280,9 @@
     margin-inline: auto;
 }
 .booking-index button {
-    transition: color var(--motion-fast), padding-inline-start var(--motion-normal) var(--ease-out);
+    transition:
+        color var(--motion-fast),
+        padding-inline-start var(--motion-normal) var(--ease-out);
 }
 .booking-index button:is(:hover, :focus-visible, [aria-expanded="true"]) {
     padding-inline-start: 0.5rem;
@@ -281,10 +296,18 @@
         container-type: inline-size;
         align-self: center;
     }
-    #hero-heading { font-size: 7.1cqw; }
-    #foundation-reveal { grid-area: 2 / 1; }
-    .booking-index { margin-inline: 0; }
-    .booking-drawing { grid-area: 1 / 2 / 3; }
+    #hero-heading {
+        font-size: 7.1cqw;
+    }
+    #foundation-reveal {
+        grid-area: 2 / 1;
+    }
+    .booking-index {
+        margin-inline: 0;
+    }
+    .booking-drawing {
+        grid-area: 1 / 2 / 3;
+    }
 }
 @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
     .booking-story {
@@ -292,7 +315,9 @@
         row-gap: 0;
         grid-template-rows: minmax(118svh, auto) minmax(158svh, auto);
     }
-    #act-imagination { align-self: stretch; }
+    #act-imagination {
+        align-self: stretch;
+    }
     #act-imagination > div,
     .booking-index,
     .booking-drawing {
@@ -303,8 +328,14 @@
         align-content: center;
         padding-block: 1.5rem;
     }
-    .booking-drawing { width: min(100%, 63svh); }
-    .booking-index { padding-block: 1rem; align-content: start; padding-top: max(1rem, (100svh - 44rem) / 2); }
+    .booking-drawing {
+        width: min(100%, 63svh);
+    }
+    .booking-index {
+        padding-block: 1rem;
+        align-content: start;
+        padding-top: max(1rem, (100svh - 44rem) / 2);
+    }
 }
 
 .difference-title {
@@ -317,10 +348,19 @@
     display: block;
     margin-top: 0.25em;
 }
-.difference-title br { display: none; }
-.scenario-brief { position: relative; }
-#architecture h2 { text-wrap: balance; letter-spacing: -0.035em; }
-#architecture section[data-experience] > :last-child { width: 100%; }
+.difference-title br {
+    display: none;
+}
+.scenario-brief {
+    position: relative;
+}
+#architecture h2 {
+    text-wrap: balance;
+    letter-spacing: -0.035em;
+}
+#architecture section[data-experience] > :last-child {
+    width: 100%;
+}
 .ownership-ledger > div {
     display: grid;
     grid-template-columns: 2fr 3fr;
@@ -328,7 +368,9 @@
     padding-block: 1.1rem;
     border-top: 1px solid var(--border);
 }
-.ownership-ledger dt { color: var(--muted-foreground); }
+.ownership-ledger dt {
+    color: var(--muted-foreground);
+}
 .manifesto-passage {
     display: grid;
     gap: 1.25rem;
@@ -337,7 +379,9 @@
     font-size: clamp(1.125rem, 1.55vw, 1.5rem);
     line-height: 1.5;
 }
-.manifesto-passage p { max-width: 40ch; }
+.manifesto-passage p {
+    max-width: 40ch;
+}
 .manifesto-passage p:first-child {
     font-family: var(--font-display);
     font-size: clamp(2rem, 3.4vw, 3.75rem);
@@ -345,25 +389,48 @@
     letter-spacing: -0.035em;
     text-wrap: balance;
 }
-.manifesto-passage:nth-child(3) p:first-child { color: var(--signal); }
+.manifesto-passage:nth-child(3) p:first-child {
+    color: var(--signal);
+}
 .manifesto-signature {
     margin-block: clamp(5rem, 14vw, 14rem) 2rem;
     font-size: clamp(2rem, 6.7vw, 7rem);
     text-wrap: balance;
 }
 @media (min-width: 1024px) {
-    .scenario-brief { min-height: 19rem; }
-    .difference-title, .difference-title em { max-width: 22ch; }
-    .difference-title { max-width: none; }
-    .difference-title em { margin-left: auto; }
+    .scenario-brief {
+        min-height: 19rem;
+    }
+    .difference-title,
+    .difference-title em {
+        max-width: 22ch;
+    }
+    .difference-title {
+        max-width: none;
+    }
+    .difference-title em {
+        margin-left: auto;
+    }
     .manifesto-passage {
         grid-template-columns: 1fr 1fr;
         column-gap: 6vw;
         align-items: start;
     }
-    .manifesto-passage p:first-child { grid-row: 1 / span 4; }
-    .manifesto-passage:nth-child(even) p:first-child { grid-column: 2; }
-    .manifesto-signature em { text-align: right; }
-    #act-security > :first-child { grid-column: 2; grid-row: 1; }
-    #act-security > :last-child { grid-column: 1; grid-row: 1; }
+    .manifesto-passage p:first-child {
+        grid-row: 1 / span 4;
+    }
+    .manifesto-passage:nth-child(even) p:first-child {
+        grid-column: 2;
+    }
+    .manifesto-signature em {
+        text-align: right;
+    }
+    #act-security > :first-child {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    #act-security > :last-child {
+        grid-column: 1;
+        grid-row: 1;
+    }
 }

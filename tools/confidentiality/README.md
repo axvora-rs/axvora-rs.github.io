@@ -12,4 +12,3 @@ cargo run ... -- confidentiality install-hooks
 This directory ships a POSIX shell fallback `check_publication.sh` with the same
 allowlist semantics so product-repo pre-commit hooks do not require Python or a
 prebuilt binary. Prefer `axvora-eng` when available.
-

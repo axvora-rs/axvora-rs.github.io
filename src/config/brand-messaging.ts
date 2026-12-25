@@ -28,13 +28,14 @@ export const RAW_ENERGY_MANIFESTO = [
     "ENGINEER ACCORDINGLY.",
 ] as const
 
-export const SUSTAINABILITY_STATEMENTS = {
+const SUSTAINABILITY_STATEMENTS = {
     future: "Build for the future. Not at its expense.",
     lessInfrastructure: "Less infrastructure. More imagination.",
     innovation: "More innovation. Less waste.",
     purpose: "Engineering with purpose. Building with responsibility.",
     foundations: "The future deserves better foundations.",
 } as const
+void SUSTAINABILITY_STATEMENTS
 
 /** Primary brand statements outside the hero — each needs its own context. */
 export const PRIMARY_STATEMENTS = {

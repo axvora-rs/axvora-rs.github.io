@@ -13,6 +13,7 @@
         "*.ts",
         "*.mts"
     ],
+    "ignore": ["src/styles/design-system/generated/**"],
     "ignoreIssues": {
         "src/components/ui/**": ["exports"],
         "src/components/arc/**": ["exports"],

@@ -46,24 +46,56 @@ export default function ComputationalEnergy({ progress, selected, still }: Props
                 <span>Studio / 18:30</span>
                 <span className="text-signal">{active?.[0] ?? "Last seat"}</span>
             </figcaption>
-            <svg viewBox="0 0 600 640" className="w-full" role="img"
-                aria-label="One waitlist ticket above six reusable engineering layers. Two competing claims must produce a single booking.">
-                <motion.g style={{ y: still ? 0 : ticks }} className="stroke-muted-foreground" opacity=".5">
+            <svg
+                viewBox="0 0 600 640"
+                className="w-full"
+                role="img"
+                aria-label="One waitlist ticket above six reusable engineering layers. Two competing claims must produce a single booking."
+            >
+                <motion.g
+                    style={{ y: still ? 0 : ticks }}
+                    className="stroke-muted-foreground"
+                    opacity=".5"
+                >
                     {Array.from({ length: 39 }, (_, i) => (i + 2) * 16).map((y) => (
-                        <path key={y} d={`M0 ${y}h${y % 64 ? 5 : 12}M600 ${y}h-${y % 64 ? 5 : 12}`} />
+                        <path
+                            key={y}
+                            d={`M0 ${y}h${y % 64 ? 5 : 12}M600 ${y}h-${y % 64 ? 5 : 12}`}
+                        />
                     ))}
                 </motion.g>
                 <g transform="translate(300 320)">
-                    <Cutaway still={still} selected={selected} angle={angle} spread={spread}
-                        links={links} outcome={outcome} />
+                    <Cutaway
+                        still={still}
+                        selected={selected}
+                        angle={angle}
+                        spread={spread}
+                        links={links}
+                        outcome={outcome}
+                    />
                 </g>
                 {!still && (
-                    <motion.g style={{ opacity: claims }} className="font-mono text-signal" fontSize="16">
-                        <text x="138" y="115" fill="currentColor">CLAIM A</text>
-                        <text x="390" y="115" fill="currentColor">CLAIM B</text>
-                        <motion.path d="M170 134v22l130 38v28M424 134v22l-124 38"
-                            style={{ pathLength: claims }} fill="none" stroke="currentColor" strokeWidth="2" />
-                        <text x="300" y="490" textAnchor="middle" fill="currentColor">AI TEST DRAFT / TWO CLAIMS · ONE SEAT</text>
+                    <motion.g
+                        style={{ opacity: claims }}
+                        className="font-mono text-signal"
+                        fontSize="16"
+                    >
+                        <text x="138" y="115" fill="currentColor">
+                            CLAIM A
+                        </text>
+                        <text x="390" y="115" fill="currentColor">
+                            CLAIM B
+                        </text>
+                        <motion.path
+                            d="M170 134v22l130 38v28M424 134v22l-124 38"
+                            style={{ pathLength: claims }}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                        />
+                        <text x="300" y="490" textAnchor="middle" fill="currentColor">
+                            AI TEST DRAFT / TWO CLAIMS · ONE SEAT
+                        </text>
                     </motion.g>
                 )}
             </svg>
@@ -74,13 +106,15 @@ export default function ComputationalEnergy({ progress, selected, still }: Props
                 {!still && (
                     <>
                         <motion.p style={{ opacity: claims }}>
-                            Ask AI to draft the race test. Review both claims and the expected outcome.
+                            Ask AI to draft the race test. Review both claims and the expected
+                            outcome.
                         </motion.p>
                         <motion.p style={{ opacity: rule }}>
                             The booking rule is yours. Follow the claim down to the transaction.
                         </motion.p>
                         <motion.p style={{ opacity: resolution }}>
-                            One booking commits. The second caller gets a clear “seat taken” response.
+                            One booking commits. The second caller gets a clear “seat taken”
+                            response.
                         </motion.p>
                     </>
                 )}

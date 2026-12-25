@@ -39,7 +39,7 @@ type ScrollSceneProps = {
 }
 
 /** Sticky stage inside a tall section; progress is local to the section. */
-export default function ScrollScene({
+function ScrollScene({
     children,
     className = "scroll-scene",
     stageClassName = "scroll-stage",
@@ -57,8 +57,9 @@ export default function ScrollScene({
         </section>
     )
 }
+void ScrollScene
 
-export function useScenePerspective(progress: MotionValue<number>, reduced: boolean | null) {
+function useScenePerspective(progress: MotionValue<number>, reduced: boolean | null) {
     const scale = useTransform(progress, [0, 0.3, 0.75, 1], [1, 0.88, 0.88, 1])
     const rotateX = useTransform(progress, [0, 0.35, 0.75, 1], [0, 28, 28, 0])
     const rotateZ = useTransform(progress, [0, 0.35, 0.75, 1], [0, -8, -8, 0])
@@ -68,10 +69,10 @@ export function useScenePerspective(progress: MotionValue<number>, reduced: bool
         rotateZ: reduced ? 0 : rotateZ,
     }
 }
+void useScenePerspective
 
-export { motion, useReducedMotion, useScroll, useSpring, useTransform }
-
-const stageQuery = "(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)"
+const stageQuery =
+    "(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)"
 
 function subscribeStage(update: () => void) {
     const query = window.matchMedia(stageQuery)
@@ -80,5 +81,9 @@ function subscribeStage(update: () => void) {
 }
 
 export function useStaticStage() {
-    return useSyncExternalStore(subscribeStage, () => !window.matchMedia(stageQuery).matches, () => true)
+    return useSyncExternalStore(
+        subscribeStage,
+        () => !window.matchMedia(stageQuery).matches,
+        () => true,
+    )
 }

@@ -29,7 +29,11 @@ export default function HeroStage({ children }: { children: ReactNode }) {
     })
     return (
         <div ref={ref} className="shell booking-story">
-            <section id="act-imagination" aria-labelledby="hero-heading" data-experience="birth-of-an-idea">
+            <section
+                id="act-imagination"
+                aria-labelledby="hero-heading"
+                data-experience="birth-of-an-idea"
+            >
                 {children}
             </section>
             <ComputationalEnergy progress={scrollYProgress} still={still} selected={selected} />

@@ -63,11 +63,7 @@ export default function MainNav({ className, showMenu = false, anchors = [] }: M
     useEffect(() => {
         const bar = progressRef.current
         if (!bar) return
-        const fill = animate(
-            bar,
-            { transform: ["scaleX(0)", "scaleX(1)"] },
-            { ease: "linear" },
-        )
+        const fill = animate(bar, { transform: ["scaleX(0)", "scaleX(1)"] }, { ease: "linear" })
         const detach = scroll(fill)
         return () => {
             detach()

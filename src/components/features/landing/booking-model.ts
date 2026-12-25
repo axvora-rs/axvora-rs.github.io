@@ -29,5 +29,3 @@ export function bookingPhase(state: BookingState): BookingPhase {
     if (state.reservation) return state.requests > 1 ? "retry" : "booked"
     return state.requests ? "denied" : "open"
 }
-
-

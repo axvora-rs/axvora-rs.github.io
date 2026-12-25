@@ -23,7 +23,10 @@ export default function InstallLine() {
                 className="flex w-10 cursor-pointer items-center justify-center border-l text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
             >
                 {copied ? (
-                    <Check aria-hidden="true" className="size-3.5 text-signal motion-safe:animate-in motion-safe:zoom-in" />
+                    <Check
+                        aria-hidden="true"
+                        className="size-3.5 text-signal motion-safe:animate-in motion-safe:zoom-in"
+                    />
                 ) : (
                     <Copy aria-hidden="true" className="size-3.5" />
                 )}

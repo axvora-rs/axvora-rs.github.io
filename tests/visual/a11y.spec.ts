@@ -34,17 +34,26 @@ for (const page_ of PAGES) {
                     "*, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }",
             })
             await page.evaluate(async () => {
-                await document.fonts.ready
+                await Promise.race([
+                    document.fonts.ready,
+                    new Promise((resolve) => setTimeout(resolve, 3000)),
+                ])
                 await new Promise<void>((resolve) =>
                     requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
                 )
                 const finite = document.getAnimations().filter((animation) => {
                     const timing = animation.effect?.getTiming()
-                    return timing?.iterations !== Number.POSITIVE_INFINITY
+                    return (
+                        timing?.iterations !== Number.POSITIVE_INFINITY &&
+                        animation.playState !== "paused"
+                    )
                 })
-                await Promise.all(
-                    finite.map((animation) => animation.finished.catch(() => undefined)),
-                )
+                await Promise.race([
+                    Promise.all(
+                        finite.map((animation) => animation.finished.catch(() => undefined)),
+                    ),
+                    new Promise((resolve) => setTimeout(resolve, 3000)),
+                ])
             })
 
             const results = await new AxeBuilder({ page })

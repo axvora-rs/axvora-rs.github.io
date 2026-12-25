@@ -75,7 +75,10 @@ export default function Circuit({
                     />
                 </svg>
                 {modules.map((m, i) => (
-                    <motion.button layout="position" whileHover={{ x: 2 }} whileTap={{ scale: 0.98 }}
+                    <motion.button
+                        layout="position"
+                        whileHover={{ x: 2 }}
+                        whileTap={{ scale: 0.98 }}
                         type="button"
                         className="relative flex h-[52px] w-full cursor-pointer items-center justify-between border-b px-3 text-left text-sm hover:text-signal aria-pressed:text-signal"
                         key={m.id}
@@ -83,7 +86,10 @@ export default function Circuit({
                         onClick={() => choose(i)}
                     >
                         {i === active && (
-                            <motion.span layoutId="active-contract" className="absolute inset-y-3 left-0 w-0.5 bg-signal" />
+                            <motion.span
+                                layoutId="active-contract"
+                                className="absolute inset-y-3 left-0 w-0.5 bg-signal"
+                            />
                         )}
                         {m.name}
                         <span aria-hidden="true">{i === active ? "✓" : "→"}</span>
@@ -95,7 +101,10 @@ export default function Circuit({
                     {item.maturity} / contract
                 </p>
                 <p>{item.summary}</p>
-                <p className="mt-3"><strong>Your part. </strong>{responsibilities[item.id]}</p>
+                <p className="mt-3">
+                    <strong>Your part. </strong>
+                    {responsibilities[item.id]}
+                </p>
                 <details className="my-3" key={item.id}>
                     <summary className="cursor-pointer underline underline-offset-4">
                         Inspect dependencies and evidence

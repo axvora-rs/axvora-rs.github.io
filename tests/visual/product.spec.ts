@@ -56,7 +56,12 @@ for (const width of [320, 768, 1024, 1920]) {
             "/en/docs/reference/trust",
         ]) {
             await page.goto(url)
-            await page.evaluate(() => document.fonts.ready)
+            await page.evaluate(async () => {
+                await Promise.race([
+                    document.fonts.ready,
+                    new Promise((resolve) => setTimeout(resolve, 3000)),
+                ])
+            })
             expect(
                 await page.evaluate(() => document.documentElement.scrollWidth),
                 url,

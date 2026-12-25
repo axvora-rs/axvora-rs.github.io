@@ -79,8 +79,14 @@ function JourneyConnector({
                 fill="none"
                 style={{ pathLength: reduced ? 1 : pathLength }}
             />
-            <motion.circle cx="8" cy="14" r="10" fill="none" className="stroke-signal"
-                style={{ opacity: reduced ? 1 : reached }} />
+            <motion.circle
+                cx="8"
+                cy="14"
+                r="10"
+                fill="none"
+                className="stroke-signal"
+                style={{ opacity: reduced ? 1 : reached }}
+            />
             <motion.circle
                 cx="8"
                 cy="14"
@@ -138,7 +144,10 @@ export function Journey() {
                             </svg>
                             {name}
                             {stage === i && (
-                                <motion.span layoutId="journey-step" className="ml-auto font-mono text-xs">
+                                <motion.span
+                                    layoutId="journey-step"
+                                    className="ml-auto font-mono text-xs"
+                                >
                                     0{i + 1} / 07
                                 </motion.span>
                             )}
@@ -148,8 +157,13 @@ export function Journey() {
             </ol>
             <div aria-live="polite" className="min-h-24 border-t pt-4">
                 <AnimatePresence initial={false} mode="wait">
-                    <motion.p key={stage} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
+                    <motion.p
+                        key={stage}
+                        initial={{ opacity: 0, x: -6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.14 }}
+                    >
                         {steps[stage]?.[1]}
                     </motion.p>
                 </AnimatePresence>
@@ -161,7 +175,10 @@ export function Journey() {
 const attempts = [
     ["Guest", "Sign-in required. No waitlist records are read."],
     ["Member", "Members can see their own place. The full waitlist requires an instructor role."],
-    ["Other studio", "This instructor works at another studio. Reject the request before reading the list."],
+    [
+        "Other studio",
+        "This instructor works at another studio. Reject the request before reading the list.",
+    ],
     ["Instructor", "Return only the waitlist for the instructor’s own studio and assigned class."],
 ] as const
 
@@ -194,7 +211,10 @@ function BoundaryGate({
         [boundary.pending, 1],
     )
     return (
-        <motion.g transform={`translate(${x} 54)`} style={{ opacity: x > endpoint ? 0.45 : opacity }}>
+        <motion.g
+            transform={`translate(${x} 54)`}
+            style={{ opacity: x > endpoint ? 0.45 : opacity }}
+        >
             {children}
         </motion.g>
     )
@@ -206,7 +226,11 @@ export function Boundary() {
     const progress = useMotionValue(1)
     const endpoint = pass === attempts.length - 1 ? boundary.width : gateX(pass)
 
-    const marker = useTransform(progress, [0, 1], [5, endpoint === boundary.width ? endpoint - 5 : endpoint])
+    const marker = useTransform(
+        progress,
+        [0, 1],
+        [5, endpoint === boundary.width ? endpoint - 5 : endpoint],
+    )
 
     useEffect(() => {
         if (reduced) progress.jump(1)
@@ -217,7 +241,11 @@ export function Boundary() {
         progress.stop()
         setPass(next)
         progress.jump(reduced ? 1 : 0)
-        if (!reduced) void animate(progress, 1, { ...routeTransition, duration: 0.8 * endpoint / boundary.width })
+        if (!reduced)
+            void animate(progress, 1, {
+                ...routeTransition,
+                duration: (0.8 * endpoint) / boundary.width,
+            })
     }
     return (
         <div className="min-w-0">
@@ -240,17 +268,16 @@ export function Boundary() {
                     style={{ pathLength: reduced ? 1 : progress }}
                 />
                 {["Identity", "Role", "Studio", "List", "Rows"].map((n, i) => (
-                    <BoundaryGate
-                        key={n}
-                        index={i}
-                        endpoint={endpoint}
-                        progress={progress}
-                    >
+                    <BoundaryGate key={n} index={i} endpoint={endpoint} progress={progress}>
                         <path d="M0-46V26" strokeDasharray="2 3" stroke="currentColor" />
                         <circle
                             r="16"
                             stroke="currentColor"
-                            className={(pass === i || (pass === 3 && i === 4)) ? "fill-signal" : "fill-background"}
+                            className={
+                                pass === i || (pass === 3 && i === 4)
+                                    ? "fill-signal"
+                                    : "fill-background"
+                            }
                         />
                         <path
                             d={
@@ -263,7 +290,9 @@ export function Boundary() {
                             strokeWidth="2"
                             fill="none"
                             className={
-                                (i === pass || (pass === 3 && i === 4)) ? "stroke-signal-foreground" : "stroke-foreground"
+                                i === pass || (pass === 3 && i === 4)
+                                    ? "stroke-signal-foreground"
+                                    : "stroke-foreground"
                             }
                         />
                         <text
@@ -276,11 +305,15 @@ export function Boundary() {
                         </text>
                     </BoundaryGate>
                 ))}
-                <motion.path d="M-5 20H5L0 27Z" className="fill-signal"
-                    style={{ x: reduced ? endpoint - 5 : marker }} />
+                <motion.path
+                    d="M-5 20H5L0 27Z"
+                    className="fill-signal"
+                    style={{ x: reduced ? endpoint - 5 : marker }}
+                />
             </svg>
             <p className="text-sm text-muted-foreground mb-3">
-                Check the studio and class again in the database query. Test that a caller from another studio receives no names.
+                Check the studio and class again in the database query. Test that a caller from
+                another studio receives no names.
             </p>
             <p className="min-h-24" aria-live="polite">
                 <strong>{pass === 3 ? "Allow. " : "Deny. "}</strong>

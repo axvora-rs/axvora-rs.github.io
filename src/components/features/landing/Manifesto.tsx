@@ -79,8 +79,16 @@ export default function Manifesto() {
                 </p>
             </div>
             <h3 className="manifesto-signature font-display leading-none tracking-tight">
-                <span className="block overflow-clip"><span className="editorial-reveal block">{PRIMARY_STATEMENTS.campaign.line1}</span></span>
-                <span className="block overflow-clip"><em className="editorial-reveal block text-signal">{PRIMARY_STATEMENTS.campaign.line2}</em></span>
+                <span className="block overflow-clip">
+                    <span className="editorial-reveal block">
+                        {PRIMARY_STATEMENTS.campaign.line1}
+                    </span>
+                </span>
+                <span className="block overflow-clip">
+                    <em className="editorial-reveal block text-signal">
+                        {PRIMARY_STATEMENTS.campaign.line2}
+                    </em>
+                </span>
             </h3>
         </section>
     )

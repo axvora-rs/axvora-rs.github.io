@@ -98,13 +98,21 @@ function Command({ command }: { command: string }) {
         <div className="mt-6 border-y py-4">
             <div className="flex items-center justify-between gap-3">
                 <span className="mono-label text-muted-foreground">Cargo features</span>
-                <motion.button type="button" onClick={() => void copy(command)}
-                    {...controlFeedback} className="cursor-pointer py-2 text-sm text-signal">
+                <motion.button
+                    type="button"
+                    onClick={() => void copy(command)}
+                    {...controlFeedback}
+                    className="cursor-pointer py-2 text-sm text-signal"
+                >
                     <span aria-live="polite">{copied ? "Copied ✓" : "Copy command"}</span>
                 </motion.button>
             </div>
-            <pre className="whitespace-pre-wrap break-all text-sm"><code>{command}</code></pre>
-            {error && <p role="status">Copy failed. Select the command above to copy it manually.</p>}
+            <pre className="whitespace-pre-wrap break-all text-sm">
+                <code>{command}</code>
+            </pre>
+            {error && (
+                <p role="status">Copy failed. Select the command above to copy it manually.</p>
+            )}
         </div>
     )
 }
@@ -118,9 +126,14 @@ export default function Ideas({ wiring }: { wiring: Wiring }) {
     const preset = idea.groups.split(" ")
     const enabled = custom ?? preset
     const modules = CAPABILITY_INPUT.filter((item) => enabled.includes(item.id))
-    const active = Math.max(0, modules.findIndex((m) => m.id === focus))
+    const active = Math.max(
+        0,
+        modules.findIndex((m) => m.id === focus),
+    )
     const features = [...new Set(modules.flatMap((m) => m.features))]
-    const command = features.length ? `cargo add axvora --features ${features.join(",")}` : "cargo add axvora"
+    const command = features.length
+        ? `cargo add axvora --features ${features.join(",")}`
+        : "cargo add axvora"
 
     function toggle(id: string) {
         const remove = enabled.includes(id)
@@ -130,9 +143,15 @@ export default function Ideas({ wiring }: { wiring: Wiring }) {
 
     return (
         <div>
-            <fieldset aria-label="Choose an application" className="flex flex-wrap gap-x-6 border-y">
+            <fieldset
+                aria-label="Choose an application"
+                className="flex flex-wrap gap-x-6 border-y"
+            >
                 {ideas.map((item, i) => (
-                    <motion.button key={item.name} type="button" aria-pressed={i === index}
+                    <motion.button
+                        key={item.name}
+                        type="button"
+                        aria-pressed={i === index}
                         className="relative cursor-pointer py-4 text-sm hover:text-signal aria-pressed:text-signal"
                         onClick={() => {
                             change(undefined)
@@ -142,8 +161,11 @@ export default function Ideas({ wiring }: { wiring: Wiring }) {
                     >
                         {item.name}
                         {index === i && (
-                            <motion.span layoutId="idea-switch" transition={interactiveSpring}
-                                className="absolute inset-x-0 bottom-0 h-0.5 bg-signal" />
+                            <motion.span
+                                layoutId="idea-switch"
+                                transition={interactiveSpring}
+                                className="absolute inset-x-0 bottom-0 h-0.5 bg-signal"
+                            />
                         )}
                     </motion.button>
                 ))}
@@ -152,35 +174,65 @@ export default function Ideas({ wiring }: { wiring: Wiring }) {
                 <div className="min-w-0">
                     <div className="scenario-brief" aria-live="polite">
                         <AnimatePresence mode="popLayout" initial={false}>
-                            <motion.div key={idea.name} initial={{ opacity: 0, y: 12 }}
-                                animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-                                transition={{ duration: 0.22 }}>
-                                <p className="mono-label text-signal">{idea.name} / {idea.verification}</p>
+                            <motion.div
+                                key={idea.name}
+                                initial={{ opacity: 0, y: 12 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.22 }}
+                            >
+                                <p className="mono-label text-signal">
+                                    {idea.name} / {idea.verification}
+                                </p>
                                 <h4 className="my-5 max-w-lg font-display text-4xl leading-tight tracking-tight">
                                     {idea.humanIdea}
                                 </h4>
-                                <p className="max-w-md leading-relaxed text-muted-foreground">{idea.businessProblem}</p>
-                                <p className="mt-4 max-w-md leading-relaxed"><strong>Your rule. </strong>{idea.yourPart}</p>
+                                <p className="max-w-md leading-relaxed text-muted-foreground">
+                                    {idea.businessProblem}
+                                </p>
+                                <p className="mt-4 max-w-md leading-relaxed">
+                                    <strong>Your rule. </strong>
+                                    {idea.yourPart}
+                                </p>
                             </motion.div>
                         </AnimatePresence>
                     </div>
-                    <motion.div layout="position" layoutId="shared-foundation" transition={interactiveSpring}>
+                    <motion.div
+                        layout="position"
+                        layoutId="shared-foundation"
+                        transition={interactiveSpring}
+                    >
                         <div className="mt-8 border-t pt-4">
                             <div className="flex items-center justify-between">
                                 <p className="mono-label">Build your foundation</p>
-                                <button type="button" disabled={!custom} onClick={() => change(undefined)}
-                                    className="cursor-pointer text-sm underline disabled:cursor-default disabled:opacity-50">
+                                <button
+                                    type="button"
+                                    disabled={!custom}
+                                    onClick={() => change(undefined)}
+                                    className="cursor-pointer text-sm underline disabled:cursor-default disabled:opacity-50"
+                                >
                                     Restore preset
                                 </button>
                             </div>
                             <p className="my-3 text-sm text-muted-foreground">
-                                Toggle capabilities to change the diagram and command. Choosing another product loads its preset.
+                                Toggle capabilities to change the diagram and command. Choosing
+                                another product loads its preset.
                             </p>
-                            <fieldset className="grid gap-x-5 sm:grid-cols-2" aria-label="Optional capabilities">
+                            <fieldset
+                                className="grid gap-x-5 sm:grid-cols-2"
+                                aria-label="Optional capabilities"
+                            >
                                 {CAPABILITY_INPUT.map((item) => (
-                                    <label key={item.id} className="flex min-h-11 cursor-pointer items-center gap-2 border-b py-2 text-sm">
-                                        <input type="checkbox" checked={enabled.includes(item.id)}
-                                            className="size-4 accent-signal" onChange={() => toggle(item.id)} />
+                                    <label
+                                        key={item.id}
+                                        className="flex min-h-11 cursor-pointer items-center gap-2 border-b py-2 text-sm"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={enabled.includes(item.id)}
+                                            className="size-4 accent-signal"
+                                            onChange={() => toggle(item.id)}
+                                        />
                                         {item.name}
                                     </label>
                                 ))}
@@ -193,14 +245,22 @@ export default function Ideas({ wiring }: { wiring: Wiring }) {
                         {idea.name} / {modules.length} selected
                     </p>
                     {modules.length ? (
-                        <Circuit active={active} choose={(slot) => inspect(modules[slot]?.id)}
-                            modules={modules} wiring={wiring} />
+                        <Circuit
+                            active={active}
+                            choose={(slot) => inspect(modules[slot]?.id)}
+                            modules={modules}
+                            wiring={wiring}
+                        />
                     ) : (
-                        <p>No optional groups selected. Add a capability to inspect its dependencies.</p>
+                        <p>
+                            No optional groups selected. Add a capability to inspect its
+                            dependencies.
+                        </p>
                     )}
                     {custom && (
                         <p className="mt-4 text-sm text-muted-foreground">
-                            This custom selection may not meet the product requirements. Check provider compatibility before use.
+                            This custom selection may not meet the product requirements. Check
+                            provider compatibility before use.
                         </p>
                     )}
                     <Command key={command} command={command} />
@@ -208,7 +268,10 @@ export default function Ideas({ wiring }: { wiring: Wiring }) {
                         {idea.verification === "Runnable HTTP example"
                             ? "The catalog runs without these extras."
                             : "Configure and test each provider in your own project."}{" "}
-                        <Link className="text-foreground underline underline-offset-4" href={idea.docsHref}>
+                        <Link
+                            className="text-foreground underline underline-offset-4"
+                            href={idea.docsHref}
+                        >
                             {idea.docsLabel}
                         </Link>
                     </p>
