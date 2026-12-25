@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import "@/styles/globals.css"
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import MotionProvider from "@/components/common/MotionProvider"
 import StructuredData from "@/components/common/StructuredData"
 import { ThemeProvider } from "@/components/common/ThemeProvider"
 import { BRAND } from "@/config/site"
@@ -16,22 +17,22 @@ const fontSans = Geist({
     variable: "--font-geist-sans",
     subsets: ["latin", "latin-ext"],
     display: "swap",
-    weight: ["300", "400", "500", "600"],
+    weight: ["300", "400", "500", "600", "700"],
     style: ["normal"],
 })
 
 const fontMono = Geist_Mono({
     variable: "--font-suse-mono",
     subsets: ["latin"],
-    weight: ["300", "400"],
+    weight: ["300", "400", "500"],
     style: ["normal"],
 })
 
-const serif = Instrument_Serif({
-    variable: "--font-instrument-serif",
-    subsets: ["latin"],
-    weight: ["400"],
-    style: ["normal", "italic"],
+const display = Space_Grotesk({
+    variable: "--font-space-grotesk",
+    subsets: ["latin", "latin-ext"],
+    weight: ["400", "500", "600", "700"],
+    style: ["normal"],
 })
 
 export function generateStaticParams() {
@@ -108,9 +109,9 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     return (
         <html
             lang={locale}
-            data-theme="vercel"
+            data-theme="raw-energy"
             suppressHydrationWarning
-            className={`${fontSans.variable} ${fontMono.variable} ${serif.variable} scrollbar-overlay`}
+            className={`${fontSans.variable} ${fontMono.variable} ${display.variable} scrollbar-overlay`}
             style={
                 {
                     "--code-bg-light": colors.light,
@@ -128,12 +129,14 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
                 <script
                     // biome-ignore lint/security/noDangerouslySetInnerHtml: static theme bootstrap must run before hydration
                     dangerouslySetInnerHTML={{
-                        __html: `document.documentElement.setAttribute("data-theme", localStorage.getItem("axvora-theme") || "vercel")`,
+                        __html: `document.documentElement.setAttribute("data-theme", localStorage.getItem("axvora-theme") || "raw-energy")`,
                     }}
                 />
                 <StructuredData />
-                <ThemeProvider attribute="class" enableSystem>
-                    <NextIntlClientProvider>{children}</NextIntlClientProvider>
+                <ThemeProvider attribute="class" enableSystem defaultTheme="dark">
+                    <MotionProvider>
+                        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+                    </MotionProvider>
                 </ThemeProvider>
             </body>
         </html>

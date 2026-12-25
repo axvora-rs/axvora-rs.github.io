@@ -10,15 +10,15 @@ updatedAt: "2026-12-19"
 
 ## Enable the capability
 
-```toml
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["security"] }
+```bash
+cargo add axvora --features security
 ```
 
 `security` combines `api`, `auth`, `authz`, `tenancy` and the host HTTP guard. Optional
 add-ons:
 
-```toml
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["auth-jwt", "auth-oidc-http", "session", "csrf"] }
+```bash
+cargo add axvora --features auth-jwt,auth-oidc-http,session,csrf
 ```
 
 | Feature | Adds |

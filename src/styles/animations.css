@@ -147,7 +147,7 @@
 }
 
 @utility a-gradient-pan {
-    background: linear-gradient(115deg, #6031ff, #4599ff, #f5c2d8, #6031ff);
+    background: linear-gradient(115deg, var(--signal), var(--muted), var(--signal));
     background-size: 200% 200%;
     animation: kf-gradient-pan 6s ease infinite;
 }

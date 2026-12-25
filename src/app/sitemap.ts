@@ -7,7 +7,7 @@ export const dynamic = "force-static"
 
 const BASE_URL = getSiteUrl()
 
-const STATIC_PATHS = ["", "/docs"] as const
+const STATIC_PATHS = ["", "/docs", "/foundation"] as const
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const staticEntries = routing.locales.flatMap((locale) =>

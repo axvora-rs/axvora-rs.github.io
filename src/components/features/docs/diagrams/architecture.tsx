@@ -209,7 +209,7 @@ export function ProviderMapDiagram() {
                         key={row.capability}
                         className="grid gap-2 py-2.5 @lg:grid-cols-[7rem_1fr] @lg:items-start @lg:gap-3"
                     >
-                        <span className="font-mono text-[11px] text-muted-foreground">
+                        <span className="font-mono text-meta text-muted-foreground">
                             {row.capability}
                         </span>
                         <ul className="flex flex-wrap gap-1.5">

@@ -36,7 +36,7 @@ export default function ListItem({
             )}
         >
             {activeItem && !sideLine && (
-                <span className="h-full w-[calc(100%+0.8rem)] -ml-[0.4rem] absolute -z-1 inset-0 rounded-sm bg-muted" />
+                <span className="h-full w-[calc(100%+0.8rem)] -ml-1.5 absolute -z-1 inset-0 rounded-sm bg-muted" />
             )}
 
             <Link

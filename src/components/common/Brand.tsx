@@ -10,16 +10,16 @@ type BrandProps = {
 
 export default function Brand({ className, version }: BrandProps) {
     return (
-        <span className={cn("flex w-fit items-center gap-x-1.5", className)}>
-            <Logo />
+        <span className={cn("flex w-fit items-center gap-x-2", className)}>
+            <Logo className="text-signal" />
 
-            <p className="font-display text-xl whitespace-nowrap">
+            <p className="font-display text-lg font-bold whitespace-nowrap uppercase tracking-brand-token">
                 {BRAND}
-                <sup>&reg;</sup>
+                <sup className="text-[0.5em]">&reg;</sup>
             </p>
 
             {version ? (
-                <span className="text-muted-foreground font-display text-xl">({version})</span>
+                <span className="text-muted-foreground font-mono text-xs">({version})</span>
             ) : null}
         </span>
     )

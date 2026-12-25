@@ -16,6 +16,7 @@ const SEMVER = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/
 const packageSchema = z.strictObject({
     name: z.string().min(1),
     version: z.string().regex(SEMVER),
+    publishable: z.boolean(),
     features: z.array(z.string()),
     dependencies: z.array(z.string()),
 })
@@ -85,6 +86,9 @@ export const ECOSYSTEM = artifactSchema.parse(artifact)
 
 const problems: string[] = []
 const repositoryNames = new Set<string>()
+const scopedPackages = new Set<string>()
+const privateNames = new Set<string>()
+const ambiguous = new Set<string>()
 const packageOwners = new Map<string, string>()
 
 for (const repository of ECOSYSTEM.repositories) {
@@ -93,7 +97,15 @@ for (const repository of ECOSYSTEM.repositories) {
     }
     repositoryNames.add(repository.name)
     for (const cargoPackage of repository.packages) {
+        const key = repository.name + "/" + cargoPackage.name
+        if (scopedPackages.has(key)) problems.push("duplicate Cargo package " + key)
+        scopedPackages.add(key)
         const owner = packageOwners.get(cargoPackage.name)
+        if (!cargoPackage.publishable && privateNames.has(cargoPackage.name)) {
+            ambiguous.add(cargoPackage.name)
+            continue
+        }
+        if (!cargoPackage.publishable) privateNames.add(cargoPackage.name)
         if (owner) {
             problems.push(
                 `duplicate Cargo package ${cargoPackage.name} in ${owner} and ${repository.name}`,
@@ -103,11 +115,13 @@ for (const repository of ECOSYSTEM.repositories) {
     }
 }
 
+for (const name of ambiguous) packageOwners.delete(name)
+
 const computedTotals = {
     repositories: ECOSYSTEM.repositories.length,
     workspaces: ECOSYSTEM.repositories.filter((repository) => repository.packages.length > 0)
         .length,
-    packages: packageOwners.size,
+    packages: scopedPackages.size,
 }
 for (const key of ["repositories", "workspaces", "packages"] as const) {
     if (ECOSYSTEM.totals[key] !== computedTotals[key]) {
@@ -139,7 +153,7 @@ if (problems.length > 0) {
 
 export const REPOSITORIES = ECOSYSTEM.repositories
 export const TARGET_ORG = ECOSYSTEM.provenance.manifest.target_org
-export const PACKAGE_COUNT = packageOwners.size
+export const PACKAGE_COUNT = scopedPackages.size
 export const WORKSPACE_COUNT = computedTotals.workspaces
 
 export function cargoPackage(name: string): CargoPackage | undefined {

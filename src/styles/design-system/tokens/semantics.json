@@ -1,0 +1,258 @@
+{
+    "dark": {
+        "color": {
+            "canvas": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "surface": {
+                "$value": "{color.carbon}",
+                "$type": "color"
+            },
+            "surfaceElevated": {
+                "$value": "{color.graphite}",
+                "$type": "color"
+            },
+            "textPrimary": {
+                "$value": "{color.ice}",
+                "$type": "color"
+            },
+            "textSecondary": {
+                "$value": "{color.mineral}",
+                "$type": "color"
+            },
+            "textMuted": {
+                "$value": "{color.ash}",
+                "$type": "color"
+            },
+            "actionPrimary": {
+                "$value": "{color.volt}",
+                "$type": "color"
+            },
+            "actionPrimaryForeground": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "actionHover": {
+                "$value": "{color.accentDark}",
+                "$type": "color"
+            },
+            "secondary": {
+                "$value": "{color.graphite}",
+                "$type": "color"
+            },
+            "sidebarSurface": {
+                "$value": "{color.carbon}",
+                "$type": "color"
+            },
+            "borderDefault": {
+                "$value": "{color.carbonBorder}",
+                "$type": "color"
+            },
+            "borderStrong": {
+                "$value": "{color.graphiteBorder}",
+                "$type": "color"
+            },
+            "input": {
+                "$value": "{color.graphiteBorder}",
+                "$type": "color"
+            },
+            "focus": {
+                "$value": "{color.volt}",
+                "$type": "color"
+            },
+            "signal": {
+                "$value": "{color.volt}",
+                "$type": "color"
+            },
+            "signalForeground": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "signalInverse": {
+                "$value": "{color.signalLight}",
+                "$type": "color"
+            },
+            "statusSuccess": {
+                "$value": "{color.successDark}",
+                "$type": "color"
+            },
+            "statusSuccessForeground": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "statusWarning": {
+                "$value": "{color.warningDark}",
+                "$type": "color"
+            },
+            "statusWarningForeground": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "statusError": {
+                "$value": "{color.errorDark}",
+                "$type": "color"
+            },
+            "statusErrorForeground": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "statusInfo": {
+                "$value": "{color.infoDark}",
+                "$type": "color"
+            },
+            "statusInfoForeground": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "chart1": {
+                "$value": "{color.volt}",
+                "$type": "color"
+            },
+            "chart2": {
+                "$value": "{color.mineral}",
+                "$type": "color"
+            },
+            "chart3": {
+                "$value": "{color.ash}",
+                "$type": "color"
+            },
+            "chart4": {
+                "$value": "{color.chartNeutralDark}",
+                "$type": "color"
+            },
+            "chart5": {
+                "$value": "{color.ice}",
+                "$type": "color"
+            }
+        }
+    },
+    "light": {
+        "color": {
+            "canvas": {
+                "$value": "{color.ice}",
+                "$type": "color"
+            },
+            "surface": {
+                "$value": "{color.cardLight}",
+                "$type": "color"
+            },
+            "surfaceElevated": {
+                "$value": "{color.white}",
+                "$type": "color"
+            },
+            "textPrimary": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "textSecondary": {
+                "$value": "{color.mutedTextLight}",
+                "$type": "color"
+            },
+            "textMuted": {
+                "$value": "{color.mutedTextLight}",
+                "$type": "color"
+            },
+            "actionPrimary": {
+                "$value": "{color.volt}",
+                "$type": "color"
+            },
+            "actionPrimaryForeground": {
+                "$value": "{color.void}",
+                "$type": "color"
+            },
+            "actionHover": {
+                "$value": "{color.accentLight}",
+                "$type": "color"
+            },
+            "secondary": {
+                "$value": "{color.secondaryLight}",
+                "$type": "color"
+            },
+            "sidebarSurface": {
+                "$value": "{color.surfaceLight}",
+                "$type": "color"
+            },
+            "borderDefault": {
+                "$value": "{color.borderLight}",
+                "$type": "color"
+            },
+            "borderStrong": {
+                "$value": "{color.inputLight}",
+                "$type": "color"
+            },
+            "input": {
+                "$value": "{color.inputLight}",
+                "$type": "color"
+            },
+            "focus": {
+                "$value": "{color.signalLight}",
+                "$type": "color"
+            },
+            "signal": {
+                "$value": "{color.signalLight}",
+                "$type": "color"
+            },
+            "signalForeground": {
+                "$value": "{color.ice}",
+                "$type": "color"
+            },
+            "signalInverse": {
+                "$value": "{color.volt}",
+                "$type": "color"
+            },
+            "statusSuccess": {
+                "$value": "{color.successLight}",
+                "$type": "color"
+            },
+            "statusSuccessForeground": {
+                "$value": "{color.white}",
+                "$type": "color"
+            },
+            "statusWarning": {
+                "$value": "{color.warningLight}",
+                "$type": "color"
+            },
+            "statusWarningForeground": {
+                "$value": "{color.white}",
+                "$type": "color"
+            },
+            "statusError": {
+                "$value": "{color.errorLight}",
+                "$type": "color"
+            },
+            "statusErrorForeground": {
+                "$value": "{color.white}",
+                "$type": "color"
+            },
+            "statusInfo": {
+                "$value": "{color.infoLight}",
+                "$type": "color"
+            },
+            "statusInfoForeground": {
+                "$value": "{color.white}",
+                "$type": "color"
+            },
+            "chart1": {
+                "$value": "{color.signalLight}",
+                "$type": "color"
+            },
+            "chart2": {
+                "$value": "{color.mutedTextLight}",
+                "$type": "color"
+            },
+            "chart3": {
+                "$value": "{color.chartNeutralLight}",
+                "$type": "color"
+            },
+            "chart4": {
+                "$value": "{color.chartNeutralPale}",
+                "$type": "color"
+            },
+            "chart5": {
+                "$value": "{color.chartNeutralMid}",
+                "$type": "color"
+            }
+        }
+    }
+}

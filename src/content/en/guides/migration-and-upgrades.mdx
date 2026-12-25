@@ -32,10 +32,7 @@ There are independent version lines:
 
 Published `axvora` versions on crates.io: {(CRATE_PUBLICATIONS.find((crate) => crate.name === "axvora")?.versions ?? []).map((version) => version.version).join(", ")}.
 
-The workspace line is not yet published to crates.io under {FRAMEWORK_VERSION}, so a
-bare crates.io version requirement for it does not resolve. Depend on the pinned git
-revision (see [Installation](/docs/getting-started/installation)) or on the
-published crates.io line, and treat the two as different builds.
+Use the [registry installation](/docs/getting-started/installation) unless you need a specific source revision.
 
 ## Moving to a newer pinned revision
 

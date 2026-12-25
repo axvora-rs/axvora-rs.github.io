@@ -62,6 +62,7 @@ const rawCargoMetadataSchema = z.object({
         z.object({
             name: z.string().min(1),
             version: z.string().min(1),
+            publish: z.array(z.string()).nullable(),
             features: z.record(z.string(), z.array(z.string())),
             dependencies: z.array(z.object({ name: z.string().min(1) })),
         }),
@@ -73,6 +74,7 @@ type Manifest = z.infer<typeof manifestSchema>
 type PackageRecord = {
     name: string
     version: string
+    publishable: boolean
     features: string[]
     dependencies: string[]
 }
@@ -221,6 +223,7 @@ function readPackages(name: string, directory: string): PackageRecord[] {
         .map((pkg) => ({
             name: pkg.name,
             version: pkg.version,
+            publishable: pkg.publish?.length !== 0,
             features: Object.keys(pkg.features).sort(),
             dependencies: [
                 ...new Set(

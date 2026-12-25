@@ -115,9 +115,11 @@ describe("cargo metadata integrity", () => {
         }
     })
 
-    it("has no duplicate package names", () => {
+    it("keeps publishable names unique globally and private names unique per workspace", () => {
         const names = CARGO_METADATA.repositories.flatMap((repository) =>
-            repository.packages.map((cargoPackage) => cargoPackage.name),
+            repository.packages.map((pkg) =>
+                pkg.publishable ? pkg.name : repository.name + "/" + pkg.name,
+            ),
         )
         expect(new Set(names).size).toBe(names.length)
         expect(PACKAGE_COUNT).toBe(names.length)

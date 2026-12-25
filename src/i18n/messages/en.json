@@ -24,6 +24,9 @@
         "contribute": "Contribute"
     },
     "common": {
+        "builders": "AI Builders",
+        "trust": "Trust",
+        "foundation": "Foundation",
         "docs": "Docs",
         "copied": "Copied",
         "new": "New",
@@ -34,7 +37,7 @@
         }
     },
     "metadata": {
-        "title": "Axvora — The composable application framework for Rust",
-        "description": "Axvora is a modular, async-first application framework built on Rust, Axum and Tokio. Start small, compose capabilities, and deploy on your terms."
+        "title": "AXVORA — A foundation for human ambition",
+        "description": "An open-source Rust application foundation for developers and AI-assisted creators. Reuse common infrastructure so you can build what makes your application different."
     }
 }

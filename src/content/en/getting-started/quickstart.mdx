@@ -12,40 +12,21 @@ A minimal Axvora application needs one HTTP service and a composition root. The
 `example-minimal` in the integration repository is the smallest working version:
 
 ```rust title="examples/minimal/src/main.rs"
-use axvora::{
-    AxvoraBuilder, HttpService, Service, ServiceDescriptor, ServiceId,
-    axum::{Router, routing::get},
-};
-
-struct HelloService;
-
-#[async_trait::async_trait]
-impl Service for HelloService {
-    fn descriptor(&self) -> ServiceDescriptor {
-        let id =
-            ServiceId::new("hello").unwrap_or_else(|error| panic!("static id is valid: {error}"));
-        ServiceDescriptor::new(id, env!("CARGO_PKG_VERSION"))
-    }
-}
-
-impl HttpService for HelloService {
-    fn router(&self) -> Router {
-        Router::new().route("/hello", get(|| async { "hello from AXVORA" }))
-    }
-}
+use axvora::AxvoraBuilder;
+use axvora_service_catalog::CatalogService;
 
 #[tokio::main]
 async fn main() -> Result<(), axvora::HostError> {
     AxvoraBuilder::new()
         .application_name("minimal")
-        .register_http(HelloService)
+        .register_http(CatalogService::new())
         .build()?
         .run()
         .await
 }
 ```
 
-`HelloService` serves `GET /hello`. The framework side is only three steps:
+`CatalogService` serves `GET /catalog`. The framework side is only three steps:
 
 - `AxvoraBuilder::new()` creates the composition root.
 - `register_http` adds a service and its Axum router.
@@ -54,19 +35,24 @@ async fn main() -> Result<(), axvora::HostError> {
 
 ## Run it
 
+Install Git and Rust 1.94 or newer with Cargo. Start in an empty directory.
+
 ```bash
 git clone https://github.com/axvora-rs/integration
 cd integration
-cargo run -p example-minimal
+cargo run --locked -p example-minimal
 ```
 
 ```bash
-curl http://localhost:3000/hello
+# In a second terminal, expect: catalog service
+curl http://localhost:3000/catalog
 curl http://localhost:3000/health/live
 ```
 
 The application runs without a database, broker or Docker. The default listener is
 `127.0.0.1:3000`; override it with `AXVORA_LISTEN_ADDR`.
+
+Open [the catalog router](https://github.com/axvora-rs/integration/blob/master/services/catalog/src/lib.rs). Change `catalog service` to a class name, restart the command and request `/catalog` again. Restore the original response before running the sample tests.
 
 ## Write your own service
 

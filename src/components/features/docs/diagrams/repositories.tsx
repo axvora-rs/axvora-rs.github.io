@@ -22,7 +22,7 @@ export function RepositoryMapDiagram() {
                                         >
                                             <span className="flex items-baseline justify-between gap-2 font-mono text-xs">
                                                 <span>{repository.name}</span>
-                                                <span className="text-[10px] text-muted-foreground">
+                                                <span className="text-micro text-muted-foreground">
                                                     <span className="sr-only">crates: </span>
                                                     {repository.crates.length > 0
                                                         ? String(repository.crates.length).padStart(
@@ -32,7 +32,7 @@ export function RepositoryMapDiagram() {
                                                         : "–"}
                                                 </span>
                                             </span>
-                                            <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                                            <span className="mt-0.5 block text-micro text-muted-foreground">
                                                 {repository.role}
                                             </span>
                                         </Node>
@@ -44,7 +44,7 @@ export function RepositoryMapDiagram() {
                 ))}
             </div>
 
-            <p className="mt-4 font-mono text-[10px] text-muted-foreground">
+            <p className="mt-4 font-mono text-micro text-muted-foreground">
                 cargo metadata · {WORKSPACE_COUNT} workspaces · {PACKAGE_COUNT} packages
             </p>
 

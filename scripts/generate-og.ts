@@ -6,7 +6,7 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
-import { DOCS_VERSION } from "../src/lib/versions"
+import { PUBLISHED_FRAMEWORK_VERSION } from "../src/lib/versions"
 
 const OUT = resolve(import.meta.dir, "../public/og.png")
 const CHROME =
@@ -21,28 +21,28 @@ const html = `<!doctype html>
 <meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; }
   body {
     position: relative;
     overflow: hidden;
-    background: #f8f5ef;
-    color: #1c1a17;
-    font-family: "Instrument Serif", Georgia, serif;
+    background: #050605;
+    color: #F4F7F2;
+    font-family: "Space Grotesk", sans-serif;
   }
   .grid {
     position: absolute; inset: 0;
     background-image:
-      linear-gradient(to right, #e6e1d6 1px, transparent 1px),
-      linear-gradient(to bottom, #e6e1d6 1px, transparent 1px);
+      linear-gradient(to right, #242923 1px, transparent 1px),
+      linear-gradient(to bottom, #242923 1px, transparent 1px);
     background-size: 32px 32px;
     mask-image: radial-gradient(ellipse 80% 90% at 20% 10%, #000 30%, transparent 100%);
   }
   .glow {
     position: absolute; width: 520px; height: 520px; right: -120px; top: -180px;
-    border-radius: 999px; background: #c24a1e; opacity: .12; filter: blur(90px);
+    background: #BFFF00; opacity: .10; filter: blur(90px);
   }
   .frame {
     position: relative; display: flex; flex-direction: column; justify-content: space-between;
@@ -51,25 +51,25 @@ const html = `<!doctype html>
   header { display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 14px; }
   .brand svg { width: 34px; height: 34px; }
-  .brand b { font-weight: 400; font-size: 34px; letter-spacing: -.02em; }
+  .brand b { font-weight: 700; text-transform: uppercase; letter-spacing: .18em; font-size: 34px; letter-spacing: -.02em; }
   .brand sup { font-size: 14px; vertical-align: super; }
   .meta {
     font-family: "Geist Mono", ui-monospace, monospace; font-size: 15px;
-    letter-spacing: .14em; text-transform: uppercase; color: #6b665e;
+    letter-spacing: .14em; text-transform: uppercase; color: #9EA69A;
     display: flex; align-items: center; gap: 12px;
   }
-  .meta i { width: 8px; height: 8px; background: #c24a1e; display: inline-block; }
-  h1 { font-weight: 400; font-size: 132px; line-height: .94; letter-spacing: -.035em; }
-  h1 em { font-style: italic; color: #c24a1e; }
+  .meta i { width: 8px; height: 8px; background: #BFFF00; display: inline-block; }
+  h1 { font-weight: 700; font-size: 118px; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; }
+  h1 em { font-style: normal; color: #BFFF00; }
   h1 span { display: block; }
-  h1 .second { color: #3c3833; }
+  h1 .second { color: #9EA69A; }
   footer {
     display: flex; align-items: flex-end; justify-content: space-between;
-    border-top: 1px solid #ddd7ca; padding-top: 22px;
+    border-top: 1px solid #242923; padding-top: 22px;
     font-family: "Geist Mono", ui-monospace, monospace; font-size: 15px;
-    letter-spacing: .12em; text-transform: uppercase; color: #6b665e;
+    letter-spacing: .12em; text-transform: uppercase; color: #9EA69A;
   }
-  footer b { color: #1c1a17; font-weight: 500; }
+  footer b { color: #F4F7F2; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -78,17 +78,18 @@ const html = `<!doctype html>
   <div class="frame">
     <header>
       <div class="brand">
-        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#1c1a17" d="${LOGO_PATH}" /></svg>
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#BFFF00" d="${LOGO_PATH}" /></svg>
         <b>Axvora<sup>&reg;</sup></b>
       </div>
-      <div class="meta"><i></i> pre-1.0 &middot; v${DOCS_VERSION}</div>
+      <div class="meta"><i></i> pre-1.0 &middot; v${PUBLISHED_FRAMEWORK_VERSION}</div>
     </header>
     <h1>
-      <span>Build backends.</span>
-      <span class="second"><em>Compose</em> the rest.</span>
+      <span>Build more.</span>
+      <span class="second">Waste less.</span>
+      <span>Own everything.</span>
     </h1>
     <footer>
-      <span><b>Composable Rust application framework</b></span>
+      <span><b>An open-source foundation for Rust applications</b></span>
       <span>github.com/axvora-rs</span>
     </footer>
   </div>

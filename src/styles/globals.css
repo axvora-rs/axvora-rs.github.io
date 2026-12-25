@@ -2,16 +2,18 @@
 @import "tw-animate-css";
 @import "./utilities.css";
 @import "./animations.css";
+@import "./story.css";
 @import "./theme.css";
 @import "./arc-scope.css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
 
 @layer base {
     :root {
         color-scheme: light;
+        caret-color: var(--signal);
+        accent-color: var(--signal);
     }
 
     .dark {
@@ -19,25 +21,20 @@
     }
 
     * {
-        border-color: var(--color-theme-border);
-        outline-color: var(--color-ring);
         @apply border-border outline-ring/50;
     }
 
+    html {
+        @apply font-sans;
+    }
+
     body {
-        background-color: var(--color-bg);
-        color: var(--color-accent-1);
         @apply bg-background text-foreground;
     }
 
     ::selection {
         background-color: var(--signal);
         color: var(--signal-foreground);
-    }
-
-    :root {
-        caret-color: var(--signal);
-        accent-color: var(--signal);
     }
 
     :focus-visible {
@@ -65,6 +62,16 @@
         font-weight: 300;
     }
 
+    /* RAW ENERGY: Space Grotesk display carries the voice; <em> emphasis
+       in headlines is signal colour (applied by the element), never faux italic. */
+    .font-display {
+        font-weight: 600;
+    }
+
+    .font-display em {
+        font-style: normal;
+    }
+
     .code-block-line code {
         counter-reset: line;
     }
@@ -81,7 +88,7 @@
         width: 1rem;
         margin-right: 1.5rem;
         text-align: right;
-        color: var(--color-accent-2);
+        color: var(--muted-foreground);
         opacity: 0.4;
         user-select: none;
         -webkit-user-select: none;
@@ -90,10 +97,6 @@
 
     .dark .code-block-line .line::before {
         opacity: 0.5;
-    }
-
-    html {
-        @apply font-sans;
     }
 }
 

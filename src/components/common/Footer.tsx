@@ -24,10 +24,14 @@ export default async function Footer() {
                     <div className="md:col-span-5">
                         <Brand version={DOCS_VERSION} />
                         <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                            The composable application framework for Rust. Build your domain,
-                            compose the infrastructure, keep the boundaries explicit.
+                            Build on an open-source Rust foundation. Choose your services, write
+                            your business rules and keep control of deployment.
                         </p>
-                        <div className="mt-6 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        <p className="mt-5 font-mono text-meta leading-relaxed tracking-caption-token uppercase">
+                            Unlimited ideas. Finite resources.{" "}
+                            <span className="text-signal">Engineer accordingly.</span>
+                        </p>
+                        <div className="mt-6 flex flex-wrap gap-2 font-mono text-micro uppercase tracking-wider text-muted-foreground">
                             {["Rust", "Axum", "Tokio", "Apache-2.0"].map((item) => (
                                 <span key={item} className="border bg-background/70 px-2 py-1">
                                     {item}
@@ -82,7 +86,7 @@ export default async function Footer() {
                                 className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                             />
                         </a>
-                        <p className="mt-4 max-w-[16rem] font-mono text-[10px] leading-relaxed text-muted-foreground">
+                        <p className="mt-4 max-w-64 font-mono text-micro leading-relaxed text-muted-foreground">
                             Pre-1.0. Capability maturity is documented per feature, not claimed
                             globally.
                         </p>
@@ -90,7 +94,7 @@ export default async function Footer() {
                 </div>
 
                 <div className="flex flex-col gap-4 border-t py-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-micro text-muted-foreground">
                         <span>
                             {year} {BRAND}
                         </span>

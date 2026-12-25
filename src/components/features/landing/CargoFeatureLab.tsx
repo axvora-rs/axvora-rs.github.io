@@ -51,7 +51,7 @@ ${flags.map((flag) => `    "${flag}",`).join("\n")}
                                 aria-checked={active}
                                 onClick={() => toggle(option.id)}
                                 className={cn(
-                                    "flex cursor-pointer items-center gap-2 border px-2.5 py-2 text-left font-mono text-[10px] transition-colors",
+                                    "flex cursor-pointer items-center gap-2 border px-2.5 py-2 text-left font-mono text-micro transition-colors",
                                     active
                                         ? "border-signal bg-signal-muted text-foreground"
                                         : "bg-background/40 text-muted-foreground hover:border-foreground/30 hover:text-foreground",
@@ -69,7 +69,7 @@ ${flags.map((flag) => `    "${flag}",`).join("\n")}
                                     {active && <Check className="size-2.5" />}
                                 </span>
                                 <span className="min-w-0 flex-1 truncate">{option.label}</span>
-                                <span className="text-[9px] text-muted-foreground">
+                                <span className="text-nano text-muted-foreground">
                                     {option.flag}
                                 </span>
                             </button>
@@ -79,7 +79,7 @@ ${flags.map((flag) => `    "${flag}",`).join("\n")}
             </fieldset>
 
             <div aria-live="polite" aria-atomic="true" className="min-w-0 border bg-background">
-                <div className="flex h-9 items-center justify-between border-b px-3 font-mono text-[11px] text-muted-foreground">
+                <div className="flex h-9 items-center justify-between border-b px-3 font-mono text-meta text-muted-foreground">
                     <span>Cargo.toml</span>
                     <button
                         type="button"
@@ -94,11 +94,11 @@ ${flags.map((flag) => `    "${flag}",`).join("\n")}
                         )}
                     </button>
                 </div>
-                <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed">
+                <pre className="overflow-x-auto p-4 font-mono text-meta leading-relaxed">
                     <code>{manifest}</code>
                 </pre>
             </div>
-            <p className="font-mono text-[9px] leading-relaxed text-muted-foreground">
+            <p className="font-mono text-nano leading-relaxed text-muted-foreground">
                 Flags mirror the published axvora facade. No features are enabled by default.
             </p>
         </div>

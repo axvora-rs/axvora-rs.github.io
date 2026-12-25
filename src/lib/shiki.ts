@@ -18,7 +18,7 @@ export function highlightToHast(
         defaultColor: false,
         colorReplacements: {
             // Replace the background color of the dark theme.
-            "#24292e": "oklch(0.15 0.01 284.79)",
+            "#24292e": "oklch(0.1606 0.0053 145.3)",
             // GitHub Dark's comment grey is 4.07:1 on that darker panel;
             // lift it to the theme's readable muted tone for WCAG AA.
             "github-dark": {

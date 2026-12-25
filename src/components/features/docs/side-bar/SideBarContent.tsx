@@ -55,7 +55,7 @@ type FolderProps = NodeProps & {
 
 function defaultBadge(node: DocTree) {
     if (!node.tag) return null
-    return <span className="text-muted-foreground font-mono text-[10px]">{node.tag}</span>
+    return <span className="text-muted-foreground font-mono text-micro">{node.tag}</span>
 }
 
 function FileNode({ node, pathname, renderBadge }: NodeProps) {

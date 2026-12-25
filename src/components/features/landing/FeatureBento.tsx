@@ -14,11 +14,9 @@ import TopologyTabs from "./TopologyTabs"
 
 const TERMINAL_LINES: TerminalLine[] = [
     { kind: "command", text: "cargo run -p example-minimal" },
-    { kind: "command", text: "curl http://localhost:3000/hello" },
-    { kind: "output", text: "hello from AXVORA" },
+    { kind: "command", text: "curl http://localhost:3000/catalog" },
+    { kind: "output", text: "catalog service" },
     { kind: "comment", text: "# no database, broker or Docker" },
-    { kind: "command", text: "cargo run -p axvora-cli -- doctor" },
-    { kind: "comment", text: "# checks Cargo.toml, axvora.toml, service manifests" },
 ]
 
 type BentoCellProps = {
@@ -39,13 +37,13 @@ function BentoCell({ children, className, label, meta, note, footer }: BentoCell
             )}
         >
             {label && (
-                <header className="flex h-9 items-center justify-between gap-4 border-b px-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                <header className="flex h-9 items-center justify-between gap-4 border-b px-4 font-mono text-micro uppercase tracking-caption-token text-muted-foreground">
                     <span className="flex items-center gap-2">
                         <span aria-hidden="true" className="size-1 bg-signal/70" />
                         {label}
                     </span>
                     {meta && (
-                        <span className="text-[10px] normal-case tracking-normal text-muted-foreground">
+                        <span className="text-micro normal-case tracking-normal text-muted-foreground">
                             {meta}
                         </span>
                     )}
@@ -55,7 +53,7 @@ function BentoCell({ children, className, label, meta, note, footer }: BentoCell
             <div className={cn("min-w-0 flex-1", label ? "p-4 sm:p-5" : "")}>{children}</div>
 
             {note && (
-                <p className="border-t px-4 py-2.5 text-[11px] leading-snug text-muted-foreground">
+                <p className="border-t px-4 py-2.5 text-meta leading-snug text-muted-foreground">
                     {note}
                 </p>
             )}
@@ -67,7 +65,7 @@ function BentoCell({ children, className, label, meta, note, footer }: BentoCell
                             href={footer.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group/link inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+                            className="group/link inline-flex items-center gap-1.5 font-mono text-meta text-muted-foreground transition-colors hover:text-foreground"
                         >
                             {footer.label}
                             <ArrowUpRight
@@ -78,7 +76,7 @@ function BentoCell({ children, className, label, meta, note, footer }: BentoCell
                     ) : (
                         <Link
                             href={footer.href}
-                            className="group/link inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+                            className="group/link inline-flex items-center gap-1.5 font-mono text-meta text-muted-foreground transition-colors hover:text-foreground"
                         >
                             {footer.label}
                             <span

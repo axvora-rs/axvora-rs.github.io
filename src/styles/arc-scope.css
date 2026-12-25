@@ -41,5 +41,5 @@
     --leading-body: 1.45;
     --duration-fast: 150ms;
     --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-    --shadow-floating: 0 24px 64px -24px rgb(0 0 0 / 0.45);
+    --shadow-floating: 0 24px 64px -24px color-mix(in oklab, var(--primitive-color-void) 45%, transparent);
 }

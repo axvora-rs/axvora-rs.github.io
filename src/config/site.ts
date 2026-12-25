@@ -10,10 +10,11 @@ import { ORG_URL as GENERATED_ORG_URL, REPO_URL as GENERATED_REPO_URL } from "@/
 
 export const SITE = {
     brand: "Axvora",
-    description: "The composable application framework for Rust.",
+    description:
+        "An open-source Rust application foundation for developers and AI-assisted creators.",
     locale: "en_US",
     language: "en",
-    ogAlt: "Axvora - the composable application framework for Rust",
+    ogAlt: "AXVORA — You have the idea. AI helps you build it. AXVORA gives it a foundation.",
     fallbackUrl: "http://localhost:3000",
 } as const
 

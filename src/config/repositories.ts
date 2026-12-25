@@ -32,7 +32,7 @@ const PRESENTATION = z.array(presentationSchema).parse([
     { name: "ai", role: "providers + agents", group: "capabilities" },
     { name: "crypto", role: "crypto policy", group: "capabilities" },
     { name: "harness", role: "agent harness", group: "tooling" },
-    { name: "studio", role: "desktop studio", group: "tooling" },
+    { name: "studio", role: "local workbench", group: "tooling" },
     { name: "integration", role: "examples + checks", group: "examples" },
 ])
 

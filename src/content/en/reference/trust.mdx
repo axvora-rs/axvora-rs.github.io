@@ -1,0 +1,88 @@
+---
+title: Trust and evidence
+description: Inspect published AXVORA packages, repeat a test and understand the limits of provider and security evidence.
+icon: "Gauge"
+order: 1
+tags: ["Trust", "Security", "Releases", "SBOM", "Verification"]
+createdAt: "2026-12-25"
+updatedAt: "2026-12-25"
+---
+
+import { CRATE_PUBLICATIONS, PUBLICATION_CAPTURED_AT, REPOSITORY_PUBLICATIONS } from "@/config/publications"
+import { FRAMEWORK_VERSION, PUBLISHED_FRAMEWORK_VERSION, WORKSPACE_RELEASE_TAG } from "@/lib/versions"
+
+**Trust what you can verify.** Evidence over promises. A stronger foundation is a
+better starting point, not a substitute for application-specific security, and not
+an external certification.
+
+## What can I install?
+
+The [published framework](https://crates.io/crates/axvora) is **{PUBLISHED_FRAMEWORK_VERSION}**.
+Compare the source workspace **{FRAMEWORK_VERSION}** and [GitHub releases](https://github.com/axvora-rs/axvora/releases) (**{WORKSPACE_RELEASE_TAG}**).
+The snapshot below was captured on {PUBLICATION_CAPTURED_AT.slice(0,10)}.
+Review [upgrade steps](/docs/guides/migration-and-upgrades) before changing a lockfile.
+
+<details>
+<summary>Registry inventory ({CRATE_PUBLICATIONS.filter(c => c.found).length} published packages)</summary>
+<ul>{CRATE_PUBLICATIONS.filter(c => c.found).map(c => <li key={c.name}><a href={"https://crates.io/crates/" + c.name}>{c.name}</a> · {c.max_version}</li>)}</ul>
+</details>
+<details>
+<summary>Repository releases</summary>
+<ul>{REPOSITORY_PUBLICATIONS.map(r => <li key={r.name}><a href={r.url + "/releases"}>{r.name}</a> · {r.releases.filter(tag => !tag.draft && !tag.prerelease).at(-1)?.tag ?? "No stable release recorded"}</li>)}</ul>
+</details>
+
+## What has been tested?
+
+Start with the [provider and maturity ledger](/docs/reference/status-and-maturity).
+Implementation means code exists. Local tests can check behavior in isolation.
+Integration tests cross boundaries. A live test exercises a particular provider
+and configuration. None of these establishes operational reliability under your load.
+
+Run the [minimal HTTP test](https://github.com/axvora-rs/integration/tree/master/examples/minimal/tests)
+from a fresh directory with Git and Rust installed.
+
+```bash
+git clone https://github.com/axvora-rs/integration
+cd integration
+git rev-parse HEAD
+cargo test --locked -p example-minimal
+```
+
+The test starts a service, sends a request and checks shutdown. It says nothing
+about an external identity provider. For a second boundary, try the
+[tenant isolation exercise](/docs/guides/ai-builders). Run live tests only with
+disposable infrastructure. Ignored tests do not count as passing evidence.
+
+## Follow a live test
+
+The [newsfeed suite](https://github.com/axvora-rs/integration/blob/master/examples/newsfeed/tests/live_trust_chain.rs)
+takes an identity token through authorization and a database transaction.
+It tests wrong audiences, cross-tenant access, a reader attempting to publish
+and rollback after failure. The [release notes](https://github.com/axvora-rs/integration/releases)
+identify source versions. Review the suite’s token and database prerequisites
+before running it in an isolated test environment from the integration checkout.
+
+```bash
+cargo test --locked -p example-newsfeed --features postgres,oidc-http --test live_trust_chain -- --ignored --test-threads=1
+```
+
+This exercise covers selected OIDC and PostgreSQL paths. A complete browser
+login flow and a production deployment require their own verification.
+
+## What remains my responsibility?
+
+Review [security and tenancy](/docs/concepts/security-and-tenancy). Authenticate
+the caller, enforce permissions and tenant scope in your application and store,
+and test denied access. Check provider-specific failure modes and restore from
+a backup before relying on your deployment. No certification or compliance is implied.
+
+The release process records component inventories (SBOMs) and signed provenance.
+Coordinator-held signing keys limit what that evidence proves about the build
+environment. The registry snapshot does not verify signatures. Request the
+matching artifacts before relying on them for an audit.
+
+## Report a security issue
+
+Follow the [private reporting policy](https://github.com/axvora-rs/axvora/blob/master/SECURITY.md).
+Use GitHub’s private vulnerability report with the affected version, impact and
+a minimal reproduction. Keep sensitive details out of public issues.

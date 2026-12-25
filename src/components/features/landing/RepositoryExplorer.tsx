@@ -31,7 +31,7 @@ const REPOSITORIES: Record<string, { role: string; note: string }> = {
     ai: { role: "providers + agents", note: "Model providers, tools, MCP transports and agents." },
     crypto: { role: "crypto policy", note: "Cryptographic policy and key handling contracts." },
     harness: { role: "agent harness", note: "Agent harness for development workflows." },
-    studio: { role: "desktop studio", note: "Desktop studio; no GUI build is published yet." },
+    studio: { role: "local workbench", note: "Local web workbench, read-only by default." },
     integration: {
         role: "examples + verification",
         note: "Example applications and ecosystem verification tooling.",
@@ -103,7 +103,7 @@ export default function RepositoryExplorer() {
         <div className="flex min-w-0 flex-col gap-3">
             <div
                 data-arc-scope=""
-                className="max-h-[18rem] overflow-auto [mask-image:linear-gradient(to_bottom,#000_calc(100%-2.5rem),transparent)]"
+                className="max-h-72 overflow-auto [mask-image:linear-gradient(to_bottom,#000_calc(100%-2.5rem),transparent)]"
             >
                 <TreeView
                     nodes={NODES}
@@ -115,13 +115,13 @@ export default function RepositoryExplorer() {
             <div
                 aria-live="polite"
                 aria-atomic="true"
-                className="min-h-[4.5rem] border-l-2 border-signal bg-muted/30 px-3 py-2"
+                className="min-h-18 border-l-2 border-signal bg-muted/30 px-3 py-2"
             >
                 <div className="flex items-baseline justify-between gap-3">
-                    <p className="font-mono text-[11px] text-foreground">{selectedId}</p>
-                    <p className="mono-label !text-[9px] text-signal">{repository.role}</p>
+                    <p className="font-mono text-meta text-foreground">{selectedId}</p>
+                    <p className="mono-label !text-nano text-signal">{repository.role}</p>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-meta leading-relaxed text-muted-foreground">
                     {repository.note}
                 </p>
             </div>

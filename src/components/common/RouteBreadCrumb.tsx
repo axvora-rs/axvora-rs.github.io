@@ -28,7 +28,8 @@ export default function RouteBreadCrumb({
     const breadcrumbs = segments.map((seg, i) => {
         const href = `/${segments.slice(0, i + 1).join("/")}`
         return {
-            href: hrefOverrides[href] ?? href,
+            // Section folders have no index page in the static export.
+            href: hrefOverrides[href] ?? (i === 0 ? href : undefined),
             label: formatSegment(seg),
             isLast: i === segments.length - 1,
             isFirst: i === 0,
@@ -51,8 +52,10 @@ export default function RouteBreadCrumb({
                                 <span aria-current="page" className="text-foreground font-medium">
                                     {item.label}
                                 </span>
-                            ) : (
+                            ) : item.href ? (
                                 <Link href={item.href}>{item.label}</Link>
+                            ) : (
+                                <span>{item.label}</span>
                             )}
                         </li>
                     </React.Fragment>

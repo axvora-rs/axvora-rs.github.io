@@ -99,6 +99,31 @@ export default function CommandMenu({ anchors }: CommandMenuProps) {
                 icon: <FileCode2 className="size-4" aria-hidden="true" />,
                 href: "/docs/getting-started/installation",
             },
+            {
+                id: "foundation",
+                label: "Foundation",
+                description: "Compose Cargo features",
+                group: "Navigate",
+                href: "/foundation",
+                icon: <BookOpen />,
+            },
+            {
+                id: "builders",
+                label: "AI Builders",
+                description: "Harness · Codex · OpenCode",
+                group: "Navigate",
+                href: "/docs/guides/ai-builders",
+                keywords: ["harness", "agent"],
+                icon: <BookOpen />,
+            },
+            {
+                id: "trust",
+                label: "Trust and evidence",
+                description: "Publication inventory and security reporting",
+                group: "Navigate",
+                href: "/docs/reference/trust",
+                icon: <Gauge />,
+            },
             ...pageItems,
             {
                 id: "status",
@@ -166,8 +191,8 @@ export default function CommandMenu({ anchors }: CommandMenuProps) {
                 className="flex h-9 cursor-pointer items-center gap-2 border border-border bg-muted/30 px-2.5 text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-muted/60 hover:text-foreground max-sm:hidden"
             >
                 <Search aria-hidden="true" className="size-3.5" />
-                <span className="font-mono text-[11px]">Search</span>
-                <kbd className="flex items-center gap-0.5 border bg-background px-1 py-0.5 font-mono text-[10px] text-muted-foreground">
+                <span className="font-mono text-meta">Search</span>
+                <kbd className="flex items-center gap-0.5 border bg-background px-1 py-0.5 font-mono text-micro text-muted-foreground">
                     <CommandIcon aria-hidden="true" className="size-2.5" />
                     <span aria-hidden="true">K</span>
                 </kbd>

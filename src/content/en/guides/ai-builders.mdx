@@ -1,0 +1,131 @@
+---
+title: AI Builders
+description: Give your coding agent reusable capabilities, explicit contracts and verification workflows instead of reinventing infrastructure.
+icon: "Bot"
+order: 1
+tags: ["Harness", "Codex", "OpenCode", "AI", "Tenancy"]
+createdAt: "2026-12-25"
+updatedAt: "2026-12-25"
+---
+
+**AI can write code. Give it something better to build on.**
+
+Instead of repeatedly generating infrastructure, give your coding agent reusable
+capabilities, explicit contracts, relevant context and verification workflows.
+AI-assisted creators are ambitious builders. This guide respects that ambition
+while making foundations easier to compose.
+
+A customer directory needs a simple promise. When two companies use it, neither
+can see the other’s customers. Instead of asking an agent to invent a tenancy
+system, give it one rule to test against existing code.
+
+### Development journey
+
+1. Describe the business idea (two companies, private customer lists).
+2. Discover relevant capabilities (`tenancy`, authorization, service identity).
+3. Understand requirements in `spec.md` (CH-001).
+4. Compose infrastructure already declared in the reference app.
+5. Implement only the application-specific rule and tests.
+6. Verify with `cargo test` and topology checks.
+7. Prepare deployment responsibilities separately.
+8. Evolve by changing the requirement first, then regenerating the task.
+
+The **Harness** is a local CLI that reads project files. It can assemble a task
+without calling a model. Documented project adapters today: **Codex** and
+**OpenCode**. The [AI runtime](/docs/guides/ai-and-mcp) is a separate option for
+apps that call models themselves.
+
+## 1. Start with a working example
+
+Use Git, Cargo and Rust 1.94 or newer in a fresh directory. This uses the
+[Contract Hub source](https://github.com/axvora-rs/harness/tree/master/reference/contract-hub).
+This build enables the optional local MCP server for agent integration. Installing from source places the Harness binaries in your Cargo bin directory.
+
+```bash
+git clone https://github.com/axvora-rs/harness
+cd harness
+cargo install --path tools/harness --features mcp
+cd reference/contract-hub
+cargo test
+```
+
+Cargo may refresh the example lockfile. Review that change separately.
+If the tests fail, resolve the baseline before asking an agent to edit anything.
+
+## 2. Turn the idea into requirements
+
+Read `spec.md`. Requirement CH-001 covers customer names, ownership and listing.
+The specification already includes structured requirements. You write or review them.
+
+```bash
+axvora-harness spec check spec.md
+axvora-harness capability list
+axvora-harness capability show tenancy
+```
+
+## 3. Discover and compose
+
+Look at `.harness/capabilities.toml`, then compare the contracts with the
+dependencies in `Cargo.toml`. Contract Hub combines tenant checks, authorization,
+service identity and observability. Trace how the application passes a tenant
+to the customer store before adding new dependencies.
+
+**Catalog limit.** Listing a capability reads project declarations. Strict source
+verification fails here because the referenced crates are external to this
+standalone workspace. Check the dependency versions and run the tests.
+
+## 4. Give your agent one task
+
+Use the nearest release tag to select compatible entries.
+Run these commands in the same shell.
+
+```bash
+version=$(git describe --tags --abbrev=0)
+axvora-harness spec plan spec.md --version "${version#v}"
+axvora-harness spec tasks spec.md --version "${version#v}" --out .harness/context/tasks
+cat .harness/context/tasks/CH-001.md
+```
+
+Open this directory in Codex or OpenCode. Review the bundle for sensitive data
+before sharing it. Paste this task into your agent, or follow it yourself.
+
+```text
+Read .harness/context/tasks/CH-001.md and the customer listing tests.
+Trace the caller’s tenant from the handler to the store.
+Find or add a test with the same customer name in two tenants.
+Assert that each listing contains only its own records, including IDs.
+Reuse the existing tenant contracts. Keep unrelated code unchanged.
+Run cargo test and show me the diff, failures and remaining risks.
+```
+
+For optional project hooks, choose **one** adapter in a trusted working copy.
+Review the changes before opening the agent. These commands modify local configuration.
+
+```bash
+# Codex
+axvora-harness plugin install codex
+# Or OpenCode
+axvora-harness plugin install opencode
+```
+
+For optional tool integration see the [agent plugin setup](https://github.com/axvora-rs/harness/blob/master/docs/harness/agent-plugins.md).
+An agent may need permission to run commands. Keep credentials outside its context.
+
+## 5. Verify, prepare and evolve
+
+```bash
+cargo test
+axvora-harness topology check
+git status --short
+git diff
+```
+
+Inspect new files as well as tracked changes. Check for access denied by default,
+missing tenant context and cross-tenant reads. A topology check validates a
+description. It does not deploy your application. Review secrets, migrations,
+backups and recovery in the [deployment guide](/docs/guides/deployment).
+
+When the business adds shared accounts, change the requirement first. Regenerate
+the task and test both granted and revoked access. Focused context may reduce
+repeated generation. Measure total tokens, review time and rework before
+drawing conclusions about savings.

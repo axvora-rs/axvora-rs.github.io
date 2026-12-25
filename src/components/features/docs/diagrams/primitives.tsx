@@ -30,7 +30,7 @@ function Legend({ items }: { items: LegendItem[] }) {
             {items.map((item) => (
                 <li
                     key={item.label}
-                    className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground"
+                    className="flex items-center gap-2 font-mono text-micro text-muted-foreground"
                 >
                     <span aria-hidden="true" className={cn("size-2 border", SWATCH[item.swatch])} />
                     {item.label}
@@ -113,7 +113,7 @@ export function Node({ children, meta, tone = "default", className }: NodeProps)
         >
             <span className="block text-sm leading-snug">{children}</span>
             {meta ? (
-                <span className="mt-1 block font-mono text-[10px] leading-tight text-muted-foreground">
+                <span className="mt-1 block font-mono text-micro leading-tight text-muted-foreground">
                     {meta}
                 </span>
             ) : null}
@@ -131,7 +131,7 @@ export function Chip({ children, tone = "default", className }: ChipProps) {
     return (
         <span
             className={cn(
-                "inline-flex min-w-0 max-w-full items-center border bg-background px-2 py-1 font-mono text-[11px] leading-none text-muted-foreground [overflow-wrap:anywhere]",
+                "inline-flex min-w-0 max-w-full items-center border bg-background px-2 py-1 font-mono text-meta leading-none text-muted-foreground [overflow-wrap:anywhere]",
                 tone === "focal" && "border-signal bg-signal-muted text-foreground",
                 tone === "plain" && "border-transparent bg-transparent px-0",
                 className,
@@ -166,7 +166,7 @@ export function Zone({ label, meta, tone = "default", className, children }: Zon
             <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                 <span className="mono-label min-w-0 text-muted-foreground">{label}</span>
                 {meta ? (
-                    <span className="max-w-full break-words text-right font-mono text-[10px] text-muted-foreground">
+                    <span className="max-w-full break-words text-right font-mono text-micro text-muted-foreground">
                         {meta}
                     </span>
                 ) : null}
@@ -210,7 +210,7 @@ export function Connector({ label, tone = "default", className }: ConnectorProps
                 )}
             />
             {label ? (
-                <span className="my-0.5 break-words text-center font-mono text-[10px] text-muted-foreground">
+                <span className="my-0.5 break-words text-center font-mono text-micro text-muted-foreground">
                     {label}
                 </span>
             ) : null}
@@ -231,7 +231,7 @@ export function MergeRail({ label, className }: { label?: string; className?: st
                 <span className="absolute left-1/2 top-0 h-full w-px bg-border" />
             </div>
             {label ? (
-                <span className="my-0.5 break-words text-center font-mono text-[10px] text-muted-foreground">
+                <span className="my-0.5 break-words text-center font-mono text-micro text-muted-foreground">
                     {label}
                 </span>
             ) : null}
@@ -253,7 +253,7 @@ export function InlineConnector({ label, tone = "default", className }: Connecto
                 )}
             />
             {label ? (
-                <span className="min-w-0 break-words font-mono text-[10px] text-muted-foreground">
+                <span className="min-w-0 break-words font-mono text-micro text-muted-foreground">
                     {label}
                 </span>
             ) : null}
@@ -291,7 +291,7 @@ export function Sequence({ steps, start = 1 }: { steps: SequenceStep[]; start?: 
                         <div className="flex flex-col items-center">
                             <span
                                 className={cn(
-                                    "flex size-5 shrink-0 items-center justify-center border font-mono text-[10px] tabular-nums",
+                                    "flex size-5 shrink-0 items-center justify-center border font-mono text-micro tabular-nums",
                                     step.tone === "focal"
                                         ? "border-signal bg-signal-muted text-foreground"
                                         : "border-border text-muted-foreground",
@@ -309,7 +309,7 @@ export function Sequence({ steps, start = 1 }: { steps: SequenceStep[]; start?: 
                                 </p>
                             ) : null}
                             {step.branch ? (
-                                <p className="mt-1.5 break-words border-l border-dashed border-border pl-2 font-mono text-[10px] leading-relaxed text-muted-foreground">
+                                <p className="mt-1.5 break-words border-l border-dashed border-border pl-2 font-mono text-micro leading-relaxed text-muted-foreground">
                                     {step.branch}
                                 </p>
                             ) : null}

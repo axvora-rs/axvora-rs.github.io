@@ -67,14 +67,14 @@ function Process({
 }) {
     return (
         <div className={remote ? "border border-dashed p-2" : "border bg-muted/20 p-2"}>
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="mb-2 font-mono text-micro uppercase tracking-wider text-muted-foreground">
                 {label}
             </p>
             <div className="flex flex-col gap-1">
                 {services.map((service) => (
                     <div
                         key={service}
-                        className="border bg-background px-2 py-1.5 text-center font-mono text-[11px]"
+                        className="border bg-background px-2 py-1.5 text-center font-mono text-meta"
                     >
                         {service}
                     </div>

@@ -118,18 +118,19 @@ jobs:
                       git clone --quiet --filter=blob:none --no-checkout "https://github.com/axvora-rs/${name}.git" ".ecosystem/${name}"
                       git -C ".ecosystem/${name}" checkout --quiet "${revision}"
                   done <<'REVISIONS'
-                  axvora 82775849383f1adf7566e3bb0957bb2aeba3a918
-                  foundation 5cd1d413c697a669075f0461ce46e2abb640ce8c
-                  runtime 1ccad34262b84e9948ab53a65c02ef13c13afa5f
-                  data 439a6e0dd9bb9d3f99e1deeb5e1e445eae2217aa
-                  identity 51179a2ada2c8ed1b9ddc0b44e79778978840d29
-                  messaging 04c63944c846335e73527961a323a70cae9c72d0
-                  storage e4305babb26390a30f3824735b898a3e76cc419e
-                  enterprise e79aa59e40e9c1bd2227fb81bcfb77ee6946ffe4
-                  ai bc96aff4cf6e4074d264d51ee0772ec58fb04d05
-                  crypto 0c3c2026662e5a6d958f60879e532219f417cb1d
-                  harness 0ec9a8343c6b87e6517ccceec599643b224be7e9
-                  integration 0a97f34fc956e625b86399d2064010e823b24a17
+                  axvora 3fbfdf00efa882f579c539f00c39364a095188de
+                  foundation 740e63f71110591e518a2c8ad195ff0f9b701950
+                  runtime 8cfd712da5e0d79f8cf8181f847f48981e66355b
+                  data d6b178787609688133cc2622e85045fc4fc46873
+                  ai 508744bba09ba73c619764685a32496cc15444ef
+                  crypto 9f189c6d01b8401fdacfe5ef30057bbb2427ca6e
+                  identity bc8cac066ac6e2ea5967526843300674ef1be7d3
+                  messaging 6cfd32c1dc5249d7070d6cb58fe1cffc0ec02044
+                  storage 69506dcccd995c265746f514152bdd8b1f0e9d20
+                  enterprise 7b99e3f62e7b0c6e6a8e131f6c25fc8dab8efe6b
+                  harness dd2682450c4edaefea8b2247de6a6ac6e6d32e2e
+                  studio 9b99fd842df8c4c69413d4c6d95dd834f28dce1f
+                  integration b3b270cdc1a9b7535ef856527510bfcb77aebe6f
                   REVISIONS
             - name: Strict metadata validation
               env:
@@ -162,7 +163,7 @@ jobs:
             - name: Install Chromium
               run: bunx playwright install --with-deps chromium
             - name: Run Playwright (axe + network budgets, Chromium)
-              run: bunx playwright test a11y.spec.ts network-budget.spec.ts
+              run: bunx playwright test a11y.spec.ts network-budget.spec.ts product.spec.ts
             - name: Upload failure artifacts
               if: failure()
               uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

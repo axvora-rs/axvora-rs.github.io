@@ -1,0 +1,369 @@
+/**
+ * AXVORA story / cinematic motion language.
+ * Prefer CSS scroll-driven animations (ScrollTimeline / ViewTimeline).
+ * Every scene must remain complete under prefers-reduced-motion.
+ */
+
+@keyframes unfold {
+    from {
+        transform: translateY(98px);
+    }
+}
+
+@keyframes trace {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes scene-rise {
+    from {
+        opacity: 0.55;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scene-fade {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes depth-shift {
+    from {
+        transform: translateY(6%) scale(0.98);
+        opacity: 0.7;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes explode-y {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(var(--explode-y, -42px));
+    }
+}
+
+@keyframes kinetic-mask {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        clip-path: inset(0 0 -8% 0);
+    }
+}
+
+@keyframes progress-fill {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes headline-settle {
+    from {
+        transform: translateY(32px);
+        opacity: 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .kinetic-mask > span {
+        animation: headline-settle var(--motion-slow) var(--ease-expo-out) backwards;
+    }
+
+    .kinetic-mask + .kinetic-mask > span {
+        animation-delay: var(--motion-stagger);
+    }
+
+    .assembly {
+        transition:
+            transform var(--motion-duration-lg) var(--ease-expo-out),
+            opacity var(--motion-normal) var(--ease-out-quart);
+    }
+
+    .rail {
+        transition:
+            transform var(--motion-slow) var(--ease-in-out),
+            opacity var(--motion-normal) var(--ease-out-quart);
+    }
+
+    .draw-route {
+        stroke-dasharray: 1;
+        animation: trace var(--motion-normal) var(--ease-out-quart) backwards;
+    }
+
+    .route-reply {
+        animation-delay: var(--motion-duration-sm);
+    }
+
+    .scene {
+        transform-origin: center top;
+    }
+
+    .scene-kicker {
+        letter-spacing: 0.08em;
+    }
+
+    @supports (animation-timeline: view()) {
+        .scene-rise {
+            animation: scene-rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        .scene-fade {
+            animation: scene-fade linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        .scene-depth {
+            animation: depth-shift linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 35%;
+        }
+
+        .scene-kinetic {
+            animation: kinetic-mask linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 25%;
+        }
+    }
+}
+
+/* Sticky scroll scenes (Motion-driven stages; static stack on small screens) */
+.scroll-scene,
+.foundation-scene {
+    position: relative;
+    min-height: 200svh;
+}
+
+.scroll-stage,
+.foundation-stage {
+    position: sticky;
+    top: var(--spacing-nav-h);
+    min-height: calc(100svh - var(--spacing-nav-h));
+    display: grid;
+    align-content: center;
+    padding-block: 1rem;
+}
+
+.scroll-stage,
+.foundation-camera {
+    perspective: var(--scene-perspective);
+}
+
+.foundation-layer {
+    transform-style: preserve-3d;
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    .scroll-scene,
+    .foundation-scene {
+        min-height: auto;
+    }
+
+    .scroll-stage,
+    .foundation-stage {
+        position: relative;
+        min-height: auto;
+    }
+}
+
+/* Line-mask wrappers for kinetic typography */
+.kinetic-mask {
+    display: block;
+    overflow: hidden;
+}
+
+@keyframes editorial-reveal {
+    from {
+        transform: translateY(0.65em);
+        opacity: 0.9;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .manifesto-beat,
+        .editorial-reveal {
+            animation: editorial-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+    }
+}
+
+/* Static end-states for reduced motion and unsupported timelines */
+.scene-rise,
+.scene-fade,
+.scene-depth,
+.scene-kinetic,
+.manifesto-beat,
+.imprint {
+    opacity: 1;
+    transform: none;
+}
+
+#hero-heading .kinetic-mask {
+    padding-block: 0.12em;
+    margin-block: -0.08em;
+}
+#hero-heading .kinetic-mask:last-child {
+    color: var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .kinetic-mask:nth-child(3) > span { animation-delay: calc(2 * var(--motion-stagger)); }
+    nav a, main a[href*="/docs"] svg, main pre, main button[aria-label*="Copy"] svg {
+        transition: translate var(--motion-fast) var(--ease-out), color var(--motion-fast);
+    }
+    nav a:is(:hover, :focus-visible), main pre:hover { translate: 0 -2px; }
+    main a[href*="/docs"]:is(:hover, :focus-visible) svg { translate: 3px 0; }
+    main button[aria-label*="Copy"]:active svg { translate: 0 2px; }
+}
+
+
+.booking-story {
+    display: grid;
+    gap: 2rem;
+    padding-block: 3rem;
+}
+.booking-drawing {
+    align-self: start;
+    justify-self: center;
+    width: min(100%, 34rem);
+}
+.booking-caption > p {
+    grid-area: 1 / 1;
+}
+.booking-plane {
+    transform-origin: 0 0;
+    transform-box: view-box;
+}
+.booking-index {
+    max-width: 34rem;
+    margin-inline: auto;
+}
+.booking-index button {
+    transition: color var(--motion-fast), padding-inline-start var(--motion-normal) var(--ease-out);
+}
+.booking-index button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    padding-inline-start: 0.5rem;
+}
+@media (min-width: 1024px) {
+    .booking-story {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        column-gap: clamp(2rem, 5vw, 6rem);
+    }
+    #act-imagination {
+        container-type: inline-size;
+        align-self: center;
+    }
+    #hero-heading { font-size: 7.1cqw; }
+    #foundation-reveal { grid-area: 2 / 1; }
+    .booking-index { margin-inline: 0; }
+    .booking-drawing { grid-area: 1 / 2 / 3; }
+}
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .booking-story {
+        padding-block: 0;
+        row-gap: 0;
+        grid-template-rows: minmax(118svh, auto) minmax(158svh, auto);
+    }
+    #act-imagination { align-self: stretch; }
+    #act-imagination > div,
+    .booking-index,
+    .booking-drawing {
+        position: sticky;
+        top: var(--spacing-nav-h);
+        min-height: calc(100svh - var(--spacing-nav-h));
+        display: grid;
+        align-content: center;
+        padding-block: 1.5rem;
+    }
+    .booking-drawing { width: min(100%, 63svh); }
+    .booking-index { padding-block: 1rem; align-content: start; padding-top: max(1rem, (100svh - 44rem) / 2); }
+}
+
+.difference-title {
+    font-size: clamp(2.25rem, 5.2vw, 5.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+.difference-title em {
+    display: block;
+    margin-top: 0.25em;
+}
+.difference-title br { display: none; }
+.scenario-brief { position: relative; }
+#architecture h2 { text-wrap: balance; letter-spacing: -0.035em; }
+#architecture section[data-experience] > :last-child { width: 100%; }
+.ownership-ledger > div {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--border);
+}
+.ownership-ledger dt { color: var(--muted-foreground); }
+.manifesto-passage {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2rem, 6vw, 6rem);
+    border-top: 1px solid var(--border);
+    font-size: clamp(1.125rem, 1.55vw, 1.5rem);
+    line-height: 1.5;
+}
+.manifesto-passage p { max-width: 40ch; }
+.manifesto-passage p:first-child {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+.manifesto-passage:nth-child(3) p:first-child { color: var(--signal); }
+.manifesto-signature {
+    margin-block: clamp(5rem, 14vw, 14rem) 2rem;
+    font-size: clamp(2rem, 6.7vw, 7rem);
+    text-wrap: balance;
+}
+@media (min-width: 1024px) {
+    .scenario-brief { min-height: 19rem; }
+    .difference-title, .difference-title em { max-width: 22ch; }
+    .difference-title { max-width: none; }
+    .difference-title em { margin-left: auto; }
+    .manifesto-passage {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 6vw;
+        align-items: start;
+    }
+    .manifesto-passage p:first-child { grid-row: 1 / span 4; }
+    .manifesto-passage:nth-child(even) p:first-child { grid-column: 2; }
+    .manifesto-signature em { text-align: right; }
+    #act-security > :first-child { grid-column: 2; grid-row: 1; }
+    #act-security > :last-child { grid-column: 1; grid-row: 1; }
+}

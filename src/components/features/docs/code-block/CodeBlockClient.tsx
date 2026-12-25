@@ -116,7 +116,7 @@ export default function CodeBlockClient({
     return (
         <Card
             className={cn(
-                "text-[0.85rem] not-prose not-last:mb-4 border relative overflow-hidden flex flex-col",
+                "text-sm not-prose not-last:mb-4 border relative overflow-hidden flex flex-col",
                 className,
                 { "border-none rounded-0 h-full": mode === "preview" },
             )}

@@ -1,0 +1,167 @@
+{
+    "color": {
+        "volt": {
+            "$value": "oklch(0.9225 0.2345 125.9)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#BFFF00" }
+        },
+        "void": {
+            "$value": "oklch(0.1197 0.004 145.3)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#050605" }
+        },
+        "carbon": {
+            "$value": "oklch(0.1606 0.0053 145.3)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#0C0E0C" }
+        },
+        "graphite": {
+            "$value": "oklch(0.2203 0.0113 139.4)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#181C17" }
+        },
+        "ice": {
+            "$value": "oklch(0.9725 0.0073 132.4)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#F4F7F2" }
+        },
+        "mineral": {
+            "$value": "oklch(0.7152 0.0193 135)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#9EA69A" }
+        },
+        "ash": {
+            "$value": "oklch(0.6677 0.0253 131.3)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#8F9888" }
+        },
+        "carbonBorder": {
+            "$value": "oklch(0.2738 0.013 140.5)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#242923" }
+        },
+        "graphiteBorder": {
+            "$value": "oklch(0.3945 0.0247 129.2)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#42493B" }
+        },
+        "accentDark": { "$value": "oklch(0.28 0.014 140)", "$type": "color" },
+        "cardLight": { "$value": "oklch(0.99 0.004 132)", "$type": "color" },
+        "surfaceLight": { "$value": "oklch(0.955 0.006 132)", "$type": "color" },
+        "secondaryLight": { "$value": "oklch(0.93 0.01 135)", "$type": "color" },
+        "accentLight": { "$value": "oklch(0.885 0.012 135)", "$type": "color" },
+        "borderLight": { "$value": "oklch(0.83 0.012 135)", "$type": "color" },
+        "inputLight": { "$value": "oklch(0.8 0.012 135)", "$type": "color" },
+        "mutedTextLight": { "$value": "oklch(0.42 0.02 135)", "$type": "color" },
+        "signalLight": {
+            "$value": "oklch(0.4214 0.1071 125.9)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#3F5700" }
+        },
+        "successDark": {
+            "$value": "oklch(0.7794 0.1655 157.3)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#3DD68C" }
+        },
+        "successLight": {
+            "$value": "oklch(0.4647 0.1137 153.7)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#0B6B3A" }
+        },
+        "warningDark": {
+            "$value": "oklch(0.8169 0.1639 75.8)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#FFB224" }
+        },
+        "warningLight": {
+            "$value": "oklch(0.5078 0.108 73.3)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#8A5A00" }
+        },
+        "errorDark": {
+            "$value": "oklch(0.7094 0.1831 27.7)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#FF6B5E" }
+        },
+        "errorLight": {
+            "$value": "oklch(0.5003 0.1821 29.5)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#B42318" }
+        },
+        "infoDark": {
+            "$value": "oklch(0.7829 0.1204 242.7)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#6EC1FF" }
+        },
+        "infoLight": {
+            "$value": "oklch(0.5093 0.1955 260.9)",
+            "$type": "color",
+            "$extensions": { "approvedHex": "#175CD3" }
+        },
+        "white": { "$value": "oklch(1 0 0)", "$type": "color" },
+        "chartNeutralLight": { "$value": "oklch(0.72 0 0)", "$type": "color" },
+        "chartNeutralMid": { "$value": "oklch(0.56 0 0)", "$type": "color" },
+        "chartNeutralPale": { "$value": "oklch(0.9 0 0)", "$type": "color" },
+        "chartNeutralDark": { "$value": "oklch(0.5 0.02 140)", "$type": "color" }
+    },
+    "typography": {
+        "fontSize": {
+            "nano": { "$value": "0.5625rem", "$type": "dimension" },
+            "micro": { "$value": "0.625rem", "$type": "dimension" },
+            "label": { "$value": "0.6875rem", "$type": "dimension" },
+            "nav": { "$value": "0.8125rem", "$type": "dimension" },
+            "caption": { "$value": "0.9375rem", "$type": "dimension" }
+        },
+        "letterSpacing": {
+            "meta": { "$value": "0.08em", "$type": "dimension" },
+            "caption": { "$value": "0.14em", "$type": "dimension" },
+            "brand": { "$value": "0.22em", "$type": "dimension" },
+            "stat": { "$value": "-0.06em", "$type": "dimension" }
+        },
+        "lineHeight": {
+            "heading": { "$value": "1.05", "$type": "number" },
+            "hero": { "$value": "0.92", "$type": "number" }
+        }
+    },
+    "radius": {
+        "control": { "$value": "0.125rem", "$type": "dimension" },
+        "none": { "$value": "0px", "$type": "dimension" }
+    },
+    "motion": {
+        "duration": {
+            "micro": { "$value": "120ms", "$type": "duration" },
+            "interaction": { "$value": "180ms", "$type": "duration" },
+            "fast": { "$value": "140ms", "$type": "duration" },
+            "component": { "$value": "280ms", "$type": "duration" },
+            "normal": { "$value": "240ms", "$type": "duration" },
+            "section": { "$value": "560ms", "$type": "duration" },
+            "slow": { "$value": "560ms", "$type": "duration" },
+            "cinematic": { "$value": "800ms", "$type": "duration" },
+            "story": { "$value": "1100ms", "$type": "duration" }
+        },
+        "easing": {
+            "expoOut": {
+                "$value": "cubic-bezier(0.16, 1, 0.3, 1)",
+                "$type": "cubicBezier"
+            },
+            "outQuart": {
+                "$value": "cubic-bezier(0.25, 1, 0.5, 1)",
+                "$type": "cubicBezier"
+            },
+            "standard": {
+                "$value": "cubic-bezier(0.22, 1, 0.36, 1)",
+                "$type": "cubicBezier"
+            }
+        }
+    },
+    "opacity": {
+        "muted": { "$value": "0.12", "$type": "number" },
+        "mutedDark": { "$value": "0.14", "$type": "number" }
+    },
+    "layer": {
+        "base": { "$value": "0", "$type": "number" },
+        "raised": { "$value": "10", "$type": "number" },
+        "sticky": { "$value": "20", "$type": "number" },
+        "overlay": { "$value": "50", "$type": "number" }
+    }
+}

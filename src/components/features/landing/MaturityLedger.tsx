@@ -43,7 +43,7 @@ export default function MaturityLedger() {
                 {CAPABILITY_GROUPS.map((group) => (
                     <li key={group.id} className="flex items-center gap-3 py-2 first:pt-0">
                         <span className="min-w-0 flex-1 truncate text-xs">{group.name}</span>
-                        <span className="font-mono text-[10px] text-muted-foreground">
+                        <span className="font-mono text-micro text-muted-foreground">
                             {SHORT[group.maturity]}
                         </span>
                         <Meter maturity={group.maturity} />
@@ -51,7 +51,7 @@ export default function MaturityLedger() {
                 ))}
             </ul>
 
-            <p className="mt-auto border-t border-dashed pt-3 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-auto border-t border-dashed pt-3 text-meta leading-snug text-muted-foreground">
                 Maturity as stated per capability. This is not a score, and it is not a production
                 support matrix.
             </p>

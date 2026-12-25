@@ -42,8 +42,11 @@ async fn main() -> Result<(), axvora::HostError> {
 const CARGO_TOML = `[dependencies]
 axvora = "${FRAMEWORK_VERSION}"
 
-# opt in to capabilities
-axvora = { version = "${FRAMEWORK_VERSION}", features = ["sqlite", "auth-jwt", "jobs"] }`
+async-trait = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+# To opt in, replace the axvora line above with:
+# axvora = { version = "${FRAMEWORK_VERSION}", features = ["sqlite", "auth-jwt", "jobs"] }`
 
 const AXVORA_TOML = `[application]
 name = "minimal"
@@ -200,9 +203,9 @@ export default function CodeSample() {
     const { copied, copy } = useCopy({ resetAfterMs: 1800 })
 
     return (
-        <div className="min-w-0 max-w-full overflow-hidden border border-background/15 bg-foreground text-background shadow-[0_30px_100px_-40px_rgba(0,0,0,0.75)] [--code-accent:#ff9d6b] [--code-muted:#9a958d] [--code-strong:#f4f1ea] dark:border-border dark:bg-card dark:text-card-foreground">
+        <div className="min-w-0 max-w-full overflow-hidden border border-background/15 bg-foreground text-background shadow-[0_30px_100px_-40px_rgba(0,0,0,0.75)] [--code-accent:var(--primitive-color-volt)] [--code-muted:var(--primitive-color-mineral)] [--code-strong:var(--primitive-color-ice)] dark:[--code-accent:var(--signal)] dark:[--code-muted:var(--muted-foreground)] dark:[--code-strong:var(--foreground)] dark:border-border dark:bg-card dark:text-card-foreground">
             <div className="flex items-stretch border-b border-background/10 bg-background/[0.02] dark:border-foreground/10">
-                <div className="flex items-center gap-1.5 px-4">
+                <div className="hidden items-center gap-1.5 px-4 sm:flex">
                     <span
                         aria-hidden="true"
                         className="size-2 rounded-full bg-background/20 dark:bg-foreground/20"
@@ -213,7 +216,11 @@ export default function CodeSample() {
                     />
                     <span aria-hidden="true" className="size-2 rounded-full bg-signal/80" />
                 </div>
-                <div role="tablist" aria-label="Code example" className="flex min-w-0 flex-1">
+                <div
+                    role="tablist"
+                    aria-label="Code example"
+                    className="flex min-w-0 flex-1 flex-wrap"
+                >
                     {SAMPLES.map((item) => (
                         <button
                             key={item.id}
@@ -223,7 +230,7 @@ export default function CodeSample() {
                             aria-controls="code-sample-panel"
                             onClick={() => setActive(item.id)}
                             className={cn(
-                                "cursor-pointer border-r border-background/10 px-3 py-3 font-mono text-[11px] transition-colors dark:border-foreground/10",
+                                "cursor-pointer border-r border-background/10 px-2 py-3 font-mono sm:px-3 text-[11px] transition-colors dark:border-foreground/10",
                                 active === item.id
                                     ? "bg-background/[0.08] text-background dark:bg-foreground/[0.06] dark:text-card-foreground"
                                     : "text-background/50 hover:text-background/85 dark:text-foreground/50 dark:hover:text-foreground/85",
@@ -238,7 +245,7 @@ export default function CodeSample() {
                     type="button"
                     onClick={() => copy(sample.code)}
                     aria-label={`Copy ${sample.label}`}
-                    className="flex w-11 cursor-pointer items-center justify-center border-l border-background/10 text-background/50 transition-colors hover:bg-background/[0.04] hover:text-background dark:border-foreground/10 dark:text-foreground/50 dark:hover:bg-foreground/[0.04] dark:hover:text-foreground"
+                    className="flex w-11 shrink-0 cursor-pointer items-center justify-center border-l border-background/10 text-background/50 transition-colors hover:bg-background/[0.04] hover:text-background dark:border-foreground/10 dark:text-foreground/50 dark:hover:bg-foreground/[0.04] dark:hover:text-foreground"
                 >
                     {copied ? (
                         <Check aria-hidden="true" className="size-3.5 text-(--code-accent)" />

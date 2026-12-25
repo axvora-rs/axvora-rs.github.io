@@ -1,375 +1,372 @@
-import { ArrowUpRight } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import { ArrowRight } from "lucide-react"
 import Footer from "@/components/common/Footer"
 import MainNav from "@/components/common/MainNav"
-import AnimatedArrow from "@/components/ui/AnimatedArrow"
-import { Badge } from "@/components/ui/Badge"
 import Button from "@/components/ui/Button"
-import { BorderBeam } from "@/components/ui/border-beam"
-import { DotPattern } from "@/components/ui/dot-pattern"
-import { REPO_URL } from "@/config/site"
+import {
+    FUNCTIONAL_CATEGORY,
+    PRIMARY_HERO,
+    PRIMARY_HERO_SUPPORT,
+    PRIMARY_STATEMENTS,
+    RAW_ENERGY_HERO,
+} from "@/config/brand-messaging"
+import { CAPABILITY_INPUT } from "@/config/capabilities"
+import { cargoPackage } from "@/config/ecosystem"
+import { EXPLORER_HTTP } from "@/config/explorer"
 import { Link } from "@/i18n/navigation"
-import { FRAMEWORK_VERSION } from "@/lib/versions"
-import CodeSample from "./CodeSample"
-import CompositionField from "./CompositionField"
-import FactsStrip from "./FactsStrip"
-import FeatureBento from "./FeatureBento"
-import GuideIndex from "./GuideIndex"
-import InstallLine from "./InstallLine"
-import SignalMarquee from "./SignalMarquee"
+import { PUBLISHED_FRAMEWORK_VERSION } from "@/lib/versions"
+import BookingLens from "./BookingLens"
+import FailureLab from "./FailureLab"
+import { Boundary, Journey } from "./Experiments"
+import HeroStage, { KineticLines } from "./HeroMotion"
+import Ideas from "./Ideas"
+import Manifesto from "./Manifesto"
+import Reuse from "./Reuse"
+import { Growth } from "./TopologyStory"
 
-const PILLARS = [
-    {
-        label: "composition",
-        title: "Compose, don't inherit.",
-        text: "Assemble independent services and optional capabilities through explicit Rust interfaces instead of a monolithic base class.",
-        proof: "ServiceDescriptor + AxvoraBuilder",
-    },
-    {
-        label: "deployment",
-        title: "Deploy on your terms.",
-        text: "Start embedded, move services into their own processes, or run hybrid. The same domain logic, without a rewrite.",
-        proof: "embedded now · standalone/hybrid in development",
-    },
-    {
-        label: "infrastructure",
-        title: "Bring your own stack.",
-        text: "Choose database engines, identity providers, storage backends, brokers and AI models that fit your application.",
-        proof: "provider contracts, not vendor lock-in",
-    },
-    {
-        label: "footprint",
-        title: "Pay for what you use.",
-        text: "Opt in to capabilities through Cargo features and provider configuration. No mandatory infrastructure for simple apps.",
-        proof: "feature-gated facade",
-    },
-] as const
+const wiring = Object.fromEntries(
+    CAPABILITY_INPUT.map((m) => [
+        m.id,
+        (m.id === "http" ? EXPLORER_HTTP : m.crates).map((name) => ({
+            name,
+            dependencies: cargoPackage(name)?.dependencies ?? [],
+        })),
+    ]),
+)
 
-export default async function PageLanding() {
-    const tMetadata = await getTranslations("metadata")
-
+export default function PageLanding() {
     return (
         <>
-            <MainNav
-                anchors={[
-                    { href: "#inside", label: "Inside" },
-                    { href: "#architecture", label: "Architecture" },
-                ]}
-            />
-
+            <MainNav />
             <main id="main-content">
-                <section className="relative overflow-hidden border-b">
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                        <div className="absolute inset-0 grid-field opacity-45 [mask-image:radial-gradient(ellipse_70%_80%_at_30%_20%,#000_35%,transparent_100%)]" />
-                        <DotPattern
-                            aria-hidden="true"
-                            width={22}
-                            height={22}
-                            cr={0.9}
-                            className="absolute inset-0 size-full text-foreground/[0.07] [mask-image:linear-gradient(to_right,#000,transparent_72%)]"
-                        />
-                        <div className="absolute -top-24 right-[-8%] h-[28rem] w-[28rem] rounded-full bg-signal/8 blur-3xl" />
-                        <div className="absolute bottom-0 left-[12%] h-48 w-48 rounded-full bg-foreground/[0.03] blur-2xl" />
-                    </div>
-
-                    <div className="shell relative grid gap-12 pb-10 pt-14 sm:pt-16 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-16 lg:pt-20">
-                        <div className="min-w-0 lg:col-span-7">
-                            <div
-                                className="a-rise mb-7 flex items-center gap-3"
-                                style={{ animationDelay: "0.05s" }}
-                            >
-                                <Badge
-                                    variant="outline"
-                                    className="mono-label h-auto gap-2 rounded-none border-border bg-background/70 px-2.5 py-1.5 backdrop-blur-sm"
-                                >
-                                    <span
-                                        aria-hidden="true"
-                                        className="a-node-pulse size-1.5 bg-signal"
-                                    />
-                                    composable Rust application framework
-                                </Badge>
-                                <span className="hidden h-px flex-1 bg-border sm:block" />
-                            </div>
-
-                            <h1 className="font-display text-display">
-                                <span className="a-hero-reveal block pb-1">
-                                    <span
-                                        className="a-hero-line block"
-                                        style={{ animationDelay: "0.14s" }}
-                                    >
-                                        Build backends.
-                                    </span>
-                                </span>
-                                <span className="a-hero-reveal block pb-1">
-                                    <span
-                                        className="a-hero-line block text-foreground/85"
-                                        style={{ animationDelay: "0.23s" }}
-                                    >
-                                        <span className="italic text-signal">Compose</span> the
-                                        rest.
-                                    </span>
-                                </span>
-                            </h1>
-
-                            <p
-                                className="a-rise mt-7 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-lg"
-                                style={{ animationDelay: "0.32s" }}
-                            >
-                                {tMetadata("description")}
-                            </p>
-
-                            <div
-                                className="a-rise mt-8 flex flex-col gap-2 sm:flex-row sm:items-center"
-                                style={{ animationDelay: "0.41s" }}
-                            >
-                                <Button size="lg" className="w-full sm:w-auto" asChild>
-                                    <Link href="/docs/getting-started/installation">
-                                        Read the docs
-                                        <AnimatedArrow />
-                                    </Link>
-                                </Button>
-
-                                <Button
-                                    size="lg"
-                                    className="w-full sm:w-auto"
-                                    asChild
-                                    variant="outline"
-                                >
-                                    <a target="_blank" rel="noopener noreferrer" href={REPO_URL}>
-                                        View source
-                                        <ArrowUpRight aria-hidden="true" className="size-4" />
-                                    </a>
-                                </Button>
-                            </div>
-
-                            <div className="a-rise" style={{ animationDelay: "0.5s" }}>
-                                <InstallLine />
-                            </div>
-                        </div>
-
-                        <div
-                            className="a-rise relative min-w-0 lg:col-span-5"
-                            style={{ animationDelay: "0.28s" }}
+                {/* Experience A — Birth of an Idea / Act I */}
+                <HeroStage>
+                    <div>
+                        <p className="scene-kicker mono-label text-signal">
+                            {FUNCTIONAL_CATEGORY}
+                        </p>
+                        <h1
+                            id="hero-heading"
+                            className="mt-5 font-display text-[clamp(2rem,3.8vw,4.6rem)] leading-[1.04] tracking-[-0.045em] font-bold"
                         >
-                            <BorderBeam
-                                size={70}
-                                duration={9}
-                                colorFrom="#ff8a3d"
-                                colorTo="#ffd6a5"
-                                borderWidth={1}
-                                className="motion-reduce:hidden"
-                            />
-                            <CompositionField />
+                            <KineticLines lines={[...PRIMARY_HERO]} />
+                        </h1>
+                        <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted-foreground">
+                            {PRIMARY_HERO_SUPPORT}
+                        </p>
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <Button size="lg" asChild>
+                                <Link href="/docs/getting-started/quickstart">
+                                    Start building <ArrowRight />
+                                </Link>
+                            </Button>
+                            <Button size="lg" variant="outline" asChild>
+                                <a href="#foundation-reveal">Explore the architecture</a>
+                            </Button>
                         </div>
+                        <p className="mt-7 max-w-md text-sm leading-relaxed text-muted-foreground">
+                            Open source · Pre-1.0 · Opt-in Cargo features
+                        </p>
+                        <Link
+                            className="mt-5 inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase transition-colors hover:text-signal"
+                            href="/docs/guides/ai-builders"
+                        >
+                            AI Builders guide <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                        <a href="#playground" className="ml-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-signal">
+                            Try a booking ↓
+                        </a>
                     </div>
+                </HeroStage>
 
-                    <FactsStrip />
-                </section>
+                <BookingLens />
 
-                <SignalMarquee />
-
-                <section id="inside" className="scroll-mt-nav-h border-b">
-                    <div className="shell py-section">
-                        <div className="grid gap-6 md:grid-cols-12 md:items-end">
-                            <div className="md:col-span-7">
-                                <p className="mono-label">Inside the framework</p>
-                                <h2 className="mt-3 max-w-2xl font-display text-title">
-                                    An application model,{" "}
-                                    <span className="italic text-muted-foreground">
-                                        not a pile of crates.
-                                    </span>
-                                </h2>
-                            </div>
-                            <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground md:col-span-5">
-                                A thin host composes services, capabilities and providers. You keep
-                                the domain logic; Axvora owns the wiring, lifecycle and boundaries.
-                            </p>
-                        </div>
-
-                        <div className="mt-10">
-                            <FeatureBento />
-                        </div>
-                    </div>
-                </section>
-
-                <section className="border-b">
-                    <div className="shell grid gap-10 py-section md:grid-cols-12">
-                        <div className="md:col-span-4">
-                            <p className="mono-label">Principles</p>
-                            <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">
-                                Small surface.
-                                <span className="block text-muted-foreground">Real control.</span>
-                            </h2>
-                            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                                The framework stays out of your domain model. You opt into
-                                capabilities, not a platform religion.
-                            </p>
-                        </div>
-
-                        <div className="grid gap-0 md:col-span-8">
-                            {PILLARS.map((pillar, index) => (
-                                <div
-                                    key={pillar.label}
-                                    className="group grid gap-3 border-t py-6 first:border-t-0 sm:grid-cols-[7.5rem_1fr] sm:gap-6"
-                                >
-                                    <div className="flex items-start gap-3 sm:block">
-                                        <span className="mono-label pt-1">0{index + 1}</span>
-                                        <span className="mono-label pt-1 text-muted-foreground sm:mt-2 sm:block sm:pt-0">
-                                            {pillar.label}
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <h3 className="flex items-center gap-2 text-xl tracking-tight sm:text-2xl">
-                                            {pillar.title}
-                                            <ArrowUpRight
-                                                aria-hidden="true"
-                                                className="size-4 -translate-x-1 text-signal opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                                            />
-                                        </h3>
-                                        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-                                            {pillar.text}
-                                        </p>
-                                        <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                                            {pillar.proof}
-                                        </p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                <GuideIndex />
-
+                {/* Experience I lead-in / Act II — Hidden Cost */}
                 <section
-                    id="architecture"
-                    className="scroll-mt-nav-h border-b bg-foreground text-background"
+                    id="act-hidden-cost"
+                    className="scene scroll-mt-nav-h border-y bg-muted/20"
+                    aria-labelledby="hidden-cost-heading"
+                    data-experience="engineering-economics"
                 >
-                    <div className="shell grid gap-10 py-section lg:grid-cols-12 lg:items-start">
-                        <div className="min-w-0 lg:col-span-5">
-                            <p className="mono-label !text-background/60">Architecture</p>
-                            <h2 className="mt-3 max-w-md font-display text-title">
-                                The composition root{" "}
-                                <span className="italic text-signal-inverse">is</span> the
-                                application.
-                            </h2>
-                            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-background/62">
-                                Services declare identity, version and dependencies. The host
-                                validates the graph, assembles HTTP routes and owns the lifecycle.
+                    <div className="shell scene-rise py-16 sm:py-24">
+                        <p className="mono-label text-signal">The hidden cost</p>
+                        <h2 id="hidden-cost-heading" className="mt-4 font-display text-display">
+                            {PRIMARY_STATEMENTS.campaign.line1}
+                            <br />
+                            <em>{PRIMARY_STATEMENTS.campaign.line2}</em>
+                        </h2>
+                        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                            Every application needs identity, authorization, persistence, messaging,
+                            storage and operational foundations. Rebuilding that work for each idea
+                            consumes time, attention, maintenance effort and AI context that could
+                            go toward the product itself.
+                        </p>
+                        <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+                            Generating infrastructure faster is still generating infrastructure.
+                            Reuse is how imagination gets more room.
+                        </p>
+                    </div>
+                </section>
+
+
+                {/* Experience C + F / Act III — Reveal + many applications */}
+                <section
+                    id="inside"
+                    data-act="reveal"
+                    data-experience="infrastructure-difference"
+                    className="scene scroll-mt-nav-h border-b"
+                >
+                    <div className="shell py-16 sm:py-24">
+                        <h2 className="difference-title font-display">
+                            {PRIMARY_STATEMENTS.value.line1}
+                            <br />
+                            <em className="text-signal">{PRIMARY_STATEMENTS.value.line2}</em>
+                        </h2>
+                        <Reuse />
+                        <div id="act-engineering" data-experience="living-architecture"
+                            className="mt-20 scroll-mt-nav-h border-t pt-12">
+                            <h3 className="max-w-3xl font-display text-4xl leading-tight tracking-tight md:text-6xl">
+                                One idea. One foundation. Many possibilities.
+                            </h3>
+                            <p className="mt-5 mb-9 max-w-xl leading-relaxed text-muted-foreground">
+                                Pick a product. Inspect the rule you write and the capabilities you can reuse.
+                                Only the catalog has a runnable HTTP example here.
                             </p>
-
-                            <ul className="mt-8 space-y-3 border-t border-background/15 pt-6 text-sm">
-                                {[
-                                    "Build validates the service graph before serving.",
-                                    "Routes compose into one Axum router.",
-                                    "Shutdown is ordered; a failed start rolls back.",
-                                ].map((item) => (
-                                    <li key={item} className="flex gap-3">
-                                        <span
-                                            aria-hidden="true"
-                                            className="mt-1.5 size-1 shrink-0 bg-signal"
-                                        />
-                                        <span className="text-background/75">{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <div className="mt-8 grid grid-cols-2 gap-px border border-background/10 bg-background/10">
-                                {[
-                                    { k: "host", v: "axvora-host" },
-                                    { k: "http", v: "Axum" },
-                                    { k: "async", v: "Tokio" },
-                                    { k: "contracts", v: "axvora-core" },
-                                ].map((item) => (
-                                    <div key={item.k} className="bg-foreground px-3 py-3">
-                                        <div className="mono-label !text-background/60">
-                                            {item.k}
-                                        </div>
-                                        <div className="mt-1 font-mono text-xs text-background/85">
-                                            {item.v}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <Link
-                                href="/docs/concepts/application-host"
-                                className="mt-8 inline-flex items-center gap-1.5 font-mono text-xs text-background underline decoration-signal underline-offset-4 transition-colors hover:decoration-2"
-                            >
-                                read the application host guide
-                                <span aria-hidden="true">→</span>
+                            <Ideas wiring={wiring} />
+                            <Link className="mt-8 inline-flex items-center gap-2 font-medium hover:underline" href="/foundation">
+                                Explore the foundation labs <ArrowRight size={17} />
                             </Link>
                         </div>
-
-                        <div className="min-w-0 lg:col-span-7">
-                            <CodeSample />
-                        </div>
                     </div>
                 </section>
 
-                <section className="border-b">
-                    <div className="shell grid gap-10 py-section lg:grid-cols-12">
-                        <div className="min-w-0 lg:col-span-7">
-                            <p className="mono-label">Status</p>
-                            <h2 className="mt-3 max-w-lg font-display text-title">
-                                Pre-1.0,{" "}
-                                <span className="italic text-muted-foreground">
-                                    stated honestly.
-                                </span>
+                <div id="architecture" className="shell scroll-mt-nav-h divide-y">
+                    {/* Experience D / Act IV — AI Engineering Journey */}
+                    <section
+                        id="act-ai-era"
+                        className="scene grid gap-6 py-14 lg:grid-cols-2 lg:py-20"
+                        aria-labelledby="ai-era-heading"
+                        data-experience="ai-engineering-journey"
+                    >
+                        <div className="scene-rise">
+                            <h2
+                                id="ai-era-heading"
+                                className="max-w-md font-display text-5xl leading-[1.05] sm:text-6xl"
+                            >
+                                {PRIMARY_STATEMENTS.ai.line1}
+                                <br />
+                                <em>{PRIMARY_STATEMENTS.ai.line2}</em>
                             </h2>
-                            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-                                The application host and several capability foundations are
-                                implemented. Distributed deployment, production integrations and
-                                security verification are ongoing. The public API may change between
-                                minor releases.
+                            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+                                How do you keep one company from seeing another’s contracts?
+                                Follow one requirement through Contract Hub with the Harness and a Codex or OpenCode adapter. You review the changes
+                                and decide whether the evidence is enough to ship.
                             </p>
-
-                            <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:items-center">
-                                <Button size="lg" className="w-full sm:w-auto" asChild>
-                                    <Link href="/docs/getting-started/installation">
-                                        Install Axvora
-                                        <AnimatedArrow />
-                                    </Link>
-                                </Button>
-                                <Button
-                                    size="lg"
-                                    className="w-full sm:w-auto"
-                                    asChild
-                                    variant="outline"
-                                >
-                                    <Link href="/docs/reference/status-and-maturity">
-                                        Status and maturity
-                                    </Link>
-                                </Button>
-                            </div>
                         </div>
+                        <div className="min-w-0 max-w-xl self-center">
+                            <Journey />
+                            <Link
+                                className="mt-6 inline-flex items-center gap-2 font-medium hover:underline"
+                                href="/docs/guides/ai-builders"
+                            >
+                                Try the Contract Hub workflow
+                                <ArrowRight size={17} />
+                            </Link>
+                        </div>
+                    </section>
 
-                        <dl className="self-start border border-border/80 bg-card/40 lg:col-span-5">
-                            {[
-                                ["version", FRAMEWORK_VERSION],
-                                ["license", "Apache-2.0"],
-                                ["msrv", "Rust 1.94 · edition 2024"],
-                                [
-                                    "topology",
-                                    "embedded today · standalone and hybrid in development",
-                                ],
-                                ["evidence", "per-capability maturity, not blanket claims"],
-                            ].map(([term, value]) => (
-                                <div
-                                    key={term}
-                                    className="grid grid-cols-[7.5rem_1fr] gap-4 border-b px-4 py-3 last:border-b-0"
-                                >
-                                    <dt className="mono-label pt-0.5">{term}</dt>
-                                    <dd className="font-mono text-xs leading-relaxed text-foreground/85">
-                                        {value}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
+                    <section className="grid items-end gap-8 py-section lg:grid-cols-2">
+                        <h2 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
+                            Your time is finite.<br />
+                            Your tokens have a cost.<br />
+                            <em className="text-signal">Your imagination shouldn’t pay for repetition.</em>
+                        </h2>
+                        <p className="max-w-md leading-relaxed text-muted-foreground">
+                            For a change to the waitlist, give your agent the offer rule, the transaction
+                            contract and the race test. You still review the diff, configure the database
+                            and maintain the service. Context needs vary with the task.
+                        </p>
+                    </section>
+
+                    {/* Experience H / Act VI — Security Made Visible */}
+                    <section
+                        id="act-security"
+                        className="scene grid gap-6 py-14 lg:grid-cols-2 lg:py-20"
+                        aria-labelledby="security-heading"
+                        data-experience="security-made-visible"
+                    >
+                        <div className="scene-rise">
+                            <h2
+                                id="security-heading"
+                                className="max-w-md font-display text-5xl leading-[1.05] sm:text-6xl"
+                            >
+                                {PRIMARY_STATEMENTS.security.line1}
+                                <br />
+                                <em>{PRIMARY_STATEMENTS.security.line2}</em>
+                            </h2>
+                            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+                                Who can see the studio waitlist? Change the caller and follow the
+                                request. You define the policy and enforce it on every read and write.
+                            </p>
+                        </div>
+                        <div className="min-w-0 max-w-xl self-center">
+                            <Boundary />
+                            <Link
+                                className="mt-6 inline-flex items-center gap-2 font-medium hover:underline"
+                                href="/docs/concepts/security-and-tenancy"
+                            >
+                                Trace a security boundary
+                                <ArrowRight size={17} />
+                            </Link>
+                        </div>
+                    </section>
+
+                    {/* Experience G / Act VII — Architectural Evolution */}
+                    <section
+                        id="act-evolution"
+                        className="scene grid gap-6 py-14 lg:grid-cols-2 lg:py-20"
+                        aria-labelledby="evolution-heading"
+                        data-experience="architectural-evolution"
+                    >
+                        <div className="scene-rise">
+                            <h2
+                                id="evolution-heading"
+                                className="max-w-md font-display text-5xl leading-[1.05] sm:text-6xl"
+                            >
+                                {PRIMARY_STATEMENTS.evolution.line1}
+                                <br />
+                                <em>{PRIMARY_STATEMENTS.evolution.line2}</em>
+                            </h2>
+                            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+                                A booking succeeds, but its confirmation never arrives. Choose where
+                                delivery runs, then lose the reply. Each split is a design decision
+                                and a migration your team makes.
+                            </p>
+                        </div>
+                        <div className="min-w-0 max-w-xl self-center">
+                            <Growth />
+                            <Link
+                                className="mt-6 inline-flex items-center gap-2 font-medium hover:underline"
+                                href="/foundation"
+                            >
+                                Explore progressive composition
+                                <ArrowRight size={17} />
+                            </Link>
+                        </div>
+                    </section>
+
+                    <FailureLab />
+
+                    {/* Act VIII — Ownership */}
+                    <section
+                        id="act-ownership"
+                        className="grid gap-6 py-14 lg:grid-cols-2 lg:py-20"
+                        aria-labelledby="ownership-heading"
+                    >
+                        <div>
+                            <h2
+                                id="ownership-heading"
+                                className="max-w-md font-display text-5xl leading-[1.05] sm:text-6xl"
+                            >
+                                {PRIMARY_STATEMENTS.ownership}
+                            </h2>
+                            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+                                Choose providers with Cargo features. Check configuration with the CLI
+                                or open Studio as a local workbench. Your team owns migrations,
+                                releases and recovery.
+                            </p>
+                        </div>
+                        <div className="min-w-0 max-w-xl self-center">
+                            <p className="font-mono text-xs uppercase text-muted-foreground">
+                                {RAW_ENERGY_HERO.join(" ")}
+                            </p>
+                            <dl className="ownership-ledger mt-5">
+                                <div><dt>Source</dt><dd>Your Rust repository</dd></div>
+                                <div><dt>Architecture</dt><dd>Your module boundaries</dd></div>
+                                <div><dt>Deployment</dt><dd>Your infrastructure</dd></div>
+                                <div><dt>Operations</dt><dd>Your upgrade and recovery plan</dd></div>
+                            </dl>
+                            <Link
+                                className="mt-6 inline-flex items-center gap-2 font-medium hover:underline"
+                                href="/docs/guides/deployment"
+                            >
+                                See deployment options
+                                <ArrowRight size={17} />
+                            </Link>
+                        </div>
+                    </section>
+                </div>
+
+                {/* Act IX — Proof */}
+                <section
+                    id="act-proof"
+                    className="bg-foreground text-background"
+                    aria-labelledby="proof-heading"
+                >
+                    <div className="shell grid gap-10 py-20 lg:grid-cols-2 lg:gap-20">
+                        <div>
+                            <h2 id="proof-heading" className="font-display text-5xl">
+                                {PRIMARY_STATEMENTS.proof}
+                            </h2>
+                            <p className="my-5 max-w-md leading-relaxed">
+                                The published framework is {PUBLISHED_FRAMEWORK_VERSION}. Check which providers
+                                were exercised against live services, which used mocks and which
+                                still need verification in your environment.
+                            </p>
+                            <Link
+                                className="underline underline-offset-4"
+                                href="/docs/reference/trust"
+                            >
+                                Inspect releases and verification
+                            </Link>
+                        </div>
+                        <div className="border-t border-current/30 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+                            <h2 className="font-display text-5xl">Make the first change</h2>
+                            <p className="my-5 max-w-md leading-relaxed">
+                                Run the catalog service locally. Change the response to describe
+                                your first class. No database or cloud account required.
+                            </p>
+                            <Link
+                                className="inline-flex items-center gap-2 underline underline-offset-4"
+                                href="/docs/getting-started/quickstart"
+                            >
+                                Start with the quickstart <ArrowRight size={18} />
+                            </Link>
+                        </div>
                     </div>
                 </section>
-            </main>
 
+                {/* Act X — The Invitation + Manifesto */}
+                <section
+                    id="act-invitation"
+                    className="shell border-b py-section"
+                    aria-labelledby="invitation-heading"
+                >
+                    <h2 id="invitation-heading" className="font-display text-[clamp(2.6rem,7.5vw,8rem)] leading-none tracking-tight">
+                        {PRIMARY_STATEMENTS.invitation}
+                    </h2>
+                    <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">
+                        {PRIMARY_STATEMENTS.closing}
+                    </p>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                        <Button size="lg" asChild>
+                            <Link href="/docs/getting-started/quickstart">
+                                Install and run <ArrowRight />
+                            </Link>
+                        </Button>
+                        <Button size="lg" variant="outline" asChild>
+                            <Link href="/docs">Read the documentation</Link>
+                        </Button>
+                        <Link className="self-center px-3 py-3 underline underline-offset-4" href="/docs/guides/ai-builders">
+                            AI-assisted onboarding
+                        </Link>
+                        <a className="self-center py-3 underline underline-offset-4 sm:ml-auto" href="#manifesto">
+                            Read the manifesto ↓
+                        </a>
+                    </div>
+                </section>
+
+                <Manifesto />
+            </main>
             <Footer />
         </>
     )

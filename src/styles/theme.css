@@ -1,4 +1,4 @@
-@import "./themes/vercel.css";
+@import "./themes/raw-energy.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -29,9 +29,9 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
 
-    --text-display: clamp(2.5rem, 7.6vw, 6rem);
-    --text-display--line-height: 0.96;
-    --text-display--letter-spacing: -0.035em;
+    --text-display: clamp(2.75rem, 8.5vw, 7.5rem);
+    --text-display--line-height: 0.92;
+    --text-display--letter-spacing: -0.025em;
     --text-title: clamp(2.1rem, 4.2vw, 3.4rem);
     --text-title--line-height: 1.02;
     --text-title--letter-spacing: -0.03em;
@@ -42,15 +42,31 @@
     --text-label--line-height: 1.2;
     --text-label--letter-spacing: 0.08em;
 
-    --ring: oklch(0.48 0.17 38);
+    --ring: var(--signal);
     --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    /* RAW ENERGY: micro 120–180ms, component 180–300ms, section 400–700ms. */
+    --motion-duration-xs: 120ms;
+    --motion-duration-sm: 180ms;
+    --motion-duration-md: 280ms;
+    --motion-duration-lg: 560ms;
+    --motion-duration-xl: 1100ms;
+    --motion-fast: 140ms;
+    --motion-normal: 240ms;
+    --motion-slow: 420ms;
+    --motion-cinematic: 800ms;
+    --motion-stagger: 65ms;
+    --scene-perspective: 1400px;
 }
 
 @theme inline {
     --font-sans: var(--font-geist-sans);
     --font-mono: var(--font-suse-mono);
-    --font-display: var(--font-instrument-serif);
+    --font-display: var(--font-space-grotesk);
     --color-signal: var(--signal);
     --color-signal-muted: var(--signal-muted);
     --color-signal-foreground: var(--signal-foreground);

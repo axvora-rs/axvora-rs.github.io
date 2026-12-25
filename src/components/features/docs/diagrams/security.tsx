@@ -30,14 +30,14 @@ export function SecurityBoundaryDiagram() {
                                 key={check.label}
                                 className="flex items-start gap-2 border bg-background px-2 py-1.5"
                             >
-                                <span className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                                <span className="mt-0.5 font-mono text-micro tabular-nums text-muted-foreground">
                                     {String(index + 1).padStart(2, "0")}
                                 </span>
                                 <div className="min-w-0">
-                                    <p className="font-mono text-[11px] leading-tight">
+                                    <p className="font-mono text-meta leading-tight">
                                         {check.label}
                                     </p>
-                                    <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground">
+                                    <p className="mt-0.5 text-micro leading-snug text-muted-foreground">
                                         {check.detail}
                                     </p>
                                 </div>

@@ -12,8 +12,8 @@ updatedAt: "2026-12-19"
 
 Enable the capability:
 
-```toml
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["observability"] }
+```bash
+cargo add axvora --features observability
 ```
 
 `axvora-observability` provides:
@@ -27,8 +27,8 @@ The host composes `/health/live` and `/health/ready` from that registry. Readine
 
 Optional exporters:
 
-```toml
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["observability-otlp", "observability-logging"] }
+```bash
+cargo add axvora --features observability-otlp,observability-logging
 ```
 
 - **OTLP/HTTP** - OTLP JSON span encoding, resource attributes, bounded batching with drop
@@ -40,8 +40,8 @@ Live-collector verification remains deferred.
 
 ## Resilience
 
-```toml
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["resilience"] }
+```bash
+cargo add axvora --features resilience
 ```
 
 `axvora-resilience` provides:

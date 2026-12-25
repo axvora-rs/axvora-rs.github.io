@@ -60,7 +60,7 @@ export default function CapabilityComposer() {
                 </span>
             </div>
 
-            <div className="grid flex-1 lg:grid-cols-[1.05fr_1fr]">
+            <div className="grid flex-1 grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
                 <div className="flex flex-col border-b lg:border-b-0 lg:border-r">
                     <ul className="flex flex-1 flex-col">
                         {CAPABILITY_GROUPS.map((group) => {

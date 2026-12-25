@@ -46,7 +46,7 @@ axvora doctor --json
 
 ## Capability wiring
 
-Capability-wiring commands are not part of the v0.0.1 release. Add facade features to
+Inspect `axvora add --help` or configure capabilities explicitly. Add facade features to
 `Cargo.toml` and configure services in `axvora.toml` as shown in the capability guides.
 
 ## Development loop
@@ -121,6 +121,6 @@ generated changes if verification fails.
 axvora ai status --json                  # requires the `ai-config` feature
 ```
 
-The Dockerfile generator and crypto diagnostics are not part of the v0.0.1 release.
+Inspect `axvora deploy dockerfile --help` before generating a container build.
 `ai status` and `crypto status` are read-only: they validate configuration and redact
 credentials or key material.

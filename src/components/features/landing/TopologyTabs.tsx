@@ -8,12 +8,12 @@ function Service({ label, remote = false }: { label: string; remote?: boolean })
     return (
         <div
             className={cn(
-                "border bg-background px-2 py-1.5 text-center font-mono text-[11px]",
+                "border bg-background px-2 py-1.5 text-center font-mono text-meta",
                 remote && "border-dashed text-muted-foreground",
             )}
         >
             {label}
-            <span className="mt-0.5 block text-[10px] text-muted-foreground">service</span>
+            <span className="mt-0.5 block text-micro text-muted-foreground">service</span>
         </div>
     )
 }
@@ -37,7 +37,7 @@ function Process({
                 className,
             )}
         >
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="mb-2 font-mono text-micro uppercase tracking-wider text-muted-foreground">
                 {label}
             </p>
             {children}
@@ -54,7 +54,7 @@ function TopologyDiagram({ topology }: { topology: TopologyId }) {
                     <Service label="orders" />
                     <Service label="jobs" />
                 </div>
-                <p className="mt-2 border-t border-dashed pt-2 font-mono text-[10px] text-muted-foreground">
+                <p className="mt-2 border-t border-dashed pt-2 font-mono text-micro text-muted-foreground">
                     shared runtime · one service graph
                 </p>
             </Process>
@@ -69,7 +69,7 @@ function TopologyDiagram({ topology }: { topology: TopologyId }) {
                         <Service label={service} />
                     </Process>
                 ))}
-                <p className="text-center font-mono text-[10px] text-muted-foreground">
+                <p className="text-center font-mono text-micro text-muted-foreground">
                     remote transport between processes
                 </p>
             </div>
@@ -87,7 +87,7 @@ function TopologyDiagram({ topology }: { topology: TopologyId }) {
             <Process label="remote" remote>
                 <Service label="jobs" remote />
             </Process>
-            <p className="col-span-2 text-center font-mono text-[10px] text-muted-foreground">
+            <p className="col-span-2 text-center font-mono text-micro text-muted-foreground">
                 extract one service at a time · same contracts
             </p>
         </div>
@@ -180,7 +180,7 @@ export default function TopologyTabs() {
                                 <li key={point} className="flex gap-2">
                                     <span
                                         aria-hidden="true"
-                                        className="mt-[0.55rem] size-1 shrink-0 bg-current"
+                                        className="mt-2 size-1 shrink-0 bg-current"
                                     />
                                     {point}
                                 </li>

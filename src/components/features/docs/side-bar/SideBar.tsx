@@ -29,7 +29,7 @@ export default function SideBar({ sections, year, tools, renderBadge }: DocSideb
 
                     <span className="flex min-w-0 items-center gap-2 max-md:hidden group-data-[collapsible=icon]:hidden">
                         <span className="truncate font-medium">Docs</span>
-                        <span className="text-muted-foreground border px-1.5 py-0.5 font-mono text-[10px]">
+                        <span className="text-muted-foreground border px-1.5 py-0.5 font-mono text-micro">
                             {DOCS_VERSION}
                         </span>
                     </span>

@@ -44,11 +44,24 @@ describe("generated ecosystem metadata", () => {
 
     it("counts every recorded package once", () => {
         const names = CARGO_METADATA.repositories.flatMap((repository) =>
-            repository.packages.map((cargoPackage) => cargoPackage.name),
+            repository.packages.map((pkg) =>
+                pkg.publishable ? pkg.name : repository.name + "/" + pkg.name,
+            ),
         )
         expect(new Set(names).size).toBe(names.length)
         expect(PACKAGE_COUNT).toBe(names.length)
         expect(ECOSYSTEM.totals.packages).toBe(names.length)
+    })
+
+    it("does not resolve an ambiguous private name to an arbitrary workspace", () => {
+        const packages = REPOSITORIES.flatMap((repo) => repo.packages)
+        const repeated = packages.filter((pkg) =>
+            packages.some((other) => other !== pkg && other.name === pkg.name),
+        )
+        for (const pkg of repeated) {
+            expect(pkg.publishable).toBe(false)
+            expect(cargoPackage(pkg.name)).toBeUndefined()
+        }
     })
 
     it("records a CLI inventory with unique command paths", () => {
@@ -62,7 +75,10 @@ describe("generated ecosystem metadata", () => {
     })
 
     it("keeps unreleased commands out of the released inventory", () => {
-        expect(UNRELEASED_CLI_COMMANDS.length).toBeGreaterThan(0)
+        if (!ECOSYSTEM.cli?.worktree_dirty) expect(UNRELEASED_CLI_COMMANDS).toEqual([])
+        expect(CLI_COMMANDS.map((c) => c.path)).toEqual(
+            expect.arrayContaining(["add", "crypto", "deploy"]),
+        )
         const released = new Set(CLI_COMMANDS.map((command) => command.path))
         for (const command of UNRELEASED_CLI_COMMANDS) {
             expect(released.has(command), command).toBe(false)

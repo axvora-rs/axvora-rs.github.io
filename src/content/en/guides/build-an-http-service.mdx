@@ -10,15 +10,12 @@ updatedAt: "2026-12-19"
 
 ## Dependencies
 
-```toml title="Cargo.toml"
-[dependencies]
-async-trait = "0.1"
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918" }
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```bash
+cargo new my-service
+cd my-service
+cargo add axvora async-trait
+cargo add tokio --features macros,rt-multi-thread
 ```
-
-For a local checkout of the framework, point `axvora` at the facade path during
-development. Published manifests should use semver.
 
 ## Define a service
 
@@ -48,6 +45,8 @@ impl HttpService for HelloService {
 ```
 
 ## Compose the application
+
+Append this entry point to the same `src/main.rs`, then run `cargo run`. Request `http://localhost:3000/hello` from another terminal.
 
 ```rust
 #[tokio::main]

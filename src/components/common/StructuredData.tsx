@@ -1,6 +1,6 @@
-import { BRAND, ORG_URL, REPO_URL } from "@/config/site"
+import { BRAND, ORG_URL, REPO_URL, SITE } from "@/config/site"
 import { getSiteUrl } from "@/lib/site-url"
-import { FRAMEWORK_VERSION } from "@/lib/versions"
+import { PUBLISHED_FRAMEWORK_VERSION } from "@/lib/versions"
 
 /**
  * schema.org structured data for the product and its organization. Claims
@@ -16,10 +16,9 @@ export default function StructuredData() {
             name: BRAND,
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Any",
-            description:
-                "A modular, async-first application framework for Rust built on Axum and Tokio.",
+            description: SITE.description,
             url,
-            softwareVersion: FRAMEWORK_VERSION,
+            softwareVersion: PUBLISHED_FRAMEWORK_VERSION,
             license: "https://www.apache.org/licenses/LICENSE-2.0",
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             sameAs: [REPO_URL, ORG_URL],

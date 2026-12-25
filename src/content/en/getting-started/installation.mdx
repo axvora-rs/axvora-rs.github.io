@@ -26,21 +26,12 @@ The repository's `rust-toolchain.toml` pins `stable`, which must satisfy the MSR
 
 ## Add Axvora to your project
 
-```toml title="Cargo.toml"
-[dependencies]
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918" }
+```bash
+cargo add axvora
 ```
 
 Axvora is pre-1.0, so APIs may change between minor releases. The current workspace
-version is **{FRAMEWORK_VERSION}**; it is not yet published to crates.io under that
-number, so a bare crates.io version requirement cannot resolve it. Pin the framework
-by git revision as shown above (the same revision the integration workspace and this
-site's CI use), or depend on the published crates.io line
-([`axvora` on crates.io](https://crates.io/crates/axvora), currently
-**{PUBLISHED_FRAMEWORK_VERSION}**) and expect API differences from the workspace
-revision. The workspace line is tagged and released as **{WORKSPACE_RELEASE_TAG}**
-in the `axvora` repository; that GitHub release and the crates.io line are different
-builds.
+version is **{FRAMEWORK_VERSION}**. Compare the [registry](https://crates.io/crates/axvora) version **{PUBLISHED_FRAMEWORK_VERSION}** with GitHub tag **{WORKSPACE_RELEASE_TAG}** before pinning a release. Commit your application lockfile.
 
 This documentation site is released independently as **{DOCS_VERSION}**, so the
 numbers can differ.
@@ -49,8 +40,8 @@ numbers can differ.
 
 The default feature set is empty beyond the host and core. Every capability is opt-in:
 
-```toml title="Cargo.toml"
-axvora = { version = "0.0.1", git = "https://github.com/axvora-rs/axvora", rev = "82775849383f1adf7566e3bb0957bb2aeba3a918", features = ["sqlite", "security", "jobs"] }
+```bash
+cargo add axvora --features sqlite,security,jobs
 ```
 
 See the [feature flags reference](/docs/reference/feature-flags) for the available groups.
@@ -64,21 +55,23 @@ workspace:
 ```bash
 git clone https://github.com/axvora-rs/integration
 cd integration
-cargo run -p example-minimal
+cargo run --locked -p example-minimal
 ```
 
 The default development listener is `127.0.0.1:3000`. Override it with
 `AXVORA_LISTEN_ADDR`.
 
 ```bash
-curl http://localhost:3000/hello
+curl http://localhost:3000/catalog
 curl http://localhost:3000/health/live
 ```
 
 ## Create a project with the CLI
 
 ```bash
-cargo run -p axvora-cli -- new my-app
+cargo install axvora-cli --locked
+axvora new my-app
+cd my-app
 ```
 
 `axvora new <name>` creates a runnable standalone project with a manifest, configuration,
@@ -91,8 +84,8 @@ request tracing.
 ## Check an application
 
 ```bash
-cargo run -p axvora-cli -- doctor
-cargo run -p axvora-cli -- doctor --json
+axvora doctor
+axvora doctor --json
 ```
 
 `doctor` validates `Cargo.toml`, the selected `axvora.toml` and service manifests. It does

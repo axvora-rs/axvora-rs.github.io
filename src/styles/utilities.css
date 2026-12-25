@@ -84,3 +84,26 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
 }
+
+/* Token-driven type sizes (replace ad-hoc px font sizes) */
+@utility text-nano {
+    font-size: var(--primitive-typography-font-size-nano);
+    line-height: 1.2;
+}
+@utility text-micro {
+    font-size: var(--primitive-typography-font-size-micro);
+    line-height: 1.2;
+}
+@utility text-meta {
+    font-size: var(--primitive-typography-font-size-label);
+    line-height: 1.2;
+}
+@utility tracking-meta-token {
+    letter-spacing: var(--primitive-typography-letter-spacing-meta);
+}
+@utility tracking-caption-token {
+    letter-spacing: var(--primitive-typography-letter-spacing-caption);
+}
+@utility tracking-brand-token {
+    letter-spacing: var(--primitive-typography-letter-spacing-brand);
+}

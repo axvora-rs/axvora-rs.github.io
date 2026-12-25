@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowUpRight, Menu } from "lucide-react"
+import { animate, scroll } from "motion"
 import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import Brand from "@/components/common/Brand"
@@ -13,7 +14,12 @@ import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import { FRAMEWORK_VERSION, PUBLISHED_FRAMEWORK_VERSION } from "@/lib/versions"
 
-const NAV_LINKS = [{ href: "/docs", labelKey: "docs" }] as const
+const NAV_LINKS = [
+    { href: "/foundation", labelKey: "foundation" },
+    { href: "/docs/guides/ai-builders", labelKey: "builders" },
+    { href: "/docs/reference/trust", labelKey: "trust" },
+    { href: "/docs", labelKey: "docs" },
+] as const
 
 /**
  * Rendered only inside the docs layout, so it can rely on the sidebar provider
@@ -55,27 +61,17 @@ export default function MainNav({ className, showMenu = false, anchors = [] }: M
     const [activeAnchor, setActiveAnchor] = useState<string | null>(null)
 
     useEffect(() => {
-        let frame = 0
-        const update = () => {
-            frame = 0
-            const root = document.documentElement
-            const scrollable = root.scrollHeight - root.clientHeight
-            const ratio = scrollable > 0 ? root.scrollTop / scrollable : 0
-            if (progressRef.current) {
-                progressRef.current.style.transform = `scaleX(${Math.min(ratio, 1)})`
-            }
-        }
-        const onScroll = () => {
-            if (!frame) frame = requestAnimationFrame(update)
-        }
-
-        update()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        window.addEventListener("resize", onScroll)
+        const bar = progressRef.current
+        if (!bar) return
+        const fill = animate(
+            bar,
+            { transform: ["scaleX(0)", "scaleX(1)"] },
+            { ease: "linear" },
+        )
+        const detach = scroll(fill)
         return () => {
-            cancelAnimationFrame(frame)
-            window.removeEventListener("scroll", onScroll)
-            window.removeEventListener("resize", onScroll)
+            detach()
+            fill.cancel()
         }
     }, [])
 
@@ -105,7 +101,8 @@ export default function MainNav({ className, showMenu = false, anchors = [] }: M
             <span
                 ref={progressRef}
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-signal"
+                className="absolute bottom-0 left-0 h-px w-full origin-left bg-signal motion-reduce:hidden"
+                style={{ transform: "scaleX(0)" }}
             />
             <div
                 className={cn(
@@ -123,14 +120,14 @@ export default function MainNav({ className, showMenu = false, anchors = [] }: M
 
                     <nav
                         aria-label="Main"
-                        className="hidden min-w-0 flex-wrap items-center gap-5 gap-y-1 text-[13px] text-muted-foreground lg:flex"
+                        className="hidden min-w-0 flex-wrap items-center gap-5 gap-y-1 text-nav text-muted-foreground lg:flex"
                     >
                         {NAV_LINKS.map(({ href, labelKey }) => (
                             <Link
                                 key={href}
                                 href={href}
                                 className={cn("transition-colors hover:text-foreground", {
-                                    "text-foreground": pathname.includes(href),
+                                    "font-semibold text-signal": pathname === href,
                                 })}
                             >
                                 {tCommon(labelKey)}
@@ -162,22 +159,32 @@ export default function MainNav({ className, showMenu = false, anchors = [] }: M
                         })}
                     </nav>
 
-                    {anchors.length > 0 && (
-                        <Link
-                            href="/docs"
-                            className="text-sm text-muted-foreground transition-colors hover:text-foreground lg:hidden"
-                        >
-                            {tCommon("docs")}
-                        </Link>
+                    {!showMenu && (
+                        <details className="lg:hidden">
+                            <summary className="cursor-pointer py-2 text-sm">Menu</summary>
+                            <nav
+                                aria-label="Mobile"
+                                className="absolute inset-x-0 top-full grid border-y bg-background px-shell-x py-3 shadow-sm"
+                            >
+                                {NAV_LINKS.map(({ href, labelKey }) => (
+                                    <Link className="py-3" key={href} href={href}>
+                                        {tCommon(labelKey)}
+                                    </Link>
+                                ))}
+                                <a className="py-3" href={REPO_URL}>
+                                    GitHub
+                                </a>
+                            </nav>
+                        </details>
                     )}
                 </div>
 
                 <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
                     <div className="hidden items-center gap-2 border-r pr-3 mr-1 lg:flex">
-                        <span className="mono-label !text-[10px]">workspace</span>
+                        <span className="mono-label !text-micro">workspace</span>
                         <span
                             title={`Workspace package version ${FRAMEWORK_VERSION}; crates.io publication ${PUBLISHED_FRAMEWORK_VERSION}`}
-                            className="border bg-muted/40 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                            className="border bg-muted/40 px-1.5 py-0.5 font-mono text-micro text-muted-foreground"
                         >
                             v{FRAMEWORK_VERSION}
                         </span>

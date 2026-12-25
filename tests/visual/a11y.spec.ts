@@ -2,6 +2,9 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 const PAGES = [
+    { name: "foundation", path: "/en/foundation" },
+    { name: "AI Builders", path: "/en/docs/guides/ai-builders" },
+    { name: "trust", path: "/en/docs/reference/trust" },
     { name: "landing", path: "/en" },
     { name: "docs", path: "/en/docs/getting-started/introduction" },
     { name: "installation", path: "/en/docs/getting-started/installation" },
