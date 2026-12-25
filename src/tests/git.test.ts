@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
+import { afterAll, beforeAll, describe, expect, it, vi } from "bun:test"
 import { GIT_DAYS_THRESHOLD } from "@/lib/constants"
 import { getDocStatus } from "@/lib/utils"
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { ECOSYSTEM } from "@/config/ecosystem"
 import {
     CRATE_PUBLICATIONS,
@@ -33,7 +33,7 @@ describe("publication snapshot", () => {
         for (const repository of REPOSITORY_PUBLICATIONS) {
             expect(repository.visibility, repository.name).toBe("public")
             expect(repository.default_branch, repository.name).toBe("master")
-            expect(repository.remote_head, repository.name).toBe(pins.get(repository.name))
+            expect(repository.remote_head, repository.name).toBe(pins.get(repository.name) ?? "")
         }
     })
 

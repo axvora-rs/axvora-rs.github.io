@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { type CapabilityInput, PROVIDER_MAP, TOPOLOGIES } from "@/config/capabilities"
 import { validateCapabilities } from "@/config/capability-validation"
 import {
@@ -36,7 +36,9 @@ describe("generated ecosystem metadata", () => {
     })
 
     it("matches the facade version and the documentation release", () => {
-        expect(FRAMEWORK_VERSION).toBe(cargoPackage("axvora")?.version)
+        const axvora = cargoPackage("axvora")
+        expect(axvora).toBeDefined()
+        expect(FRAMEWORK_VERSION).toBe(axvora?.version ?? "")
         expect(DOCS_VERSION).toBe(pkg.version)
         expect(FRAMEWORK_VERSION).toMatch(SEMVER)
         expect(DOCS_VERSION).toMatch(SEMVER)

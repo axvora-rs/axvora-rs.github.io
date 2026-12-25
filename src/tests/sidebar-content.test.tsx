@@ -1,7 +1,7 @@
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test"
 import { act } from "react"
 import { createRoot, hydrateRoot, type Root } from "react-dom/client"
 import { renderToString } from "react-dom/server"
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import SideBarContent from "@/components/features/docs/side-bar/SideBarContent"
 import { SidebarProvider } from "@/components/ui/Sidebar"
 import type { DocTree } from "@/types/docs"

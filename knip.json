@@ -18,5 +18,6 @@
         "src/components/ui/**": ["exports"],
         "src/components/arc/**": ["exports"],
         "src/i18n/navigation.ts": ["exports"]
-    }
+    },
+    "ignoreDependencies": ["jsdom"]
 }
