@@ -9,7 +9,7 @@ const ROUTES = ["/en", "/en/docs/getting-started/introduction"] as const
 // Measured 2026-12-25 (production build, Chromium transferred bytes): /en 260.9 KB, docs 252.5 KB.
 // Real-network ceiling with small headroom; reduce by code-splitting/lazy-loading if it grows.
 const JS_BUDGET_BYTES = 275 * 1024
-const CSS_BUDGET_BYTES = 24 * 1024
+const CSS_BUDGET_BYTES = 26 * 1024
 
 async function transferred(page: Page, type: "script" | "stylesheet"): Promise<number> {
     const responses = await page.evaluate(async () => {

@@ -41,11 +41,11 @@ export default async function Foundation({ params }: Props) {
                     <CompositionField />
                 </div>
                 <FactsStrip />
-                <section className="shell py-16">
+                <section className="shell overflow-x-clip py-16">
                     <h2 className="mb-8 font-display text-5xl">Choose your dependencies</h2>
                     <FeatureBento />
                 </section>
-                <section className="shell grid items-start gap-10 pb-16 lg:grid-cols-2">
+                <section className="shell grid items-start gap-10 overflow-x-clip pb-16 lg:grid-cols-2">
                     <div>
                         <h2 className="font-display text-5xl">Follow one request</h2>
                         <p className="my-5 max-w-md">

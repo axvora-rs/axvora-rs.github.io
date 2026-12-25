@@ -208,7 +208,7 @@ export default function PageLanding() {
                         aria-labelledby="security-heading"
                         data-experience="security-made-visible"
                     >
-                        <div className="scene-rise">
+                        <div className="scene-rise min-w-0">
                             <h2
                                 id="security-heading"
                                 className="max-w-md font-display text-5xl leading-[1.05] sm:text-6xl"
@@ -242,7 +242,7 @@ export default function PageLanding() {
                         aria-labelledby="evolution-heading"
                         data-experience="architectural-evolution"
                     >
-                        <div className="scene-rise">
+                        <div className="scene-rise min-w-0">
                             <h2
                                 id="evolution-heading"
                                 className="max-w-md font-display text-5xl leading-[1.05] sm:text-6xl"
@@ -277,10 +277,10 @@ export default function PageLanding() {
                         className="grid gap-6 py-14 lg:grid-cols-2 lg:py-20"
                         aria-labelledby="ownership-heading"
                     >
-                        <div>
+                        <div className="min-w-0">
                             <h2
                                 id="ownership-heading"
-                                className="max-w-md font-display text-5xl leading-[1.05] sm:text-6xl"
+                                className="max-w-md break-words font-display text-5xl leading-[1.05] sm:text-6xl"
                             >
                                 {PRIMARY_STATEMENTS.ownership}
                             </h2>
