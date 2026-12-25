@@ -25,3 +25,11 @@ else
   echo "confidentiality hook blocked: install axvora-eng or tools/confidentiality/check_publication.sh" >&2
   exit 2
 fi
+
+# Biome: lint/format staged files (replaces lefthook pre-commit).
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR -- '*.js' '*.ts' '*.cjs' '*.mjs' '*.d.cts' '*.d.mts' '*.jsx' '*.tsx' '*.json' '*.jsonc' 2>/dev/null || true)
+if [ -n "$STAGED" ]; then
+  # shellcheck disable=SC2086
+  bunx @biomejs/biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off $STAGED
+  echo "$STAGED" | tr '\n' '\0' | xargs -0 git add --
+fi

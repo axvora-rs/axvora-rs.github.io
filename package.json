@@ -29,11 +29,11 @@
         "budget:check": "bun scripts/bundle-budget.ts",
         "deadcode:check": "knip",
         "license:check": "bun scripts/license-report.ts",
-        "test:all": "bun --bun vitest run",
+        "test:all": "bun test --environment=jsdom src/tests",
         "test:visual": "playwright test",
         "test:visual:update": "playwright test --update-snapshots",
         "og:generate": "bun scripts/generate-og.ts",
-        "hooks:install": "lefthook install",
+        "hooks:install": "git config core.hooksPath .githooks",
         "perf:audit": "lighthouse http://127.0.0.1:3000/en --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./test-results/lighthouse.json --chrome-flags=\"--headless\"",
         "perf:lighthouse": "lhci autorun",
         "check": "bun run lint:check && bun run format:check && bun run typecheck && bun run arch:check && bun run arch:test && bun run deadcode:check && bun run docs:check && bun run skills:check && bun run ci:validate && bun run tokens:check && bun run design:lint && bun run hardcoded:check && bun run hardcoded:test && bun run test:all",
@@ -41,7 +41,8 @@
         "tokens:generate": "bun scripts/design-tokens.ts --generate",
         "tokens:check": "bun scripts/design-tokens.ts --check",
         "design:lint": "bun scripts/design-lint.ts",
-        "quality:check": "bun run lint:check && bun run format:check && bun run typecheck && bun run arch:check && bun run arch:test && bun run deadcode:check && bun run docs:check && bun run skills:check && bun run ci:validate && bun run hardcoded:check && bun run hardcoded:test && bun run test:all && bun run tokens:check && bun run design:lint"
+        "quality:check": "bun run check",
+        "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
     },
     "dependencies": {
         "@mdx-js/loader": "^3.1.1",
@@ -83,17 +84,14 @@
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.4.0",
         "dependency-cruiser": "^18.9.1",
-        "jsdom": "^31.3.0",
         "knip": "^6.58.0",
-        "lefthook": "^2.3.3",
         "lighthouse": "^13.9.1",
         "shadcn": "^4.24.1",
         "tailwindcss": "^4.3.5",
         "tw-animate-css": "^1.5.0",
         "typescript": "^7.1.2",
-        "vitest": "^5.1.2"
+        "jsdom": "^31.3.0"
     },
     "type": "module",
     "browserslist": [
