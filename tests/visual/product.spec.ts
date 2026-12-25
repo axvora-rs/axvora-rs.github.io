@@ -9,11 +9,12 @@ const FACADE_FEATURES = new Set(
 test("homepage keynote preserves the primary hero and distinct brand acts", async ({ page }) => {
     await page.goto("/en")
     const hero = page.getByRole("heading", { level: 1 })
-    await expect(hero).toContainText("BUILD MORE.")
-    await expect(hero).toContainText("WASTE LESS.")
-    await expect(hero).toContainText("OWN EVERYTHING.")
-    await expect(page.getByRole("main")).toContainText("You have the idea.")
-    await expect(page.getByRole("main")).toContainText("AXVORA gives it a foundation.")
+    await expect(hero).toContainText("You have the idea.")
+    await expect(hero).toContainText("AI helps you build it.")
+    await expect(hero).toContainText("AXVORA gives it a foundation.")
+    await expect(page.getByRole("main")).toContainText("BUILD MORE.")
+    await expect(page.getByRole("main")).toContainText("WASTE LESS.")
+    await expect(page.getByRole("main")).toContainText("OWN EVERYTHING.")
     await expect(page.getByRole("main")).toContainText("UNLIMITED IDEAS.")
     await expect(page.getByRole("main")).toContainText("ENGINEER ACCORDINGLY.")
     for (const text of [

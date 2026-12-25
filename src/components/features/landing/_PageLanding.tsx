@@ -64,18 +64,20 @@ export default function PageLanding() {
                         <p className="mt-7 max-w-md text-sm leading-relaxed text-muted-foreground">
                             Open source · Pre-1.0 · Opt-in Cargo features
                         </p>
-                        <Link
-                            className="mt-5 inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase transition-colors hover:text-signal"
-                            href="/docs/guides/ai-builders"
-                        >
-                            AI Builders guide <ArrowRight size={14} aria-hidden="true" />
-                        </Link>
-                        <a
-                            href="#playground"
-                            className="ml-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-signal"
-                        >
-                            Try a booking ↓
-                        </a>
+                        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                            <Link
+                                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase transition-colors hover:text-signal"
+                                href="/docs/guides/ai-builders"
+                            >
+                                AI Builders guide <ArrowRight size={14} aria-hidden="true" />
+                            </Link>
+                            <a
+                                href="#playground"
+                                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-signal"
+                            >
+                                Try a booking ↓
+                            </a>
+                        </div>
                     </div>
                 </HeroStage>
 

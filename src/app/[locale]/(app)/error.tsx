@@ -24,7 +24,11 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
             <p className="font-mono text-sm">{error.message}</p>
 
             {error.stack && (
-                <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border bg-card p-4 font-mono text-xs text-card-foreground">
+                <pre
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-focusable (axe scrollable-region-focusable)
+                    tabIndex={0}
+                    className="overflow-x-auto whitespace-pre-wrap rounded-lg border bg-card p-4 font-mono text-xs text-card-foreground"
+                >
                     {error.stack}
                 </pre>
             )}

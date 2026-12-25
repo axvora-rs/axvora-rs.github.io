@@ -94,7 +94,11 @@ ${flags.map((flag) => `    "${flag}",`).join("\n")}
                         )}
                     </button>
                 </div>
-                <pre className="overflow-x-auto p-4 font-mono text-meta leading-relaxed">
+                <pre
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-focusable (axe scrollable-region-focusable)
+                    tabIndex={0}
+                    className="overflow-x-auto p-4 font-mono text-meta leading-relaxed"
+                >
                     <code>{manifest}</code>
                 </pre>
             </div>

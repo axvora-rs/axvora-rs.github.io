@@ -42,7 +42,11 @@ export function DeveloperView({ phase }: { phase: BookingPhase }) {
             </p>
             <div className="my-5 border-y">
                 <p className="mono-label border-b py-3">Rust · Illustrative application logic</p>
-                <pre className="overflow-x-auto py-3 text-xs leading-6 sm:text-sm">
+                <pre
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard-focusable (axe scrollable-region-focusable)
+                    tabIndex={0}
+                    className="overflow-x-auto py-3 text-xs leading-6 sm:text-sm"
+                >
                     <code>
                         {rust.map(([line, path], i) => {
                             const hit = branch !== null && path === branch
