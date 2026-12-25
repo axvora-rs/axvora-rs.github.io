@@ -2,7 +2,6 @@
 
 import {
     type MotionValue,
-    motion,
     useReducedMotion,
     useScroll,
     useSpring,

@@ -97,8 +97,8 @@ for (const repository of ECOSYSTEM.repositories) {
     }
     repositoryNames.add(repository.name)
     for (const cargoPackage of repository.packages) {
-        const key = repository.name + "/" + cargoPackage.name
-        if (scopedPackages.has(key)) problems.push("duplicate Cargo package " + key)
+        const key = `${repository.name}/${cargoPackage.name}`
+        if (scopedPackages.has(key)) problems.push(`duplicate Cargo package ${key}`)
         scopedPackages.add(key)
         const owner = packageOwners.get(cargoPackage.name)
         if (!cargoPackage.publishable && privateNames.has(cargoPackage.name)) {

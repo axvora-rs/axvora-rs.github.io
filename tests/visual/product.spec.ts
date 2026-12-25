@@ -68,7 +68,7 @@ for (const width of [320, 768, 1024, 1920]) {
             ).toBeLessThanOrEqual(width)
             await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
                 "href",
-                new RegExp(url + "$"),
+                new RegExp(`${url}$`),
             )
             await expect(page.locator('meta[property="og:title"]')).toHaveCount(1)
         }

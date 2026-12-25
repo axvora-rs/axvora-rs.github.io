@@ -1,6 +1,6 @@
 {
     "root": true,
-    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
     "vcs": {
         "enabled": true,
         "clientKind": "git"
@@ -34,6 +34,8 @@
             "!src/lib/generated/facts.ts",
             "!src/lib/generated/publications.json",
             "!src/lib/generated/publication-facts.ts",
+            "!src/styles/design-system/generated/tokens.css",
+            "!src/styles/design-system/generated/tokens.ts",
             "!AGENTS.md",
             "!README.md",
             "!note.md",

@@ -42,8 +42,8 @@ describe("brand messaging anchors", () => {
         ])
         const landing = read("src/components/features/landing/_PageLanding.tsx")
         expect(landing).toContain("RAW_ENERGY_HERO")
-        // Hero visual may be ComputationalEnergy or the concurrent HeroVisual WIP.
-        expect(/ComputationalEnergy|HeroVisual/.test(landing)).toBe(true)
+        // Hero is rendered through the kinetic HeroStage/KineticLines composition.
+        expect(/HeroStage|KineticLines/.test(landing)).toBe(true)
     })
 
     it("keeps each primary statement available for distinct contexts", () => {
@@ -61,7 +61,6 @@ describe("brand messaging anchors", () => {
         const landing = read("src/components/features/landing/_PageLanding.tsx")
         expect(landing).toContain("PRIMARY_HERO")
         expect(landing).toContain("PRIMARY_STATEMENTS")
-        expect(landing).toContain("act-imagination")
         expect(landing).toContain("act-hidden-cost")
         expect(landing).toContain('id="inside"')
         expect(landing).toContain('data-act="reveal"')
@@ -105,10 +104,9 @@ describe("brand messaging anchors", () => {
         // No scroll hijacking (page/body locks). Line-mask overflow is allowed.
         expect(story).not.toMatch(/body\s*\{[^}]*overflow:\s*hidden/)
         expect(story).not.toContain("overflow: clip scroll")
-        expect(landing).toContain('data-experience="birth-of-an-idea"')
+        expect(landing).toContain('data-experience="engineering-economics"')
         expect(landing).toContain('data-experience="ai-engineering-journey"')
         expect(landing).toContain('data-experience="security-made-visible"')
         expect(landing).toContain("scene-rise")
-        expect(landing).toContain("scene-kinetic")
     })
 })

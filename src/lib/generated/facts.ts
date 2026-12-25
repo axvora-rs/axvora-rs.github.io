@@ -2,7 +2,7 @@
 // Scalar ecosystem facts for client bundles; the full snapshot stays server-side.
 export const FRAMEWORK_VERSION = "0.2.2"
 export const FRAMEWORK_REVISION = "3fbfdf00efa882f579c539f00c39364a095188de"
-export const DOCS_VERSION = "0.0.1"
+export const DOCS_VERSION = "0.2.2"
 export const REPO_URL = "https://github.com/axvora-rs/axvora"
 export const ORG_URL = "https://github.com/axvora-rs"
 export const REPOSITORY_COUNT = 13

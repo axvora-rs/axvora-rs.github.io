@@ -3,7 +3,7 @@
     "generated_by": "scripts/sync-ecosystem-metadata.ts",
     "provenance": {
         "cargo_command": "cargo metadata --no-deps --format-version 1",
-        "source_mode": "committed",
+        "source_mode": "worktree",
         "manifest": {
             "schema": "axvora-migration-manifest/v1",
             "path": "ecosystem.json",
@@ -13,7 +13,7 @@
         },
         "website_package": {
             "name": "axvora-website",
-            "version": "0.0.1"
+            "version": "0.2.2"
         },
         "revisions": [
             {
@@ -75,7 +75,7 @@
         "version": "0.2.2"
     },
     "docs": {
-        "version": "0.0.1"
+        "version": "0.2.2"
     },
     "repositories": [
         {

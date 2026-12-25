@@ -118,7 +118,7 @@ describe("cargo metadata integrity", () => {
     it("keeps publishable names unique globally and private names unique per workspace", () => {
         const names = CARGO_METADATA.repositories.flatMap((repository) =>
             repository.packages.map((pkg) =>
-                pkg.publishable ? pkg.name : repository.name + "/" + pkg.name,
+                pkg.publishable ? pkg.name : `${repository.name}/${pkg.name}`,
             ),
         )
         expect(new Set(names).size).toBe(names.length)

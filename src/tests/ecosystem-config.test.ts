@@ -45,7 +45,7 @@ describe("generated ecosystem metadata", () => {
     it("counts every recorded package once", () => {
         const names = CARGO_METADATA.repositories.flatMap((repository) =>
             repository.packages.map((pkg) =>
-                pkg.publishable ? pkg.name : repository.name + "/" + pkg.name,
+                pkg.publishable ? pkg.name : `${repository.name}/${pkg.name}`,
             ),
         )
         expect(new Set(names).size).toBe(names.length)
